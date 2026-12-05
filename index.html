@@ -89,10 +89,8 @@ button:focus-visible, .sq:focus-visible { outline: 2px solid var(--brass); outli
 .coord-rank { top: 1px; left: 3px; }
 .sq .coord-file, .sq .coord-rank { color: var(--dark); }
 .sq.dark .coord-file, .sq.dark .coord-rank { color: var(--light); }
-.move-dot { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(20,30,10,.28); pointer-events: none; z-index: 5; animation:targetAppear .14s cubic-bezier(.2,.8,.25,1) both; }
-.capture-ring { position: absolute; inset: 4%; border-radius: 50%; border: max(3px, .8cqw) solid rgba(20,30,10,.28); pointer-events: none; z-index: 5; animation:captureTargetAppear .16s ease-out both; }
-@keyframes targetAppear { from{opacity:0;transform:scale(.45)} to{opacity:1;transform:scale(1)} }
-@keyframes captureTargetAppear { from{opacity:0;transform:scale(.86)} to{opacity:1;transform:scale(1)} }
+.move-dot { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(20,30,10,.28); pointer-events: none; z-index: 5; }
+.capture-ring { position: absolute; inset: 4%; border-radius: 50%; border: max(3px, .8cqw) solid rgba(20,30,10,.28); pointer-events: none; z-index: 5; }
 @keyframes flash-error { 50% { background-color: rgba(239,83,80,.7); } }
 .sq.error { animation: flash-error .25s 2; }
 .arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
@@ -113,9 +111,6 @@ button:focus-visible, .sq:focus-visible { outline: 2px solid var(--brass); outli
 .move-history { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; direction: ltr; scrollbar-width: none; flex: 1; padding-right: 8px; }
 .move-history b { color: var(--text); font-weight: 600; }
 .move-history:empty { display: none; }
-.material-bar { display: flex; gap: 4px; font-size: 11px; font-weight: 800; flex-shrink: 0; }
-.mat-white { color: #f1f3f7; }
-.mat-black { color: #a0aab5; }
 .meta-chips { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; height: 20px; align-items: center; }
 .chip { font-size: 9.5px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 .chip:empty { display: none; }
@@ -126,17 +121,6 @@ button:focus-visible, .sq:focus-visible { outline: 2px solid var(--brass); outli
 .btn-analyze { display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; padding: 8px; font-size: 14px; font-weight: 800; background: linear-gradient(var(--brass), var(--brass-d)); color: #1b1405; width: 100%; height: 38px; flex-shrink: 0; }
 .btn-analyze:active { filter: brightness(.92); }
 .btn-analyze:disabled { opacity: .7; }
-.move-tier-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;height:38px;flex-shrink:0}
-.move-tier-btn{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 4px;border:1px solid var(--line);border-radius:9px;background:var(--raise);color:var(--text);font-size:clamp(9px,2.7vw,11px);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .14s ease,border-color .14s ease,transform .12s ease,opacity .14s ease}
-.move-tier-btn:active{transform:scale(.975)}
-.move-tier-btn .tier-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
-.tier-best .tier-dot{background:#FFD700}.tier-second .tier-dot{background:#5b9bf0}.tier-good .tier-dot{background:#58b878}
-.move-tier-btn.tier-best.is-active{border-color:#d7ad00;background:rgba(255,215,0,.15);color:var(--text)}
-.move-tier-btn.tier-second.is-active{border-color:#5b9bf0;background:rgba(91,155,240,.16)}
-.move-tier-btn.tier-good.is-active{border-color:#58b878;background:rgba(88,184,120,.16)}
-.move-tier-btn:disabled{opacity:.38;filter:saturate(.45)}
-.move-tier-btn.is-loading{opacity:.7;pointer-events:none}
-
 .controls-row { display: flex; gap: 6px; height: 38px; flex-shrink: 0; }
 .btn-sec { flex: 1; background: var(--raise); border: 0; border-radius: 8px; padding: 6px; font-size: 13px; color: var(--text); }
 .btn-sec:active { background: var(--line); }
@@ -166,7 +150,7 @@ button:focus-visible, .sq:focus-visible { outline: 2px solid var(--brass); outli
 .io-btn { flex: 1; padding: 8px; background: var(--raise); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 600; }
 .io-btn:active { background: var(--line); }
 .board { touch-action: none; }
-.ghost-piece { position: fixed; left:0; top:0; pointer-events: none; z-index: 40; background: center/contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); transform:translate3d(0,0,0) translate(-50%,-50%) scale(1.08); will-change:transform; }
+.ghost-piece { position: fixed; pointer-events: none; z-index: 40; background: center/contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); transform: translate(-50%, -50%) scale(1.1); }
 .sq.hover-highlight { box-shadow: inset 0 0 0 3px rgba(255,255,255,.75); }
 @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
   .app-container { flex-direction: row; direction: ltr; }
@@ -200,95 +184,37 @@ body.nocoords .coord-file,body.nocoords .coord-rank{display:none}
 .auth-in{width:100%;margin-bottom:8px;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);direction:ltr}
 .game-row{display:flex;gap:6px;margin-bottom:6px}.game-row .list-btn{margin:0;flex:1}.game-row .del{width:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--red)}
 @media (pointer:coarse){.icon-btn{width:38px;height:38px;font-size:16px}.header{height:48px}}
-@media (min-width:768px) and (max-aspect-ratio:1/1){.panel{height:auto;min-height:250px;padding:12px 24px 20px}.coach-box{height:96px;font-size:14px}.btn-analyze,.move-tier-row,.controls-row{height:46px}.chip{font-size:11.5px}.move-history{font-size:13px}.card{max-width:460px}}
+@media (min-width:768px) and (max-aspect-ratio:1/1){.panel{height:auto;min-height:250px;padding:12px 24px 20px}.coach-box{height:96px;font-size:14px}.btn-analyze,.controls-row{height:46px}.chip{font-size:11.5px}.move-history{font-size:13px}.card{max-width:460px}}
 @media (min-width:700px) and (min-aspect-ratio:1/1){.panel{width:min(380px,32vw);height:100dvh;overflow-y:auto}.coach-box{height:130px;font-size:13.5px}.stage{height:calc(100dvh - 48px)}.sq:hover{filter:brightness(1.07)}}
 .brand{white-space:nowrap}.h-btns{flex-shrink:0}
 @media (max-width:430px){.brand span{display:none}.icon-btn{width:34px!important}}
+/* ===== v6: clarity — player strips, tabs, controls, summary ===== */
+.pstrip{display:flex;align-items:center;gap:7px;padding:3px 12px;min-height:30px;font-size:12px;background:var(--panel);flex-shrink:0;border-top:2px solid transparent}
+.pstrip b{font-weight:800;white-space:nowrap}.pstrip small{color:var(--muted);font-size:10.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstrip .cap{color:var(--muted);font-size:13px;letter-spacing:-2px;direction:ltr;white-space:nowrap}
+.pstrip .acc{font-size:10px;color:var(--brass);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.pstrip .clk{font-variant-numeric:tabular-nums;font-weight:800;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;direction:ltr;min-width:52px;text-align:center}
+.pstrip .clk:empty{display:none}.pstrip .clk.low{color:var(--red)}
+.pstrip.active{background:linear-gradient(90deg,rgba(224,176,74,.18),var(--panel));border-top-color:var(--brass)}.pstrip.active .clk{border-color:var(--brass)}
+.seg-l{font-size:10.5px;color:var(--muted);padding:0 8px 0 4px;align-self:center;font-weight:600}
+.mem-card{background:var(--raise);padding:10px;border-radius:8px;margin-bottom:6px;text-align:center;border:1px solid var(--brass)}.mem-card i{color:var(--brass);font-size:20px;margin-bottom:5px}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;font-size:14px}.tabs button.active{border-color:var(--brass);color:var(--brass);background:rgba(224,176,74,.1)}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chips-row button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:12.5px}.chips-row button.active{border-color:var(--brass);color:var(--brass);background:rgba(224,176,74,.1)}.chips-l{font-size:11.5px;color:var(--muted)}
+.eng-card{background:var(--raise);border:1px solid var(--brass);border-radius:10px;padding:10px;font-size:12px;text-align:center;line-height:1.7}.eng-bench{color:var(--brass);font-weight:700;min-height:0}
+.rng{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0}.rng label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}.rng label b{color:var(--brass);direction:ltr}
+.rng input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--brass)}.rng small,.hint-s{display:block;color:var(--muted);font-size:10.5px;line-height:1.5}.hint-s{margin:4px 2px}
+.controls-row{height:46px}.btn-sec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9.5px;color:var(--muted);font-weight:600;padding:3px}.btn-sec i{font-size:14px;color:var(--text)}
+.turn-indicator{flex:2.4}
+.top-panel-row{height:24px}.move-history{font-size:11.5px}.move-history .mv{cursor:pointer;padding:2px 4px;border-radius:5px}.move-history .mv.cur{background:var(--raise);color:var(--text);font-weight:700}.move-history .mv.fut{opacity:.45}
+.sq.threat::after{content:'';position:absolute;inset:6%;border-radius:50%;border:2px dashed rgba(239,83,80,.95);z-index:4;pointer-events:none}
+.noeval .eval-bar-vertical{display:none}.noeval .board-container{width:min(100cqw - 4px,100cqh)}
+.over-x{position:absolute;top:8px;inset-inline-start:8px;background:rgba(255,255,255,.12);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px}
+.over-btns{display:flex;gap:8px;margin-top:14px}.over-btns button{padding:9px 14px;border-radius:10px;border:0;background:var(--brass);color:#1b1405;font-weight:800;font-size:13px}
+.sum-meta{font-size:12px;color:var(--muted);margin-bottom:8px;text-align:center}.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sum-side{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:12.5px}.sum-acc{font-size:28px;font-weight:900;color:var(--brass);margin:4px 0}.sum-acc small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.sum-cnt{display:flex;flex-direction:column;gap:3px;font-size:11.5px;margin-top:6px;text-align:start}.sum-cnt span{display:flex;justify-content:space-between}
+@media (min-width:700px) and (min-aspect-ratio:1/1){.stage{height:auto;flex:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-/* Two-sided analysis additions */
-.analysis-legend{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:9.5px}
-.analysis-legend span{white-space:nowrap}
-.analysis-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:3px}
-.analysis-legend .gold{background:#FFD700}.analysis-legend .blue{background:#5b9bf0}.analysis-legend .green{background:#58b878}.analysis-legend .purple{background:#a855f7}.analysis-legend .red{background:#ef4444}
-.coach-box .ln.book-line{border-color:rgba(224,176,74,.55)}
-.coach-box .side-label{color:var(--muted);font-size:10px;font-weight:700}
-
-
-/* Smooth chess-specific motion system */
-:root { --fx-ease: cubic-bezier(.2,.75,.25,1); }
-.sq { transition: background-color .18s var(--fx-ease), box-shadow .22s var(--fx-ease), filter .18s var(--fx-ease); }
-.sq.selected { box-shadow: inset 0 0 0 3px rgba(255,215,0,.88), inset 0 0 22px rgba(255,215,0,.18); animation: squareSelect .72s ease-in-out infinite alternate; z-index: 4; }
-@keyframes squareSelect { from { box-shadow: inset 0 0 0 2px rgba(255,215,0,.55), inset 0 0 8px rgba(255,215,0,.10); } to { box-shadow: inset 0 0 0 3px rgba(255,215,0,.95), inset 0 0 18px rgba(255,215,0,.28); } }
-.sq.last-move { transition: box-shadow .24s ease, background-color .24s ease; }
-.sq.fx-origin { animation: originFade .42s ease-out; }
-.sq.fx-arrival { animation: arrivalGlow .58s var(--fx-ease); }
-.sq.fx-capture { animation: captureImpact .48s var(--fx-ease); z-index: 6; }
-.sq.fx-promotion { animation: promotionGlow .85s var(--fx-ease); z-index: 6; }
-@keyframes originFade { 0% { box-shadow: inset 0 0 0 4px rgba(255,215,0,.95); } 100% { box-shadow: inset 0 0 0 0 rgba(255,215,0,0); } }
-@keyframes arrivalGlow { 0% { box-shadow: inset 0 0 0 0 rgba(255,255,255,0); } 35% { box-shadow: inset 0 0 0 5px rgba(255,255,255,.72), inset 0 0 24px rgba(255,215,0,.42); } 100% { box-shadow: inset 0 0 0 1px rgba(255,255,255,0); } }
-@keyframes captureImpact { 0% { transform: scale(1); filter:brightness(1); } 28% { transform: scale(.91); filter:brightness(1.55); } 62% { transform: scale(1.035); } 100% { transform: scale(1); filter:brightness(1); } }
-@keyframes promotionGlow { 0% { box-shadow: inset 0 0 0 0 rgba(224,176,74,0); } 45% { box-shadow: inset 0 0 0 5px rgba(255,215,0,.95), inset 0 0 28px rgba(255,215,0,.45); } 100% { box-shadow: inset 0 0 0 0 rgba(255,215,0,0); } }
-.capture-burst { position:absolute; inset:12%; z-index:8; border:3px solid rgba(255,255,255,.88); border-radius:50%; pointer-events:none; animation:captureBurst .58s ease-out forwards; }
-@keyframes captureBurst { from { opacity:.9; transform:scale(.25); } to { opacity:0; transform:scale(1.65); } }
-.sq.sq-in-check { animation: checkPulse .72s ease-in-out infinite alternate, checkShake .32s ease-in-out 1; }
-@keyframes checkShake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-1px); } 75% { transform:translateX(1px); } }
-.sq.sq-in-check .piece { filter:drop-shadow(0 0 5px #ff3939) drop-shadow(0 0 11px rgba(255,40,40,.55)); animation: kingThreat .72s ease-in-out infinite alternate; }
-@keyframes kingThreat { from { transform:scale(1); } to { transform:scale(1.045); } }
-.arrows line { transition:opacity .18s ease, stroke-width .18s ease; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.62)); }
-.arrows line.arrow-enter { stroke-dasharray:none !important; stroke-dashoffset:0 !important; animation: arrowBreath 2.4s ease-in-out .15s 2 alternate; }
-.arrows line.arrow-best { filter:drop-shadow(0 1px 2px rgba(0,0,0,.72)) drop-shadow(0 0 2px rgba(255,215,0,.32)); }
-.arrows line.arrow-good { filter:drop-shadow(0 1px 2px rgba(0,0,0,.72)); }
-.arrows line.arrow-normal { filter:drop-shadow(0 1px 2px rgba(0,0,0,.72)); }
-.arrows .tactical-threat{stroke:#ef4444;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;opacity:.94;filter:drop-shadow(0 1px 2px rgba(0,0,0,.78)) drop-shadow(0 0 2px rgba(239,68,68,.45));}
-.arrows .tactical-pin{stroke:#a855f7;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;opacity:.98;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 3px rgba(168,85,247,.55));}
-.arrows .pin-badge{fill:#7e22ce;stroke:#f3e8ff;stroke-width:.035;filter:drop-shadow(0 1px 2px rgba(0,0,0,.72));}
-.arrows .pin-glyph{stroke:#fff;stroke-width:.055;stroke-linecap:round;stroke-linejoin:round;fill:none;}
-.arrows .tactical-threat,.arrows .tactical-pin{vector-effect:non-scaling-stroke;}
-
-@keyframes arrowDraw { to { stroke-dashoffset:0; } }
-@keyframes arrowBreath { from { opacity:.68; } to { opacity:1; } }
-.checkmate-overlay.show { animation:fadeIn .42s ease-out; }
-.checkmate-icon { animation:popIn .65s cubic-bezier(.17,.89,.32,1.28), crownGlow 1.8s ease-in-out .65s infinite alternate; }
-@keyframes crownGlow { from { filter:drop-shadow(0 0 4px rgba(255,215,0,.25)); } to { filter:drop-shadow(0 0 19px rgba(255,215,0,.85)); } }
-#turn-indicator { transition:color .22s ease, background-color .22s ease; }
-#turn-indicator.turn-change-fx { animation:turnArrive .34s ease-out; }
-@keyframes turnArrive { from { transform:translateY(3px); opacity:.65; } to { transform:translateY(0); opacity:1; } }
-#turn-indicator.ai-thinking-fx { color:var(--brass); animation:aiThinkingPulse .9s ease-in-out infinite alternate; }
-@keyframes aiThinkingPulse { from { opacity:.72; } to { opacity:1; text-shadow:0 0 12px rgba(224,176,74,.4); } }
-.btn-analyze, .icon-btn, .tool-btn, .list-btn, .close-btn { transition:transform .16s var(--fx-ease), filter .16s ease, background-color .16s ease; }
-button:active { transform:scale(.975); }
-.motion-off *, .system-reduced-motion * { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
-
-
-/* Performance-tuned interactive piece motion: transform/opacity only. */
-.piece { transition: transform .14s cubic-bezier(.18,.78,.22,1) !important; transform-origin: 50% 58%; backface-visibility:hidden; }
-.sq.selected .piece { transform:translateY(-3px) scale(1.055); filter:drop-shadow(0 5px 5px rgba(0,0,0,.28)); }
-@media (hover:hover) and (pointer:fine) { .sq:has(.piece):hover .piece { transform:translateY(-2px) scale(1.035); filter:drop-shadow(0 4px 4px rgba(0,0,0,.25)); } }
-.piece.piece-landing { animation:pieceLanding .22s cubic-bezier(.2,.8,.25,1) both; }
-.piece.piece-promotion { animation:piecePromotion .38s cubic-bezier(.18,.78,.22,1) both; }
-@keyframes pieceLanding { 0%{transform:translateY(-7px) scale(1.10)} 62%{transform:translateY(1px) scale(.965)} 100%{transform:translateY(0) scale(1)} }
-@keyframes piecePromotion { 0%{transform:scale(.78) rotate(-8deg);filter:brightness(1.5)} 65%{transform:scale(1.12) rotate(3deg);filter:brightness(1.2)} 100%{transform:scale(1) rotate(0);filter:none} }
-.sq { transition: background-color .10s linear, box-shadow .12s ease-out, filter .10s linear !important; }
-.sq.selected { animation: squareSelect .48s ease-in-out infinite alternate; }
-.sq.fx-origin { animation: originFade .22s ease-out; }
-.sq.fx-origin .piece { animation:pieceDeparture .16s ease-in both; }
-@keyframes pieceDeparture { to{opacity:.55;transform:scale(.88)} }
-.sq.fx-arrival { animation: arrivalGlow .30s cubic-bezier(.18,.78,.22,1); }
-.sq.fx-capture { animation: captureImpact .28s cubic-bezier(.18,.78,.22,1); }
-.sq.fx-promotion { animation: promotionGlow .42s ease-out; }
-.capture-burst { animation-duration:.32s; }
-.sq.sq-in-check { animation: checkPulse .62s ease-in-out infinite alternate; }
-.sq.sq-in-check .piece { animation: kingThreat .62s ease-in-out infinite alternate; }
-.arrows line { transition: opacity .10s ease-out, stroke-width .10s ease-out; }
-.arrows line.arrow-enter { animation: arrowBreath .32s ease-out 1; }
-.checkmate-overlay.show { animation-duration:.24s; }
-.checkmate-icon { animation-duration:.34s, 1.2s; }
-#turn-indicator { transition: color .12s ease-out, background-color .12s ease-out; }
-#turn-indicator.turn-change-fx { animation-duration:.18s; }
-#turn-indicator.ai-thinking-fx { animation-duration:.7s; }
-
 </style>
 </head>
 <body>
@@ -306,16 +232,17 @@ button:active { transform:scale(.975); }
         </svg>
         <span>Chess AI <small>تحليل</small></span>
       </div>
-      <div class="seg">
+      <div class="seg" title="لونك في المباراة">
+        <span class="seg-l">ألعب بـ</span>
         <button id="btn-white" class="active" onclick="setPlayerColor('w')">أبيض</button>
         <button id="btn-black" onclick="setPlayerColor('b')">أسود</button>
       </div>
       <div class="h-btns">
-<button class="icon-btn" onclick="openModal('modes-modal')" aria-label="الأنماط"><i class="fa-solid fa-gamepad"></i></button>
-        <button class="icon-btn" onclick="openModal('io-modal')" aria-label="استيراد"><i class="fa-solid fa-file-import"></i></button>
-        <button class="icon-btn" id="btn-edit" onclick="toggleEditMode()" aria-label="تعديل"><i class="fa-solid fa-wrench"></i></button>
-        <button class="icon-btn" onclick="openModal('settings-modal')" aria-label="إعدادات"><i class="fa-solid fa-gear"></i></button>
-        <button class="icon-btn" onclick="resetGame()" aria-label="لعبة جديدة"><i class="fa-solid fa-rotate-right"></i></button>
+<button class="icon-btn" onclick="openModes()" aria-label="لعبة جديدة وأنماط اللعب" title="لعبة جديدة وأنماط اللعب"><i class="fa-solid fa-gamepad"></i></button>
+        <button class="icon-btn" onclick="openModal('io-modal')" aria-label="استيراد وتصدير FEN/PGN" title="استيراد وتصدير FEN/PGN"><i class="fa-solid fa-file-import"></i></button>
+        <button class="icon-btn" id="btn-edit" onclick="toggleEditMode()" aria-label="تعديل الرقعة" title="تعديل الرقعة"><i class="fa-solid fa-wrench"></i></button>
+        <button class="icon-btn" onclick="openModal('settings-modal')" aria-label="الإعدادات" title="الإعدادات"><i class="fa-solid fa-gear"></i></button>
+        <button class="icon-btn" onclick="resetGame()" aria-label="إعادة اللعبة" title="إعادة اللعبة بنفس الإعدادات"><i class="fa-solid fa-rotate-right"></i></button>
       </div>
     </header>
 
@@ -325,6 +252,7 @@ button:active { transform:scale(.975); }
       <span style="flex:1"></span>
     </div>
 
+    <div class="pstrip" id="strip-top"></div>
     <main class="stage">
       <div class="eval-bar-vertical" id="vertical-eval-container">
         <div id="eval-white-vert"></div>
@@ -335,55 +263,44 @@ button:active { transform:scale(.975); }
         <div class="board" id="board"></div>
         <svg class="arrows" viewBox="0 0 8 8">
           <defs>
-            <marker id="arrow-gold" markerUnits="userSpaceOnUse" markerWidth=".46" markerHeight=".46" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FFD700"/></marker>
-            <marker id="arrow-blue" markerUnits="userSpaceOnUse" markerWidth=".43" markerHeight=".43" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5b9bf0"/></marker>
-            <marker id="arrow-green" markerUnits="userSpaceOnUse" markerWidth=".40" markerHeight=".40" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#58b878"/></marker>
-            <marker id="arrow-threat-red" markerUnits="userSpaceOnUse" markerWidth=".44" markerHeight=".44" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker>
-            <marker id="arrow-pin-purple" markerUnits="userSpaceOnUse" markerWidth=".44" markerHeight=".44" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a855f7"/></marker>
+            <marker id="arrow-gold" markerWidth="3" markerHeight="3" refX="1.2" refY="1.5" orient="auto"><path d="M0 0 3 1.5 0 3z" fill="#FFD700"/></marker>
+            <marker id="arrow-blue" markerWidth="3" markerHeight="3" refX="1.2" refY="1.5" orient="auto"><path d="M0 0 3 1.5 0 3z" fill="#5b9bf0"/></marker>
           </defs>
-          <line id="arrow-alt" class="analysis-arrow arrow-good" stroke="#5b9bf0" stroke-width=".125" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" opacity=".92" style="display:none"/>
-          <line id="arrow-best" class="analysis-arrow arrow-best" stroke="#FFD700" stroke-width=".15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-gold)" opacity=".98" style="display:none"/>
-          <line id="arrow-third" class="analysis-arrow arrow-normal" stroke="#58b878" stroke-width=".115" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)" opacity=".90" style="display:none"/>
-          <g id="tactical-arrows" aria-hidden="true"></g>
+          <line id="arrow-alt" stroke="#5b9bf0" stroke-width=".16" stroke-linecap="round" marker-end="url(#arrow-blue)" opacity=".85" style="display:none"/>
+          <line id="arrow-best" stroke="#FFD700" stroke-width=".2" stroke-linecap="round" marker-end="url(#arrow-gold)" opacity=".92" style="display:none"/>
         </svg>
         <div class="checkmate-overlay" id="checkmate-overlay">
+          <button class="over-x" onclick="overDismissed=true;updateTurnIndicator()" aria-label="إغلاق">✕</button>
           <i class="fa-solid fa-crown checkmate-icon"></i>
-          <div class="checkmate-text">كش مات!</div>
+          <div class="checkmate-text" id="over-title">كش مات!</div>
           <div class="checkmate-subtext" id="checkmate-winner-text">فاز الأبيض</div>
+          <div class="over-btns"><button onclick="showSummary()">📊 الملخص</button><button onclick="openModes()">🎮 لعبة جديدة</button></div>
         </div>
       </div>
     </main>
+    <div class="pstrip" id="strip-bot"></div>
   </div>
 
   <section class="panel">
     <div class="top-panel-row">
       <div class="move-history" id="move-history"></div>
-      <div class="material-bar" id="material-bar">
-        <span class="mat-white" id="mat-white"></span>
-        <span class="mat-black" id="mat-black"></span>
-      </div>
     </div>
     <div class="meta-chips">
-      <span class="chip tappable" id="chip-phase" onclick="cyclePhase()"></span>
-      <span class="chip tappable" id="chip-style" onclick="openModal('settings-modal')"></span>
+      <span class="chip tappable" id="chip-phase" onclick="cyclePhase()" title="اضغط لتغيير المرحلة"></span>
+      <span class="chip tappable" id="chip-style" onclick="openModal('settings-modal')" title="الأسلوب — اضغط للتغيير"></span>
       <span class="chip" id="chip-opening"></span>
     </div>
     <div class="coach-box" id="coach-box">جاري قراءة الموقف...</div>
-    <div class="move-tier-row" role="group" aria-label="اقتراحات النقلات">
-      <button class="btn-analyze move-tier-btn tier-best is-active" id="btn-analyze" onclick="selectMoveTier('best')" title="عرض أفضل نقلة">
-        <span class="tier-dot"></span><span id="btn-analyze-text">أفضل نقلة</span>
-      </button>
-      <button class="move-tier-btn tier-second" id="btn-tier-second" onclick="selectMoveTier('second')" title="عرض ثاني أفضل نقلة">
-        <span class="tier-dot"></span><span>ثاني أفضل نقلة</span>
-      </button>
-      <button class="move-tier-btn tier-good" id="btn-tier-good" onclick="selectMoveTier('good')" title="عرض نقلة جيدة">
-        <span class="tier-dot"></span><span>نقلة جيدة 👍🏻</span>
-      </button>
-    </div>
+    <button class="btn-analyze" id="btn-analyze" onclick="analyzePosition()">
+      <i class="fa-solid fa-bolt"></i>
+      <span id="btn-analyze-text">أفضل نقلة</span>
+    </button>
     <div class="controls-row">
-      <button class="btn-sec" onclick="undoMove()"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="btn-sec" onclick="flipBoard()"><i class="fa-solid fa-arrows-rotate"></i></button>
+      <button class="btn-sec" onclick="undoMove()" aria-label="نقلة للخلف" title="نقلة للخلف"><i class="fa-solid fa-chevron-right"></i><span>السابق</span></button>
+      <button class="btn-sec" onclick="redoMove()" aria-label="نقلة للأمام" title="نقلة للأمام"><i class="fa-solid fa-chevron-left"></i><span>التالي</span></button>
       <div class="turn-indicator" id="turn-indicator" onclick="toggleTurnInEditMode()"></div>
+      <button class="btn-sec" onclick="flipBoard()" aria-label="قلب الرقعة" title="قلب الرقعة"><i class="fa-solid fa-arrows-rotate"></i><span>قلب</span></button>
+      <button class="btn-sec" onclick="openActions()" aria-label="المزيد" title="استسلام، تعادل، ملخص، حفظ…"><i class="fa-solid fa-ellipsis"></i><span>المزيد</span></button>
     </div>
   </section>
 </div>
@@ -391,29 +308,29 @@ button:active { transform:scale(.975); }
 <!-- Settings Modal -->
 <div class="modal" id="settings-modal" onclick="if(event.target===this)closeModal('settings-modal')">
   <div class="card">
-    <h3><i class="fa-solid fa-robot"></i> إعدادات الذكاء الاصطناعي</h3>
-    <div style="background:var(--raise); padding:10px; border-radius:8px; margin-bottom:12px; text-align:center; border:1px solid var(--brass);">
-      <i class="fa-solid fa-brain" style="color:var(--brass); font-size:20px; margin-bottom:5px;"></i>
+    <h3><i class="fa-solid fa-gear"></i> الإعدادات</h3>
+    <div class="mem-card">
+      <i class="fa-solid fa-brain"></i>
       <div style="font-size:13px; font-weight:bold;">الوضعيات التي تعلمها التطبيق</div>
       <div id="learned-count" style="font-size:20px; font-weight:900; color:var(--brass);">0</div>
     </div>
-    <h4>مستوى القوة</h4>
-    <div id="settings-levels"></div>
-    <h4>اعتماد المرحلة (اختيار يدوي)</h4>
-    <div id="settings-phase"></div>
-    <h4>أسلوب أساطير الشطرنج</h4>
-    <div id="settings-styles"></div>
-    <h4>المظهر والخيارات</h4><div id="settings-extra"></div>
-    <h4>شكل الرقعة</h4>
-    <div class="themes-grid" id="settings-themes"></div>
-    <h4>الصوت والاهتزاز</h4>
-    <div>
-      <button class="list-btn" id="btn-toggle-sound" onclick="toggleSound()"></button>
-      <button class="list-btn" id="btn-toggle-haptic" onclick="toggleHaptic()"></button>
+    <div class="tabs" id="pane-tabs"></div>
+    <div id="pane-players">
+      <h4>إعدادات كل طرف (نفس الخيارات للطرفين)</h4>
+      <div class="tabs" id="side-tabs"></div>
+      <div id="side-panel"></div>
     </div>
-    <h4>الخصم (الذكاء الاصطناعي)</h4>
-    <div>
-      <button class="list-btn" id="btn-toggle-ai" onclick="toggleAI()"></button>
+    <div id="pane-engine"></div>
+    <div id="pane-general">
+      <h4>عام</h4><div id="settings-general"></div>
+      <h4>شكل الرقعة</h4>
+      <div class="themes-grid" id="settings-themes"></div>
+      <h4>الصوت والاهتزاز</h4>
+      <div>
+        <button class="list-btn" id="btn-toggle-sound" onclick="toggleSound()"></button>
+        <button class="list-btn" id="btn-toggle-haptic" onclick="toggleHaptic()"></button>
+      </div>
+      <h4>المزامنة والنسخ الاحتياطي</h4><div id="settings-sync"></div>
     </div>
     <button class="close-btn" onclick="closeModal('settings-modal')">حفظ وإغلاق</button>
   </div>
@@ -446,13 +363,31 @@ button:active { transform:scale(.975); }
 </div>
 
 <div class="modal" id="modes-modal" onclick="if(event.target===this)closeModal('modes-modal')"><div class="card">
-<h3><i class="fa-solid fa-gamepad"></i> أنماط اللعب</h3>
+<h3><i class="fa-solid fa-gamepad"></i> لعبة جديدة</h3>
+<h4>١) ألعب بـ</h4><div class="chips-row" id="setup-color"></div>
+<h4>٢) الوقت (ساعة لكل طرف)</h4><div class="chips-row" id="setup-time"></div>
+<h4>٣) اختر النمط للبدء</h4>
 <div class="mode-grid">
-<button onclick="setMode('free')"><i class="fa-solid fa-magnifying-glass-chart"></i>تحليل حر<small>العب الطرفين وتعلّم</small></button>
 <button onclick="setMode('ai')"><i class="fa-solid fa-robot"></i>ضد الذكاء<small>6 مستويات</small></button>
-<button onclick="startDaily()"><i class="fa-solid fa-puzzle-piece"></i>اللغز اليومي<small>من Lichess</small></button>
+<button onclick="setMode('free')"><i class="fa-solid fa-magnifying-glass-chart"></i>تحليل حر<small>العب الطرفين وتعلّم</small></button>
+<button onclick="setMode('aivai')"><i class="fa-solid fa-microchip"></i>ذكاء ضد ذكاء<small>شاهد وتعلّم</small></button>
+<button onclick="closeModal('modes-modal');startDaily()"><i class="fa-solid fa-puzzle-piece"></i>اللغز اليومي<small>من Lichess</small></button>
 <button onclick="closeModal('modes-modal');openLibrary()"><i class="fa-solid fa-book-open"></i>مكتبتي<small>مبارياتي المحفوظة</small></button>
+<button onclick="closeModal('modes-modal');openModal('io-modal')"><i class="fa-solid fa-file-import"></i>استيراد مباراة<small>FEN أو PGN</small></button>
 </div><button class="close-btn" onclick="closeModal('modes-modal')">إغلاق</button></div></div>
+<div class="modal" id="actions-modal" onclick="if(event.target===this)closeModal('actions-modal')"><div class="card">
+<h3><i class="fa-solid fa-ellipsis"></i> المزيد</h3>
+<button class="list-btn" onclick="showSummary()">📊 ملخص المباراة<span>الدقة والأخطاء ومنحنى التقييم</span></button>
+<button class="list-btn" onclick="offerDraw()">🤝 عرض التعادل<span>للطرفين</span></button>
+<button class="list-btn" onclick="resignAction()">🏳️ استسلام<span>للطرف البشري</span></button>
+<button class="list-btn" id="act-pause" onclick="toggleAutoPlay()"></button>
+<button class="list-btn" onclick="saveAction()">💾 حفظ في «مكتبتي»<span>على جهازك</span></button>
+<button class="list-btn" onclick="downloadPGN()">⬇️ تنزيل ملف PGN<span>للمشاركة والتحليل</span></button>
+<button class="list-btn" onclick="closeModal('actions-modal');openModal('io-modal')">📥 استيراد / تصدير FEN وPGN<span>نسخ ولصق</span></button>
+<button class="close-btn" onclick="closeModal('actions-modal')">إغلاق</button></div></div>
+<div class="modal" id="sum-modal" onclick="if(event.target===this)closeModal('sum-modal')"><div class="card">
+<h3><i class="fa-solid fa-chart-line"></i> ملخص المباراة</h3><div id="sum-body"></div>
+<button class="close-btn" onclick="closeModal('sum-modal')">إغلاق</button></div></div>
 <div class="modal" id="lib-modal" onclick="if(event.target===this)closeModal('lib-modal')"><div class="card">
 <h3><i class="fa-solid fa-book-open"></i> مكتبتي</h3>
 <button class="list-btn" onclick="saveGame()">💾 حفظ المباراة الحالية<span>محلياً + سحابياً إن سجّلت</span></button>
@@ -482,7 +417,6 @@ const LEVELS = [
   [4,  'متوسط',  '~1200 Elo | يخطئ أحياناً',         4],
   [8,  'جيد',    '~1600 Elo | زلّات نادرة',         8],
   [12, 'محترف',  '~2000 Elo | دقيق جداً',        12],
-  [16, 'إنسان',  'سلوك بشري متنوع | لا يختار أفضل نقلة دائماً (حد 88%)', 10],
   [18, 'خبير',   '~2400 Elo | قريب من المحترفين',   18]
 ];
 
@@ -538,7 +472,6 @@ let lastMoveClassification = null;
 let aiThinking = false;
 
 let learnedDB = {};
-let activeAbortController = null;
 
 function loadLearningDB() {
   try {
@@ -570,109 +503,63 @@ function triggerHaptic(type) {
 
 let audioCtx = null;
 let masterGain = null;
-let audioLowpass = null;
 function initAudio() {
   try {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       masterGain = audioCtx.createGain();
-      audioLowpass = audioCtx.createBiquadFilter();
-      audioLowpass.type = 'lowpass';
-      audioLowpass.frequency.value = 2600;
-      audioLowpass.Q.value = 0.55;
       const comp = audioCtx.createDynamicsCompressor();
-      comp.threshold.value = -24;
-      comp.knee.value = 18;
-      comp.ratio.value = 2.2;
-      comp.attack.value = 0.012;
-      comp.release.value = 0.22;
-      masterGain.connect(audioLowpass);
-      audioLowpass.connect(comp);
-      comp.connect(audioCtx.destination);
+      masterGain.connect(comp); comp.connect(audioCtx.destination);
     }
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    // Softer overall output; preserve the user's volume preference without harsh peaks.
-    const targetVolume = Math.max(0, Math.min(0.34, (Number(settings.vol) || 0) * 0.34));
-    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    masterGain.gain.setTargetAtTime(targetVolume, audioCtx.currentTime, 0.055);
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    masterGain.gain.value = settings.vol;
     return audioCtx;
   } catch (e) { return null; }
 }
+function playNoise(ctx, time, duration, freq, q, vol) {
+  const bufferSize = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 3);
+  const src = ctx.createBufferSource(); src.buffer = buffer;
+  const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = freq; filter.Q.value = q;
+  const gain = ctx.createGain(); gain.gain.value = vol;
+  src.connect(filter); filter.connect(gain); gain.connect(masterGain); src.start(time);
+}
 function playTone(ctx, time, duration, freqStart, freqEnd, vol, type = 'sine') {
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
-  osc.type = type === 'triangle' ? 'sine' : type;
-  osc.frequency.setValueAtTime(Math.max(80, freqStart), time);
-  if (freqEnd && freqEnd !== freqStart) {
-    osc.frequency.exponentialRampToValueAtTime(Math.max(80, freqEnd), time + duration);
-  }
-  filter.type = 'lowpass';
-  filter.frequency.setValueAtTime(1900, time);
-  filter.Q.value = 0.45;
-  const peak = Math.max(0.0001, Math.min(0.075, vol));
-  const attack = Math.min(0.035, duration * 0.28);
-  gain.gain.setValueAtTime(0.0001, time);
-  gain.gain.exponentialRampToValueAtTime(peak, time + Math.max(0.012, attack));
-  gain.gain.setTargetAtTime(0.0001, time + Math.max(attack, duration * 0.48), Math.max(0.045, duration * 0.24));
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(masterGain);
-  osc.start(time);
-  osc.stop(time + duration + 0.18);
+  const osc = ctx.createOscillator(); const gain = ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freqStart, time);
+  if (freqEnd && freqEnd !== freqStart) osc.frequency.exponentialRampToValueAtTime(freqEnd, time + duration);
+  gain.gain.setValueAtTime(vol, time); gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+  osc.connect(gain); gain.connect(masterGain); osc.start(time); osc.stop(time + duration + 0.02);
 }
 const PIECE_WEIGHT = { p: 1.1, n: 1, b: .97, r: .92, q: .88, k: .8 };
 
 function playSound(type, moveObj) {
-  const hapticType = ({ move:'move', capture:'capture', check:'check', captureCheck:'check', castle:'castle', promote:'promote', illegal:'illegal', end:'end', draw:'medium', start:'light', undo:'light', select:'light', button:'light', threat:'check', ai:'light' })[type] || 'light';
-  triggerHaptic(hapticType);
+  triggerHaptic(type);
   if (!settings.sound || settings.vol <= 0) return;
-  const ctx = initAudio();
-  if (!ctx || !masterGain) return;
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-  const t = ctx.currentTime + 0.008;
-  const piece = moveObj && moveObj.piece ? moveObj.piece : 'p';
-  const pitch = ({p:1,n:1.08,b:1.04,r:.94,q:.88,k:.97})[piece] || 1;
-  const userVol = Math.max(.15, Math.min(1, Number(settings.vol) || .7));
-  const tone = (at, dur, f1, f2, level=.035) => playTone(ctx, t + at, dur, f1 * pitch, f2 * pitch, level * userVol, 'sine');
+  const ctx = initAudio(); if (!ctx) return;
+  const t = ctx.currentTime + 0.005;
+  const weight = ((moveObj && PIECE_WEIGHT[moveObj.piece]) || 1) * (0.97 + Math.random() * 0.06);
+  const playTap = (offset, vol) => { playNoise(ctx, t + offset, 0.07, 1700 * weight, 1.4, 0.9 * vol); playTone(ctx, t + offset, 0.09, 230 * weight, 95 * weight, 0.8 * vol); };
   switch (type) {
-    // Quiet wooden-like taps are represented by short, rounded sine notes—no broadband clicks.
-    case 'move': tone(0,.105,330,285,.032); tone(.018,.13,495,440,.014); break;
-    case 'capture': tone(0,.16,220,175,.044); tone(.035,.17,392,330,.022); break;
-    case 'check': tone(0,.22,523,494,.035); tone(.13,.27,659,622,.032); break;
-    case 'captureCheck': tone(0,.17,220,185,.036); tone(.12,.22,523,494,.028); tone(.25,.24,659,622,.024); break;
-    case 'castle': tone(0,.13,294,330,.026); tone(.11,.15,392,440,.024); break;
-    case 'promote': [392,494,587,659].forEach((f,i)=>tone(i*.095,.25,f,f*1.005,.026)); break;
-    case 'end': [392,494,587,784].forEach((f,i)=>tone(i*.14,.42,f,f*.998,.025)); break;
-    case 'draw': [494,440,392].forEach((f,i)=>tone(i*.16,.28,f,f*.998,.022)); break;
-    case 'illegal': tone(0,.12,220,196,.025); break;
-    case 'start': [330,392,494].forEach((f,i)=>tone(i*.09,.2,f,f*1.002,.021)); break;
-    case 'undo': tone(0,.16,440,330,.022); break;
-    case 'select': tone(0,.075,587,554,.012); break;
-    case 'button': tone(0,.085,440,415,.012); break;
-    case 'threat': tone(0,.18,440,415,.022); tone(.12,.2,554,523,.02); break;
-    case 'ai': tone(0,.09,392,415,.01); break;
+    case 'move': playTap(0, 1); break;
+    case 'capture': playNoise(ctx, t, 0.12, 1100 * weight, 0.9, 1.2); playTone(ctx, t, 0.14, 170 * weight, 60 * weight, 1); playTap(0.045, 0.9); break;
+    case 'check': playTap(0, 1); playTone(ctx, t + 0.04, 0.22, 988, 988, 0.25, 'triangle'); playTone(ctx, t + 0.04, 0.22, 1318, 1318, 0.12, 'triangle'); break;
+    case 'castle': playTap(0, 1); playTap(0.1, 0.9); break;
+    case 'promote': playTap(0, 0.8); [523, 659, 784, 1047].forEach((f, i) => playTone(ctx, t + 0.08 + i * 0.07, 0.25, f, f, 0.22, 'triangle')); break;
+    case 'end': playTap(0, 1); [392, 330, 262].forEach((f, i) => { playTone(ctx, t + 0.15 + i * 0.2, 0.9, f, f * 0.99, 0.3); playTone(ctx, t + 0.15 + i * 0.2, 0.6, f * 2, f * 2, 0.1); }); break;
+    case 'illegal': playTone(ctx, t, 0.09, 130, 110, 0.25, 'square'); playTone(ctx, t + 0.11, 0.09, 130, 110, 0.25, 'square'); break;
   }
 }
 
 function playMoveSound(move) {
   if (game.in_checkmate()) return playSound('end', move);
   if (game.in_stalemate() || game.in_draw()) return playSound('draw', move);
-  const isCheck = game.in_check();
-  if (move.promotion) return playSound('promote', move);
-  if (move.captured && isCheck) return playSound('captureCheck', move);
-  if (isCheck) return playSound('check', move);
-  if (move.captured) return playSound('capture', move);
-  if (move.flags && /[kq]/.test(move.flags)) return playSound('castle', move);
-  return playSound('move', move);
+  playSound(move.promotion ? 'promote' : game.in_check() ? 'check' : move.captured ? 'capture' : /[kq]/.test(move.flags) ? 'castle' : 'move', move);
 }
-function unlockChessAudio() {
-  if (!settings.sound) return;
-  const ctx = initAudio();
-  if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-}
-if (window.PointerEvent) document.addEventListener('pointerdown', unlockChessAudio, { once: true, passive: true });
-else document.addEventListener('touchstart', unlockChessAudio, { once: true, passive: true });
+
+document.addEventListener('pointerdown', () => initAudio(), { once: true });
 let toastTimeout;
 function showToast(msg) {
   triggerHaptic('light');
@@ -723,6 +610,7 @@ function renderBoard() {
     const legalMoves = (!isEditMode && selectedSquare) ? game.moves({ square: selectedSquare, verbose: true }) : [];
     const targets = new Set(legalMoves.map(m => m.to));
     const checkSquare = game.in_check() ? getKingSquare(game.turn()) : null;
+    const thr = (settings.threats && !isEditMode && !isOver()) ? threatSet(game.fen()) : null;
     const info = (lastMove && lastMoveClassification) ? getMoveBadgeInfo(lastMoveClassification.type) : null;
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
       const file = isBoardFlipped ? FILES[7 - f] : FILES[f], rank = isBoardFlipped ? RANKS[7 - r] : RANKS[r];
@@ -733,6 +621,7 @@ function renderBoard() {
       if (lastMove && (square === lastMove.from || square === lastMove.to)) c += ' last-move';
       if (square === selectedSquare) c += ' selected';
       if (square === checkSquare) c += ' sq-in-check';
+      if (thr && piece && thr.has(square)) c += ' threat';
       const mark = targets.has(square) ? (piece ? 'c' : 'd') : (isCastlingTarget(legalMoves, square) ? 'c' : '');
       const pk = piece ? (piece.color === 'w' ? piece.type.toUpperCase() : piece.type) : '';
       const lr = r === 7 ? file : '', lf = f === 0 ? rank : '';
@@ -746,19 +635,8 @@ function renderBoard() {
       if (badge) { const b = document.createElement('div'); b.className = 'move-badge-overlay ' + info.badgeClass; b.innerHTML = info.icon; el.appendChild(b); }
       if (mark) { const d = document.createElement('i'); d.className = mark === 'c' ? 'capture-ring' : 'move-dot'; el.appendChild(d); }
     }
-    updateMaterialBar();
+    renderStrips();
   } catch (e) { console.error(e); $('board').innerHTML = ''; }
-}
-
-function updateMaterialBar() {
-  let whiteScore = 0, blackScore = 0;
-  game.board().forEach(row => row.forEach(p => {
-    if (p) { if (p.color === 'w') whiteScore += PIECE_VALUES[p.type]; else blackScore += PIECE_VALUES[p.type]; }
-  }));
-  const diff = whiteScore - blackScore;
-  if (diff > 0) { $('mat-white').innerText = `+${diff}`; $('mat-black').innerText = ``; }
-  else if (diff < 0) { $('mat-white').innerText = ``; $('mat-black').innerText = `+${Math.abs(diff)}`; }
-  else { $('mat-white').innerText = `=`; $('mat-black').innerText = `=`; }
 }
 
 /* =========================================
@@ -778,7 +656,7 @@ function generateCoachExplanation(fen, score, mateIn, bestMoveUci) {
     const winner = mateIn > 0 ? 'الأبيض' : 'الأسود';
     const loser = mateIn > 0 ? 'الأسود' : 'الأبيض';
     html = `<strong class="mate-alert">🚨 إنذار كش مات!</strong> ${loser} في موقف ميؤوس منه. ${winner} يمكنه إماتة الملك خلال <strong>${Math.abs(mateIn)}</strong> نقلات كحد أقصى.`;
-    coachBox.innerHTML = html;
+    coachBox.innerHTML = html + coachExtras(fen, bestMoveUci);
     return;
   }
   const absScore = Math.abs(score);
@@ -801,7 +679,12 @@ function generateCoachExplanation(fen, score, mateIn, bestMoveUci) {
       }
     } catch(e) {}
   }
-  coachBox.innerHTML = html;
+  coachBox.innerHTML = html + coachExtras(fen, bestMoveUci);
+}
+function coachExtras(fen, uci) {
+  let h = ''; const d = uci && describeMove(fen, uci); if (d) h += `<br>🧠 <strong>الفكرة:</strong> ${d}`;
+  const lb = londonSan(fen, cfgOf(fen.split(' ')[1]).london); if (lb) h += `<br>📘 <strong>خطة لندن:</strong> ${lb}`;
+  return h;
 }
 
 function flashErrorSquare(square) {
@@ -825,6 +708,7 @@ function handleSquareTap(square) {
     else { selectedSquare = piece ? square : null; }
     return renderBoard();
   }
+  if (!puzzle && (isOver() || isAISide(game.turn()))) { if (!isOver() && piece) showToast('⏳ ليس دورك — ' + (aiThinking ? 'الخصم يفكر' : 'انتظر الخصم')); return renderBoard(); }
   if (selectedSquare) {
     if (selectedSquare === square) { selectedSquare = null; return renderBoard(); }
     const moves = game.moves({ square: selectedSquare, verbose: true });
@@ -834,7 +718,7 @@ function handleSquareTap(square) {
       move = moves.find(x => x.to[1] === square[1] && ((x.flags.includes('k') && square[0] === 'h') || (x.flags.includes('q') && square[0] === 'a')));
     }
     if (move) {
-      if (move.flags.includes('p')) { const from = selectedSquare; askPromotion(move.color).then(promo => executeMove(from, move.to, promo)); return; }
+      if (move.flags.includes('p') && !settings.autoQueen) { const from = selectedSquare; askPromotion(move.color).then(promo => executeMove(from, move.to, promo)); return; }
       return executeMove(selectedSquare, move.to, 'q');
     }
     flashErrorSquare(square);
@@ -851,10 +735,12 @@ function handleSquareTap(square) {
 }
 
 function executeMove(from, to, promo) {
+  if (gameEnd) return;
   const startEl = document.querySelector(`[data-square="${from}"] .piece`);
   const startRect = startEl ? startEl.getBoundingClientRect() : null;
   const move = game.move({ from, to, promotion: promo || 'q' });
   if (!move) return;
+  redoStack = []; { const ply = game.history().length; evalLog.length = Math.min(evalLog.length, ply); if (clock.on && ply > 2) clock[move.color] += clock.inc; }
   playMoveSound(move);
   lastMove = { from, to };
   selectedSquare = null;
@@ -875,13 +761,13 @@ function executeMove(from, to, promo) {
       const dy = startRect.top - endRect.top;
       endEl.style.transition = 'none'; endEl.style.transform = `translate(${dx}px, ${dy}px)`;
       void endEl.offsetWidth;
-      endEl.style.transition = 'transform 0.14s cubic-bezier(0.18, 0.78, 0.22, 1)';
+      endEl.style.transition = 'transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1)';
       endEl.style.transform = 'translate(0, 0)';
-      setTimeout(() => { if (endEl) endEl.style.transition = ''; }, 150);
+      setTimeout(() => { if (endEl) endEl.style.transition = ''; }, 200);
     }
   }
-  // ← تشغيل الذكاء الاصطناعي بعد نقلة اللاعب
-  if (settings.aiEnabled && !isEditMode && !puzzle) {
+  // تشغيل المحرك إن كان الطرف التالي يلعب به
+  if (anyAI() && !isEditMode && !puzzle) {
     setTimeout(maybeAIPlay, 600);
   }
 }
@@ -917,10 +803,10 @@ function askPromotion(color) {
       const pieceEl = sqEl ? sqEl.querySelector('.piece') : null;
       const width = sqEl ? sqEl.getBoundingClientRect().width : 48;
       ghostEl = document.createElement('div'); ghostEl.className = 'ghost-piece';
-      ghostEl.style.width = width + 'px'; ghostEl.style.height = width + 'px'; ghostEl.style.backgroundImage = dragState.pieceImg; ghostEl.style.left = '0'; ghostEl.style.top = '0'; ghostEl.style.transform = `translate3d(${dragState.startX}px, ${dragState.startY}px, 0) translate(-50%, -50%) scale(1.08)`;
+      ghostEl.style.width = width + 'px'; ghostEl.style.height = width + 'px'; ghostEl.style.backgroundImage = dragState.pieceImg;
       document.body.appendChild(ghostEl); if (pieceEl) pieceEl.style.opacity = '0';
     }
-    ghostEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(1.08)`;
+    ghostEl.style.left = e.clientX + 'px'; ghostEl.style.top = e.clientY + 'px';
     clearHighlights(); const targetSq = getSquareAt(e.clientX, e.clientY);
     if (targetSq) { const targetEl = document.querySelector(`[data-square="${targetSq}"]`); if (targetEl) targetEl.classList.add('hover-highlight'); }
     e.preventDefault();
@@ -940,7 +826,7 @@ function askPromotion(color) {
         move = moves.find(x => x.to[1] === toSq[1] && ((x.flags.includes('k') && toSq[0] === 'h') || (x.flags.includes('q') && toSq[0] === 'a')));
       }
       if (move) {
-        if (move.flags.includes('p')) askPromotion(move.color).then(promo => executeMove(fromSq, toSq, promo));
+        if (move.flags.includes('p') && !settings.autoQueen) askPromotion(move.color).then(promo => executeMove(fromSq, toSq, promo));
         else executeMove(fromSq, toSq, 'q');
       } else { renderBoard(); flashErrorSquare(toSq); }
     } else { renderBoard(); }
@@ -951,6 +837,7 @@ function askPromotion(color) {
     const sqEl = e.target.closest('.sq'); if (!sqEl) return;
     const square = sqEl.dataset.square; const piece = game.get(square);
     if (!piece || piece.color !== game.turn()) return;
+    if (!puzzle && (isOver() || isAISide(game.turn()))) return;
     dragState = { id: e.pointerId, square, startX: e.clientX, startY: e.clientY, isDragging: false, pieceImg: getPieceImage(piece.color === 'w' ? piece.type.toUpperCase() : piece.type) };
     window.addEventListener('pointermove', onPointerMove, { passive: false }); window.addEventListener('pointerup', onPointerUp); window.addEventListener('pointercancel', onPointerCancel);
   });
@@ -962,28 +849,28 @@ function askPromotion(color) {
    ========================================= */
 function updateTurnIndicator() {
   setTimeout(updatePhaseDisplay, 0);
-  const isWhite = game.turn() === 'w';
-  let text = '';
-  if (game.in_checkmate()) text = `كش مات! فاز ${isWhite ? 'الأسود' : 'الأبيض'}`;
-  else if (game.in_stalemate()) text = 'تعادل: جمود';
-  else if (game.insufficient_material()) text = 'تعادل: مادة ناقصة';
-  else if (game.in_threefold_repetition()) text = 'تعادل: تكرار';
-  else if (game.in_draw()) text = 'تعادل: 50 نقلة';
-  else text = (isWhite ? 'دور الأبيض' : 'دور الأسود') + (game.in_check() ? ' · كش!' : '');
+  const t = game.turn(), isWhite = t === 'w', over = isOver();
+  let text = '', title = 'كش مات!', sub = '';
+  if (gameEnd) { text = gameEnd.text; title = gameEnd.type === 'time' ? 'انتهى الوقت' : gameEnd.type === 'resign' ? 'استسلام' : 'تعادل'; sub = gameEnd.text; }
+  else if (game.in_checkmate()) { text = `كش مات! فاز ${isWhite ? 'الأسود' : 'الأبيض'}`; sub = isWhite ? 'فاز الأسود' : 'فاز الأبيض'; }
+  else if (game.in_stalemate()) { text = 'تعادل: جمود'; title = 'تعادل'; sub = 'جمود'; }
+  else if (game.insufficient_material()) { text = 'تعادل: مادة ناقصة'; title = 'تعادل'; sub = 'مادة ناقصة'; }
+  else if (game.in_threefold_repetition()) { text = 'تعادل: تكرار'; title = 'تعادل'; sub = 'تكرار النقلات'; }
+  else if (game.in_draw()) { text = 'تعادل: 50 نقلة'; title = 'تعادل'; sub = 'قاعدة 50 نقلة'; }
+  else { const who = !anyAI() || (settings.aiEnabled && settings.autoMe) ? 'دور ' + cName(t) : (colorKey(t) === 'me' ? 'دورك' : 'دور الخصم') + ' (' + cName(t) + ')'; text = who + (game.in_check() ? ' · كش!' : ''); }
   const indicator = $('turn-indicator');
   indicator.classList.toggle('tappable', isEditMode);
-  indicator.innerHTML = `<i class="turn-dot" style="background:${isWhite ? '#fff' : '#222'}"></i>${text}`;
-  const mateOverlay = $('checkmate-overlay');
-  if (game.in_checkmate()) {
-    $('checkmate-winner-text').innerText = isWhite ? 'فاز الأسود' : 'فاز الأبيض';
-    mateOverlay.classList.add('show');
-  } else { mateOverlay.classList.remove('show'); }
+  indicator.innerHTML = `<i class="turn-dot" style="background:${isWhite ? '#fff' : '#222'}"></i>${esc(text)}`;
+  $('over-title').textContent = title; $('checkmate-winner-text').innerText = sub;
+  $('checkmate-overlay').classList.toggle('show', over && !overDismissed);
+  if (over) saveGame(true);
+  renderStrips();
 }
 
 function updateEvalBar(score, mateIn = null) {
   let percentWhite = 50; let displayText = "0.0";
   if (mateIn !== null) { percentWhite = score > 0 ? 100 : 0; displayText = (score > 0 ? '' : '-') + 'M' + Math.abs(mateIn); }
-  else { percentWhite = Math.max(2, Math.min(98, 50 + Math.max(-10, Math.min(10, score)) * 5)); displayText = (score > 0 ? '+' : '') + score.toFixed(1); }
+  else { percentWhite = Math.max(2, Math.min(98, 50 + Math.max(-10, Math.min(10, score)) * 5)); displayText = settings.eng.unit === 'wp' ? Math.round(_wp(score)) + '%' : (score > 0 ? '+' : '') + score.toFixed(1); }
   $('eval-white-vert').style.height = percentWhite + '%';
   $('eval-text-vert').textContent = displayText;
 }
@@ -997,25 +884,15 @@ function getCurrentPhase() {
   if (totalMaterial <= 16 || (queens === 0 && totalMaterial <= 26)) return 'e';
   return moveCount <= 10 && totalMaterial >= 50 ? 'o' : 'm';
 }
+
 function updatePhaseDisplay() {
   renderMoveHistory();
   const phase = getCurrentPhase();
-  $('chip-phase').textContent = 'المرحلة: ' + PHASE_NAMES_AR[phase] + (settings.phase !== 'auto' ? ' (يدوي)' : '') + (settings.ph[phase] ? '' : ' (معطّلة)');
-  $('chip-style').textContent = settings.style !== 'off' ? '🎭 ' + STYLES[settings.style].n : '';
-  $('chip-opening').textContent = '';
-}
-
-function renderMoveHistory() {
-  const history = game.history();
-  const el = $('move-history');
-  if (!history.length) { el.innerHTML = ''; return; }
-  const turn = game.turn(); const fullMove = parseInt(game.fen().split(' ')[5]) || 1;
-  let moveNum = turn === 'w' ? fullMove - 1 : fullMove; let col = turn === 'w' ? 'b' : 'w';
-  const moves = [];
-  for (let i = history.length - 1; i >= 0; i--) { moves.push({ num: moveNum, col, san: history[i] }); if (col === 'w') { col = 'b'; moveNum--; } else col = 'w'; }
-  moves.reverse();
-  el.innerHTML = moves.map((m, i) => m.col === 'w' ? `<b>${m.num}.</b> ${m.san}` : (i === 0 ? `<b>${m.num}…</b> ${m.san}` : m.san)).join(' ');
-  el.scrollLeft = 1e6;
+  $('chip-phase').textContent = 'المرحلة: ' + PHASE_NAMES_AR[phase] + (settings.phase !== 'auto' ? ' (يدوي)' : '');
+  const st = SIDE_KEYS.filter(k => settings[k].style !== 'off').map(k => (k === 'me' ? 'أنت' : 'الخصم') + ': ' + STYLES[settings[k].style].n);
+  $('chip-style').textContent = st.length ? '🎭 ' + st.join(' | ') + (settings.ph[phase] ? '' : ' (متوقف في هذه المرحلة)') : '';
+  const on = openingName(); $('chip-opening').textContent = on ? '📖 ' + on : '';
+  renderStrips();
 }
 
 function cyclePhase() {
@@ -1032,33 +909,7 @@ function cyclePhase() {
 function openModal(id) { triggerHaptic('light'); $(id).classList.add('show'); }
 function closeModal(id) { triggerHaptic('light'); $(id).classList.remove('show'); }
 
-function buildSettingsUI() {
-  if (!THEMES[settings.theme]) settings.theme = 0;
-  settings.ph = Object.assign({ o: true, m: true, e: true }, settings.ph || {});
-  $('settings-levels').innerHTML = LEVELS.map(l => `<button class="list-btn ${settings.level === l[0] ? 'active' : ''}" data-l="${l[0]}">${l[1]}<span>${l[2]}</span></button>`).join('');
-  $('settings-levels').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.level = +btn.dataset.l; saveSettings(); buildSettingsUI(); if (settings.aiEnabled) setTimeout(maybeAIPlay, 200); } };
-  if (!STYLES[settings.style]) settings.style = 'off';
-  if (!['auto', 'o', 'm', 'e'].includes(settings.phase)) settings.phase = 'auto';
-  $('settings-phase').innerHTML = PHASES.map(p => `<button class="list-btn ${settings.phase === p[0] ? 'active' : ''}" data-k="${p[0]}">${p[1]}<span>${p[2]}</span></button>`).join('');
-  $('settings-phase').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.phase = btn.dataset.k; saveSettings(); clearAnalysis(); buildSettingsUI(); updatePhaseDisplay(); } };
-  $('settings-styles').innerHTML = Object.keys(STYLES).map(k => `<button class="list-btn ${settings.style === k ? 'active' : ''}" data-k="${k}">${STYLES[k].n}<span>${STYLES[k].d}</span></button>`).join('');
-  $('settings-styles').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.style = btn.dataset.k; saveSettings(); clearAnalysis(); buildSettingsUI(); updatePhaseDisplay(); } };
-  $('settings-themes').innerHTML = THEMES.map((t, i) => `<button class="${settings.theme === i ? 'active' : ''}" data-i="${i}" aria-label="${t[0]}" style="background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)"></button>`).join('');
-  $('settings-themes').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.theme = +btn.dataset.i; saveSettings(); buildSettingsUI(); } };
-  $('btn-toggle-sound').innerHTML = settings.sound ? 'الصوت: مفعّل <span>اضغط للإيقاف</span>' : 'الصوت: متوقف <span>اضغط للتفعيل</span>';
-  $('btn-toggle-haptic').innerHTML = settings.haptic ? 'الاهتزاز: مفعّل <span>على الجوال</span>' : 'الاهتزاز: متوقف <span>اضغط للتفعيل</span>';
-  const aiBtn = $('btn-toggle-ai');
-  if (aiBtn) {
-    const lvlName = (LEVELS.find(l => l[0] === settings.level) || LEVELS[0])[1];
-    aiBtn.innerHTML = settings.aiEnabled
-      ? `الخصم: مفعّل <span>المستوى: ${lvlName}</span>`
-      : `الخصم: متوقف <span>اضغط للتفعيل</span>`;
-  }
-  const theme = THEMES[settings.theme];
-  document.documentElement.style.setProperty('--light', theme[1]);
-  document.documentElement.style.setProperty('--dark', theme[2]);
-}
-function toggleSound() { triggerHaptic('light'); settings.sound = !settings.sound; saveSettings(); buildSettingsUI(); if (settings.sound) playSound('button'); }
+function toggleSound() { triggerHaptic('light'); settings.sound = !settings.sound; saveSettings(); buildSettingsUI(); playSound('move'); }
 function toggleHaptic() { settings.haptic = !settings.haptic; saveSettings(); buildSettingsUI(); if (settings.haptic) triggerHaptic('light'); }
 
 /* =========================================
@@ -1104,7 +955,7 @@ function toggleEditMode() {
   $('btn-edit').classList.toggle('active', isEditMode); $('edit-palette').classList.toggle('show', isEditMode);
   renderBoard(); updateTurnIndicator(); autoEvaluate();
   if (isEditMode) showToast('اضغط على مؤشر الدور لتبديل من يلعب');
-  else if (settings.aiEnabled) setTimeout(maybeAIPlay, 400);
+  else if (anyAI()) setTimeout(maybeAIPlay, 400);
 }
 function toggleTurnInEditMode() { if (!isEditMode) return; triggerHaptic('light'); setFen(p => p[1] = p[1] === 'w' ? 'b' : 'w'); updateTurnIndicator(); autoEvaluate(); }
 
@@ -1114,11 +965,11 @@ function loadFEN() {
   triggerHaptic('light');
   try {
     if (game.load(fen)) {
-      closeModal('io-modal'); game.load(fen);
+      closeModal('io-modal'); game.load(fen); resetSession();
       selectedSquare = null; lastMove = null; lastMoveClassification = null;
       renderBoard(); updateTurnIndicator(); autoEvaluate();
       showToast('تم تحميل FEN بنجاح');
-      if (settings.aiEnabled) setTimeout(maybeAIPlay, 500);
+      if (anyAI()) setTimeout(maybeAIPlay, 500);
     } else { showToast('كود FEN غير صالح'); }
   } catch (e) { showToast('كود FEN غير صالح'); }
 }
@@ -1128,13 +979,13 @@ function loadPGN() {
   triggerHaptic('light');
   try {
     if (game.load_pgn(pgn)) {
-      closeModal('io-modal');
+      closeModal('io-modal'); resetSession();
       selectedSquare = null; lastMove = null; lastMoveClassification = null;
       const history = game.history({ verbose: true });
       if (history.length > 0) { const last = history[history.length - 1]; lastMove = { from: last.from, to: last.to }; }
       renderBoard(); updateTurnIndicator(); autoEvaluate();
       showToast('تم تحميل PGN بنجاح');
-      if (settings.aiEnabled) setTimeout(maybeAIPlay, 500);
+      if (anyAI()) setTimeout(maybeAIPlay, 500);
     } else { showToast('نص PGN غير صالح'); }
   } catch (e) { showToast('نص PGN غير صالح'); }
 }
@@ -1145,24 +996,18 @@ function setPlayerColor(color) {
   $('btn-black').classList.toggle('active', color === 'b');
   isBoardFlipped = color === 'b';
   renderBoard(); drawBestMoveArrows();
-  if (settings.aiEnabled) setTimeout(maybeAIPlay, 300);
+  if (anyAI()) setTimeout(maybeAIPlay, 300);
 }
 function flipBoard() { triggerHaptic('light'); isBoardFlipped = !isBoardFlipped; renderBoard(); drawBestMoveArrows(); }
-function resetGame() {
-  triggerHaptic('light'); playSound('start'); puzzle = null; game.reset(); selectedSquare = null; lastMove = null;
-  if (isEditMode) { isEditMode = false; $('btn-edit').classList.remove('active'); $('edit-palette').classList.remove('show'); }
-  clearAnalysis(); previousEval = 0; lastMoveClassification = null;
-  renderBoard(); updateTurnIndicator(); autoEvaluate();
-  if (settings.aiEnabled) setTimeout(maybeAIPlay, 500);
-}
-function undoMove() {
+function resetGame(fromMode) {
   triggerHaptic('light');
-  if (isEditMode) return showToast('أغلق وضع التعديل أولاً');
-  game.undo(); const history = game.history({ verbose: true }); const last = history[history.length - 1];
-  lastMove = last ? { from: last.from, to: last.to } : null; selectedSquare = null;
-  clearAnalysis(); lastMoveClassification = null; renderBoard(); updateTurnIndicator(); autoEvaluate(); playSound('undo');
+  if (!puzzle && game.history().length >= 6 && saveGame(true)) showToast('💾 حُفظت المباراة السابقة في «مكتبتي»');
+  playSound('start'); puzzle = null; game.reset(); selectedSquare = null; lastMove = null;
+  if (isEditMode) { isEditMode = false; $('btn-edit').classList.remove('active'); $('edit-palette').classList.remove('show'); }
+  clearAnalysis(); previousEval = 0; lastMoveClassification = null; resetSession();
+  renderBoard(); updateTurnIndicator(); autoEvaluate();
+  if (anyAI()) setTimeout(maybeAIPlay, 500);
 }
-
 /* =========================================
    8. AI Analysis
    ========================================= */
@@ -1195,94 +1040,38 @@ function classifyMove(beforeEval, afterEval, move, bestMoveUci, legalMovesCount)
   return { type: 'good' };
 }
 
-async function fetchLichessEval(fen, signal) {
-  const res = await fetch(`https://lichess.org/api/cloud-eval?fen=${encodeURIComponent(fen)}&multiPv=5`, { signal });
-  if (!res.ok) throw new Error('Lichess failed');
-  const data = await res.json();
-  if (!data || !data.pvs || data.pvs.length === 0) throw new Error('Invalid Lichess eval');
-  const pv = data.pvs[0];
-  return {
-    bestMoveUci: pv.moves.split(' ')[0],
-    evalScore: pv.mate !== undefined ? (pv.mate > 0 ? 99 : -99) : (pv.cp || 0) / 100,
-    mateIn: pv.mate !== undefined ? pv.mate : null,
-    lines: packLines(data.pvs)
-  };
-}
-
-async function fetchChessApiEval(fen, signal) {
-  const res = await fetch(`https://chess-api.com/v1`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fen: fen, depth: 10 }), signal
-  });
-  if (!res.ok) throw new Error('Chess-API failed');
-  const data = await res.json();
-  if (!data || !data.from || !data.to) throw new Error('Invalid Chess-API eval');
-  let evalScore = 0, mateIn = null;
-  if (data.mate !== undefined && data.mate !== null) {
-    mateIn = parseInt(data.mate);
-    evalScore = mateIn > 0 ? 99 : -99;
-  } else if (data.eval !== undefined) {
-    if (typeof data.eval === 'string' && data.eval.includes('#')) {
-      mateIn = parseInt(data.eval.replace('#', '').replace('-', ''));
-      if (data.eval.includes('-')) mateIn = -mateIn;
-      evalScore = mateIn > 0 ? 99 : -99;
-    } else {
-      evalScore = data.eval / 100;
-    }
-  }
-  return { bestMoveUci: data.from + data.to, evalScore: evalScore, mateIn: mateIn };
-}
-
 async function autoEvaluate(isPlayerMove = false, moveObj = null) {
-  if (isEditMode) return;
+  if (isEditMode || !settings.eng.auto) return;
   clearTimeout(autoEvalTimeout);
-  autoEvalTimeout = setTimeout(() => runAutoEval(moveObj, 0), 200);
+  autoEvalTimeout = setTimeout(() => runAutoEval(moveObj, 0), 60);
 }
 async function runAutoEval(moveObj, attempt) {
   const coachBox = $('coach-box');
+  if (gameEnd) { updateEvalBar(0, null); coachBox.innerHTML = `<strong>🏁 ${esc(gameEnd.text)}</strong>`; return; }
   if (game.game_over()) {
     if (game.in_checkmate()) { updateEvalBar(game.turn() === 'b' ? 99 : -99, 1); coachBox.innerHTML = `<strong class="mate-alert">🏆 كش مات! المباراة انتهت.</strong>`; }
     else { updateEvalBar(0, null); coachBox.innerHTML = `<strong>🤝 تعادل.</strong>`; }
     return;
   }
-  const startFen = game.fen(), cf = getCleanFen(), cached = !!learnedDB[cf];
+  const startFen = game.fen(), cf = getCleanFen(), cached = !!learnedDB[cf], side = cfgOf(game.turn()), ply0 = game.history().length;
   let bc = null, bn = 0;
   if (moveObj) { const u = game.undo(); if (u) { bc = getCleanFen(); bn = game.moves().length; if (!game.move({ from: u.from, to: u.to, promotion: u.promotion })) game.load(startFen); } }
   try {
     const r = await getAnalysis(cf, 10);
+    if (game.history().length >= ply0) evalLog[ply0] = r.evalScore;   // keep the eval even if the next move was already played
     if (game.fen() !== startFen) return;
     updateEvalBar(r.evalScore, r.mateIn);
-    const H = settings.humanHints ? humanize(startFen, r) : null;
-    generateCoachExplanation(startFen, r.evalScore, r.mateIn, H ? H.m1 : r.bestMoveUci);
-    bestMoveData = { m1: H ? H.m1 : r.bestMoveUci, m2: H ? H.m2 : null, ev: r.evalScore, mate: r.mateIn, src: cached ? 'ذاكرة' : 'AI تلقائي', lines: H ? [] : r.lines };
-    drawBestMoveArrows();
+    const H = side.human ? humanize(startFen, r, side) : null, sb = H ? null : styleBest(startFen, r, side), m1 = H ? H.m1 : (sb || r.bestMoveUci);
+    generateCoachExplanation(startFen, r.evalScore, r.mateIn, m1);
+    bestMoveData = { m1, m2: H ? H.m2 : null, ev: r.evalScore, mate: r.mateIn, src: cached ? 'ذاكرة' : 'AI تلقائي', lines: H ? [] : r.lines };
+    if (settings.autoArrows !== false) drawBestMoveArrows();
     const be = moveObj && bc && learnedDB[bc];
-    if (be) { lastMoveClassification = classifyMove(be.evalScore, r.evalScore, moveObj, be.bestMoveUci, bn); renderBoard(); }
-    previousEval = r.evalScore;
+    if (be) { lastMoveClassification = classifyMove(be.evalScore, r.evalScore, moveObj, be.bestMoveUci, bn); noteMove(moveObj, lastMoveClassification); renderBoard(); }
+    previousEval = r.evalScore; renderStrips();
   } catch (e) {
     if (game.fen() !== startFen || isEditMode) return;
-    // Keep all move-tier controls useful even if the online analysis service
-    // has no cached evaluation or is temporarily unavailable.
-    try {
-      const legalNow = new Chess(startFen).moves({ verbose: true });
-      if (legalNow.length) {
-        const fallbackUci = legalNow[0].from + legalNow[0].to + (legalNow[0].promotion || '');
-        const fallbackResult = { bestMoveUci: fallbackUci, lines: [] };
-        const candidates = engineArrowCandidates(startFen, fallbackResult);
-        if (game.fen() === startFen && candidates.length) {
-          bestMoveData = {
-            m1: candidates[0]?.uci || fallbackUci,
-            m2: candidates[1]?.uci || null,
-            m3: candidates[2]?.uci || null,
-            arrowCandidates: candidates,
-            src: 'اقتراحات احتياطية',
-            lines: []
-          };
-          drawBestMoveArrows();
-        }
-      }
-    } catch (fallbackError) { console.warn('Local move suggestions:', fallbackError); }
-    if (e.message !== 'nodata' && attempt < 2) { clearTimeout(autoEvalTimeout); autoEvalTimeout = setTimeout(() => runAutoEval(moveObj, attempt + 1), 4000 * (attempt + 1)); }
+    if (e.message === 'cancel') { if (attempt < 5) { clearTimeout(autoEvalTimeout); autoEvalTimeout = setTimeout(() => runAutoEval(moveObj, attempt + 1), 250); } return; }
+    if (e.message !== 'nodata' && attempt < 3) { clearTimeout(autoEvalTimeout); autoEvalTimeout = setTimeout(() => runAutoEval(moveObj, attempt + 1), 1200 * (attempt + 1)); }
   }
 }
 
@@ -1291,203 +1080,288 @@ async function analyzePosition() {
   if (puzzle && !puzzle.busy) { bestMoveData = { m1: puzzle.sol[puzzle.i], m2: null }; drawBestMoveArrows(); return showToast('💡 تلميح: الحركة الذهبية على الرقعة'); }
   if (isAnalyzing) return;
   if (isEditMode) return showToast('أغلق وضع التعديل أولاً');
-  if (game.game_over()) return showToast($('turn-indicator').textContent.trim());
+  if (isOver()) return showToast($('turn-indicator').textContent.trim());
   isAnalyzing = true; analyzeSince = Date.now();
   const btn = $('btn-analyze'); btn.disabled = true;
   $('btn-analyze-text').textContent = 'جارٍ التحليل…';
   const spinner = document.createElement('i'); spinner.className = 'spinner'; btn.appendChild(spinner);
   clearAnalysis();
-  const startFen = game.fen(), cf = getCleanFen(), cached = !!learnedDB[cf];
+  const startFen = game.fen(), cf = getCleanFen(), cached = !!learnedDB[cf], turn = game.turn(), side = cfgOf(turn);
   try {
-    const r = await Promise.race([getAnalysis(cf, settings.level >= 18 ? 16 : 12), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]);
+    const r = await Promise.race([getAnalysis(cf, 16), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]);
     if (game.fen() !== startFen) return;
     const cl = r.lines || [];
-    const rd = { lines: cl.slice(0, linesCount()), m1: r.bestMoveUci, m2: cl[1] ? cl[1].moves.split(' ')[0] : null, ev: r.evalScore, mate: r.mateIn, src: cached ? 'ذاكرة' : 'AI' };
-    const H = settings.humanHints ? humanize(startFen, r) : null;
-    if (H) { rd.m1 = H.m1; rd.m2 = H.m2; rd.lines = []; }
+    const rd = { lines: cl.slice(0, linesCount(side)), m1: r.bestMoveUci, m2: cl[1] ? cl[1].moves.split(' ')[0] : null, ev: r.evalScore, mate: r.mateIn, src: cached ? 'ذاكرة' : 'AI' };
+    const H = side.human ? humanize(startFen, r, side) : null, sb = H ? null : styleBest(startFen, r, side);
+    if (H) { rd.m1 = H.m1; rd.m2 = H.m2; rd.lines = []; } else if (sb) rd.m1 = sb;
     bestMoveData = rd;
     updateEvalBar(rd.ev, rd.mate);
     generateCoachExplanation(startFen, rd.ev, rd.mate, rd.m1);
-    drawBestMoveArrows(); if (H) showHuman(H); else showLines(rd);
-  } catch (e) { if (game.fen() === startFen) showToast(failMsg()); }
+    drawBestMoveArrows(); if (H) showHuman(H, side, colorKey(turn) === 'me'); else showLines(rd);
+    playSound('check');
+  } catch (e) { if (game.fen() === startFen && e.message !== 'cancel') showToast(failMsg()); }
   finally { isAnalyzing = false; btn.disabled = false; spinner.remove(); $('btn-analyze-text').textContent = 'أفضل نقلة'; }
 }
 
 /* =========================================
    8.5 AI Play Engine (Level-based Opponent)
    ========================================= */
-function getAIConfig(level) {
-  return LEVELS.find(l => l[0] === level) || LEVELS[LEVELS.length - 1];
+/* ===== Human simulation v2 — realistic human-like opponent (toggle: settings.humanMoves) =====
+   1) common-opening book weighted by real-world popularity   2) engine candidate lines weighed by win-probability loss
+   3) human intuition prior (captures, recaptures, checks, development, castling, no long retreats, answering threats…)
+   4) level/complexity-dependent oversights (hung pieces, missed mates)   5) per-game "personality"   6) human thinking time */
+const HUMAN = {   // T: engine-error temperature (pawns) | err: base off-engine probability | g: weight of human intuition | aw: awareness of hanging pieces/mates | sg: personal noise
+  1:  { T: 1.6, err: .25,  g: 1,   aw: .35, sg: .9 },
+  2:  { T: 1.0, err: .15,  g: .8,  aw: .6,  sg: .7 },
+  4:  { T: .6,  err: .08,  g: .6,  aw: .9,  sg: .5 },
+  8:  { T: .35, err: .04,  g: .4,  aw: .97, sg: .35 },
+  12: { T: .2,  err: .015, g: .25, aw: 1,   sg: .2 },
+  18: { T: .1,  err: .005, g: .12, aw: 1,   sg: .1 }
+};
+const pickW = a => { let r = Math.random() * a.reduce((t, x) => t + x.w, 0); for (const x of a) { r -= x.w; if (r <= 0) return x; } return a[a.length - 1]; };
+const _wp = x => 100 / (1 + Math.exp(-.368 * Math.max(-40, Math.min(40, x))));          // pawns → win% (Lichess curve)
+const _rn = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
+const _fi = s => 'abcdefgh'.indexOf(s[0]), _ri = s => +s[1] - 1;
+const _cent = s => 3.5 - Math.max(Math.abs(_fi(s) - 3.5), Math.abs(_ri(s) - 3.5));
+const _dist = (a, b) => Math.max(Math.abs(_fi(a) - _fi(b)), Math.abs(_ri(a) - _ri(b)));
+
+/* per-game personality: some opponents love checks/captures, some love development/trades (stays consistent through the game) */
+let HPERSONA = null;
+function humanPersona(det, col) {
+  if (det) return { chk: 1, cap: 1, dev: 1, trd: 0 };
+  const n = (typeof game !== 'undefined' && game.history) ? game.history().length : 0; HPERSONA = HPERSONA || {};
+  if (!HPERSONA[col] || n <= 1) HPERSONA[col] = { chk: .6 + Math.random() * .9, cap: .75 + Math.random() * .6, dev: .7 + Math.random() * .6, trd: Math.random() * 1.2 - .6 };
+  return HPERSONA[col];
+}
+/* my pieces the opponent could win material from right now */
+function humanThreats(fen) {
+  try {
+    const p = fen.split(' '); p[1] = p[1] === 'w' ? 'b' : 'w'; p[3] = '-';
+    const o = new Chess(p.join(' ')), out = {};
+    for (const x of o.moves({ verbose: true })) if (x.captured) { const e = exNet(o, x); if (e > 0) out[x.to] = Math.max(out[x.to] || 0, e); }
+    return out;
+  } catch (e) { return {}; }
+}
+function humanCtx(fen, det) {
+  const g = new Chess(fen), p = fen.split(' '), me = g.turn(), full = parseInt(p[5]) || 1;
+  let last = null, prev = null;
+  try { if (typeof game !== 'undefined' && game.fen() === fen) { const h = game.history({ verbose: true }); last = h[h.length - 1] || null; prev = h[h.length - 2] || null; } } catch (e) {}
+  let mat = 0, np = 0; const board = g.board();
+  board.forEach(r => r.forEach(x => { if (x) { mat += (x.color === me ? 1 : -1) * PIECE_VALUES[x.type]; if (x.type !== 'p' && x.type !== 'k') np++; } }));
+  return { g, me, full, last, prev, mat, np, board, thr: g.in_check() ? {} : humanThreats(fen), per: humanPersona(det, me) };
+}
+function humanFile(c, f) {   // pawns on a file: own / enemy
+  let own = false, opp = false;
+  for (let r = 0; r < 8; r++) { const x = c.board[r][f]; if (x && x.type === 'p') { if (x.color === c.me) own = true; else opp = true; } }
+  return { own, opp };
+}
+/* how "natural" a move feels to a human (log-odds) */
+function humanPrior(m, c, cfg, det) {
+  const v = PIECE_VALUES, per = c.per, op = c.full <= 12, early = c.full <= 8, home = c.me === 'w' ? '1' : '8', start = c.me === 'w' ? '2' : '7';
+  const castle = m.flags.includes('k') || m.flags.includes('q'), chk = m.san.includes('+'), mate = m.san.includes('#');
+  let s = 0;
+  if (m.captured) {
+    s += (.9 + .25 * v[m.captured]) * per.cap;
+    if (c.last && m.to === c.last.to) s += 1.4 + (c.last.captured ? .6 : 0);                // recapture / take the piece that just moved
+    if (v[m.captured] >= v[m.piece]) s += c.mat >= 3 ? .6 + per.trd * .5 : c.mat <= -3 ? -.4 : 0;   // trade when ahead, avoid when behind
+  }
+  if (mate) s += 5; else if (chk) s += .8 * per.chk;
+  if (castle) s += c.full <= 16 ? 1.5 : .3;
+  if (m.promotion) s += m.promotion === 'q' ? 3 : -2;
+  if (op && (m.piece === 'n' || m.piece === 'b') && m.from[1] === home) s += .9 * per.dev;      // development
+  if (m.piece === 'n') s += .35 * (_cent(m.to) - _cent(m.from)); else if (m.piece === 'b') s += .15 * (_cent(m.to) - _cent(m.from));
+  if (m.piece === 'p' && early && 'de'.includes(m.from[0]) && m.from[1] === start && !m.captured) s += .9 * per.dev;   // central pawn
+  if (m.piece === 'q' && early && !m.captured && !chk) s -= .4 + .8 * (1 - cfg.sg);          // early queen (beginners do it more)
+  if (m.piece === 'k' && !castle && !c.g.in_check() && c.full <= 20) s -= 1.6;                // king walks
+  if (m.piece === 'p' && op && 'ah'.includes(m.from[0]) && !m.captured) s -= .5;              // edge pawns
+  if (early && c.prev && m.from === c.prev.to && m.piece !== 'p' && !m.captured) s -= .8;     // same piece again
+  const dr = (m.to[1] - m.from[1]) * (c.me === 'w' ? 1 : -1);
+  if (dr <= -2 && m.piece !== 'p' && m.piece !== 'k' && !m.captured && !chk && !c.thr[m.from]) s -= .8 + .2 * (-dr - 2);   // humans rarely see long retreats
+  if (c.thr[m.from]) s += 1.4 + .15 * c.thr[m.from];                                          // save the attacked piece
+  if (m.piece === 'p' && c.np <= 4 && !m.captured) s += .4 + .8 * ((c.me === 'w' ? m.to[1] - 1 : 8 - m.to[1]) / 6);   // endgame pawn pushes
+  if (m.piece === 'k' && c.np <= 2) s += .3 * (_cent(m.to) - _cent(m.from));
+  if (m.piece === 'r' && !m.captured) { const f = humanFile(c, _fi(m.to)); s += !f.own ? (!f.opp ? .8 : .5) : 0; }
+  if (c.last) { const d = _dist(m.to, c.last.to); s += d <= 1 ? .5 : d <= 2 ? .25 : 0; }     // attention stays near the last move
+  if (!det) s += _rn() * cfg.sg;                                                              // individual quirks
+  return Math.max(-4, Math.min(7, s));
+}
+function humanMate1(g, m) {
+  g.move(m); let bad = false;
+  for (const o of g.moves({ verbose: true })) { g.move(o); const mt = g.in_checkmate(); g.undo(); if (mt) { bad = true; break; } }
+  g.undo(); return bad;
+}
+function humanComplexity(c, legal) {
+  let x = Math.min(1, legal.length / 45) + Math.min(.6, legal.filter(m => m.captured).length * .1) + Object.keys(c.thr).length * .25;
+  if (c.g.in_check()) x -= .2; if (c.np <= 2) x *= .8;
+  return Math.max(0, Math.min(1.6, x));
 }
 
-/* ===== Human-like opponent: level-based natural mistakes, varied choices, human think-time ===== */
-const HUMAN = { 1: { T: 1.6, err: .25 }, 2: { T: 1.0, err: .15 }, 4: { T: .6, err: .08 }, 8: { T: .35, err: .04 }, 12: { T: .2, err: .015 }, 16: { T: .48, err: .12 }, 18: { T: .1, err: .005 } };
-const pickW = a => { let r = Math.random() * a.reduce((t, x) => t + x.w, 0); for (const x of a) { r -= x.w; if (r <= 0) return x; } return a[a.length - 1]; };
-function humanDist(fen, level, r, det) {   // probability of each move being played by a human of this level
-  const g = new Chess(fen), cfg = HUMAN[level] || HUMAN[18], sgn = g.turn() === 'w' ? 1 : -1, legal = g.moves({ verbose: true });
+function humanDist(fen, side, r, det) {   // probability of each move being played by a human of this side's level/style
+  const level = side.level, st = styleOn(side) ? STYLES[side.style] : null, cfg = HUMAN[level] || HUMAN[18], c = humanCtx(fen, det), g = c.g, sgn = c.me === 'w' ? 1 : -1, legal = g.moves({ verbose: true });
   if (!legal.length) return [];
   const find = u => legal.find(m => m.from + m.to === u.slice(0, 4));
   const ev = l => (l.mate !== undefined && l.mate !== null) ? (l.mate > 0 ? 30 : -30) : (l.cp || 0) / 100;
   const lines = (r.lines || []).filter(l => find(l.moves.split(' ')[0])), pool = [];
-  if (lines.length > 1) { const top = sgn * ev(lines[0]); lines.forEach(l => pool.push({ m: find(l.moves.split(' ')[0]), w: Math.exp(-Math.max(0, top - sgn * ev(l)) / cfg.T) })); }
-  else { const b = find(r.bestMoveUci); if (b) pool.push({ m: b, w: 1 }); }
+  const Tw = cfg.T * 9 * Math.max(.05, settings.eng.err);                                                                         // pawns → win% points
+  if (lines.length > 1) {
+    const top = _wp(sgn * ev(lines[0]));
+    lines.forEach((l, i) => { const u = l.moves.split(' ')[0], m = find(u), loss = Math.max(0, top - _wp(sgn * ev(l)));
+      if (st && i && sgn * (ev(lines[0]) - ev(l)) * 100 > st.tol) return;                       // outside the style's tolerance
+      if (!pool.some(p => p.m === m)) pool.push({ m, w: Math.exp(-loss / Tw + cfg.g * humanPrior(m, c, cfg, det) + (st ? .6 * styleBonus(fen, u, st) : 0)) }); });
+  } else { const b = find(r.bestMoveUci); if (b) pool.push({ m: b, w: 1 }); }
   if (!pool.length) return [];
   const tot = pool.reduce((t, x) => t + x.w, 0); pool.forEach(x => x.w /= tot);
-  const pe = Math.min(.6, cfg.err * (pool.length < 2 ? 2 : 1));
-  const h = m => (m.captured ? PIECE_VALUES[m.captured] * 1.2 : 0) + ('nb'.includes(m.piece) && /[18]/.test(m.from[1]) ? 1 : 0) + (/[de][45]/.test(m.to) ? .8 : 0) + (/[kq]/.test(m.flags) ? 1.5 : 0) + (m.san.includes('+') ? .8 : 0) + (det ? 0 : Math.random() * 1.5);
-  const taken = new Set(pool.map(p => p.m.from + p.m.to));
-  const c = legal.filter(m => !taken.has(m.from + m.to)).map(m => ({ m, s: h(m) })).sort((a, b) => b.s - a.s).slice(0, 8).filter(x => {
-    if (level >= 4 && !safeAfter(g, x.m)) return false;
-    g.move(x.m); let bad = false;
-    for (const o of g.moves({ verbose: true })) { g.move(o); const mt = g.in_checkmate(); g.undo(); if (mt) { bad = true; break; } }
-    g.undo(); return !bad;
-  }).map(x => ({ m: x.m, w: Math.exp(x.s / 1.2) }));
-  if (!c.length) return pool;
-  const ct = c.reduce((t, x) => t + x.w, 0); c.forEach(x => x.w = x.w / ct * pe); pool.forEach(x => x.w *= 1 - pe);
-  const distribution = pool.concat(c);
-  // The dedicated Human level must not behave like a perfect engine:
-  // cap the probability of selecting the engine's #1 move at 88%,
-  // redistributing the remaining probability to distinct legal alternatives.
-  if (level === 16 && distribution.length > 1) {
-    const bestUci = r && r.bestMoveUci;
-    const best = distribution.find(x => bestUci && x.m.from + x.m.to + (x.m.promotion || '') === bestUci);
-    if (best) {
-      const otherTotal = distribution.reduce((sum, x) => sum + (x === best ? 0 : x.w), 0);
-      if (otherTotal > 0) {
-        const capped = Math.min(best.w, .88);
-        const remainder = Math.max(0, 1 - capped);
-        best.w = capped;
-        distribution.forEach(x => { if (x !== best) x.w = x.w / otherTotal * remainder; });
-      }
-    }
+  const cx = humanComplexity(c, legal), pe = Math.min(.55, cfg.err * settings.eng.err * (.6 + .8 * cx) * (pool.length < 2 ? 2 : 1));
+  const taken = new Set(pool.map(p => p.m.from + p.m.to)), aw = det ? 1 : cfg.aw;
+  const cand = legal.filter(m => !taken.has(m.from + m.to) && (!m.promotion || m.promotion === 'q')).map(m => ({ m, s: humanPrior(m, c, cfg, det) })).sort((a, b) => b.s - a.s).slice(0, 10);
+  const off = [];
+  for (const x of cand) {
+    let w = Math.exp(x.s * .8);
+    if (!safeAfter(g, x.m)) w *= 1 - aw;                                                        // hanging a piece
+    if (w > 1e-6 && humanMate1(g, x.m)) w *= 1 - aw;                                            // walking into mate in 1
+    if (w > 1e-6) off.push({ m: x.m, w });
   }
-  return distribution;
+  if (!off.length) return pool;
+  const ot = off.reduce((t, x) => t + x.w, 0); off.forEach(x => x.w = x.w / ot * pe); pool.forEach(x => x.w *= 1 - pe);
+  return pool.concat(off);
 }
-function humanMove(fen, level, r) {
-  const d = humanDist(fen, level, r, false);
+function humanMove(fen, side, r) {
+  const d = humanDist(fen, side, r, false);
   if (d.length) { const m = pickW(d).m; return { from: m.from, to: m.to, promotion: m.promotion || 'q' }; }
   const l = new Chess(fen).moves({ verbose: true }); if (!l.length) return null;
   const m = l[Math.floor(Math.random() * l.length)]; return { from: m.from, to: m.to, promotion: m.promotion || 'q' };
 }
+
+/* ===== Opening book: what people actually play online (weights ≈ relative popularity; deviations get likelier at lower levels) ===== */
+const BOOK_LINES = [
+  // 1.e4 e5
+  [9, 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6'], [7, 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O'], [3, 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6'],
+  [2.5, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7'], [1.5, 'e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7'], [1.2, 'e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7'],
+  [.6, 'e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3'], [.6, 'e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6'], [.6, 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O'],
+  // 1.e4 c5
+  [7, 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6'], [3, 'e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6'], [2.5, 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6'],
+  [1.5, 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O'], [1.3, 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4'], [1, 'e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6'], [.7, 'e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6'],
+  // 1.e4 e6 / c6 / d5 / others
+  [3.2, 'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7'], [1.5, 'e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6'], [1.3, 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7'], [.9, 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6'],
+  [3, 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6'], [1.3, 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5'], [.7, 'e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6'], [.6, 'e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6'],
+  [2.2, 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6'], [1.2, 'e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O'], [.8, 'e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6 Be2 O-O'], [.5, 'e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6'],
+  // 1.d4
+  [8, 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6'], [3, 'd4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6'], [3.5, 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6'],
+  [4, 'd4 d5 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O Nbd2 c5'], [2.5, 'd4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6'], [1.5, 'd4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6'],
+  [4.5, 'd4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5'], [2.2, 'd4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O'], [4.5, 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5'],
+  [1.9, 'd4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7'], [1.5, 'd4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O h3 d6'], [1.2, 'd4 Nf6 Nf3 e6 Bf4 c5 e3 Nc6 Nbd2 Qb6'], [.9, 'd4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 c3 Nc6'],
+  [1.5, 'd4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4'], [.9, 'd4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O'], [.7, 'd4 d6 e4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O'],
+  // 1.Nf3 / 1.c4 / others
+  [2.4, 'Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O'], [2, 'Nf3 Nf6 c4 g6 Nc3 Bg7 e4 d6 d4 O-O'], [1.8, 'Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 d6'], [1.2, 'Nf3 c5 c4 Nc6 Nc3 e5 g3 g6 Bg2 Bg7'], [1, 'Nf3 d5 d4 Nf6 c4 e6 Nc3 Be7'],
+  [2, 'c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6'], [1, 'c4 c5 Nf3 Nf6 Nc3 Nc6 g3 g6 Bg2 Bg7'], [1, 'c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3'],
+  [.7, 'b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7'], [.7, 'g3 d5 Bg2 e5 d3 Nf6 Nf3 Nc6 O-O Be7'], [.5, 'f4 d5 Nf3 Nf6 e3 g6 Be2 Bg7 O-O O-O'], [.5, 'Nc3 d5 e4 d4 Nce2 e5 Ng3 Nf6']
+];
+let BOOK = null;
+function humanBookInit() {
+  BOOK = {};
+  try {
+    for (const [w, line] of BOOK_LINES) {
+      const g = new Chess();
+      for (const san of line.split(' ')) {
+        const k = g.fen().split(' ').slice(0, 4).join(' '), m = g.move(san); if (!m) break;
+        const u = m.from + m.to + (m.promotion || ''), a = BOOK[k] || (BOOK[k] = {}); a[u] = (a[u] || 0) + w;
+      }
+    }
+  } catch (e) {}
+}
+function humanBook(fen, level) {
+  try {
+    const full = parseInt(fen.split(' ')[5]) || 1; if (full > 12) return null;
+    if (!BOOK) humanBookInit();
+    const a = BOOK[fen.split(' ').slice(0, 4).join(' ')]; if (!a) return null;
+    const leave = { 1: .3, 2: .22, 4: .12, 8: .06, 12: .03, 18: .015 }[level] || .015;      // weaker players forget theory sooner
+    if (Math.random() < leave) return null;
+    const pick = pickW(Object.keys(a).map(u => ({ u, w: a[u] }))).u;
+    return legalUci(fen, pick) ? { from: pick.slice(0, 2), to: pick.slice(2, 4), promotion: pick[4] || 'q' } : null;
+  } catch (e) { return null; }
+}
+
 /* Educational mode: suggestions = the moves a human of the chosen level is most likely to play */
 let humanList = [];
-function humanize(fen, r) {
+function humanize(fen, r, side) {
   try {
-    const d = humanDist(fen, settings.level, r, true).sort((a, b) => b.w - a.w).slice(0, 3);
+    const d = humanDist(fen, side, r, true).sort((a, b) => b.w - a.w).slice(0, 3);
     if (!d.length) return null;
     const list = d.map(x => ({ uci: x.m.from + x.m.to + (x.m.promotion || ''), san: x.m.san, p: x.w }));
     return { list, m1: list[0].uci, m2: list[1] ? list[1].uci : null };
   } catch (e) { return null; }
 }
-function showHuman(H) {
+function showHuman(H, side, mine) {
   humanList = H.list;
-  const lv = (LEVELS.find(l => l[0] === settings.level) || LEVELS[LEVELS.length - 1])[1];
-  $('coach-box').insertAdjacentHTML('beforeend', `<br>🧑 <strong>نقلات بشرية محتملة (${lv}):</strong> ` + H.list.map((x, i) => `<span class="ln" onclick="pickHuman(${i})"><b>${Math.round(x.p * 100)}%</b> ${x.san}</span>`).join(''));
+  $('coach-box').insertAdjacentHTML('beforeend', `<br>🧑 <strong>${mine ? 'نقلات يلعبها لاعب بمستواك' : 'ما قد يلعبه الخصم'} (${lvName(side.level)}):</strong> ` + H.list.map((x, i) => `<span class="ln" onclick="pickHuman(${i})"><b>${Math.round(x.p * 100)}%</b> ${x.san}</span>`).join(''));
 }
 function pickHuman(i) { const x = humanList[i]; if (!x || !bestMoveData) return; triggerHaptic('light'); bestMoveData.m1 = x.uci; bestMoveData.m2 = null; drawBestMoveArrows(); }
-function humanDelay(fen, mv) {
-  const g = new Chess(fen), all = g.moves({ verbose: true }), n = all.length, m = all.find(x => x.from === mv.from && x.to === mv.to);
-  let d = 600 + Math.random() * 1100 + Math.random() * Math.min(2200, n * 55);
-  if (m && m.captured) d *= .75; if (n <= 2) d *= .5; if ((parseInt(fen.split(' ')[5]) || 1) <= 6) d *= .7;
-  return d * (settings.level <= 2 ? .75 : settings.level >= 12 ? 1.25 : 1);
+/* human thinking time: fast book/forced/recapture moves, slow in complex positions, occasional long "tank" */
+function humanDelay(fen, mv, side) {
+  if (!side.human) return 0;
+  const g = new Chess(fen), all = g.moves({ verbose: true }), n = all.length, m = all.find(x => x.from === mv.from && x.to === mv.to), full = parseInt(fen.split(' ')[5]) || 1;
+  let last = null; try { if (game.fen() === fen) { const h = game.history({ verbose: true }); last = h[h.length - 1] || null; } } catch (e) {}
+  let d = 1500 * Math.exp(.55 * _rn());                                                        // log-normal: usually 1–2.5s, sometimes much longer
+  if (full <= 6) d *= .55;                                                                    // opening: moves come from memory
+  if (m && m.captured && last && last.to === m.to) d *= .5;                                  // instant recapture
+  else if (m && m.captured) d *= .8;
+  if (g.in_check()) d *= .8;
+  if (n <= 2) d *= .3;
+  if (n >= 38) d *= 1.3;
+  let np = 0; g.board().forEach(r => r.forEach(x => { if (x && x.type !== 'p' && x.type !== 'k') np++; })); if (np <= 3) d *= .8;
+  if (Math.random() < .07 && full > 6) d *= 2.5;                                              // occasional deep think
+  d *= side.level <= 2 ? .75 : side.level >= 12 ? 1.25 : 1;
+  d *= settings.eng.think; return settings.eng.think <= .05 ? 0 : Math.max(250, Math.min(9000, d));
 }
-async function getAIMove(fen, level) {
-  lastAiPick = null;
-  const bk = londonMove(fen); if (bk) return bk;
+async function getAIMove(fen, side) {
+  lastAiPick = null; const level = side.level;
+  const bk = londonMove(fen, side.london); if (bk) return bk;
+  const human = side.human;
+  if (human && settings.eng.book) { const ob = humanBook(fen, level); if (ob) return ob; }
   const p = fen.split(' '); p[2] = '-'; p[3] = '-';
-  let r = null; try { r = await getAnalysis(p.join(' '), level >= 18 ? 16 : 12); } catch (e) { console.warn('AI analysis:', e.message); }
+  let r = null; try { r = await getAnalysis(p.join(' '), level >= 12 ? 12 : 10); } catch (e) { console.warn('AI analysis:', e.message); }
   if (!r || !legalUci(fen, r.bestMoveUci)) return null;
   const u = r.bestMoveUci;
-  return humanMove(fen, level, r) || { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' };
+  if (!human) return (styleOn(side) && styleChoose(fen, r, side)) || { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' };
+  return humanMove(fen, side, r) || { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' };
 }
 
 async function maybeAIPlay() {
-  if (!settings.aiEnabled) return;
-  if (aiThinking || puzzle) return;
-  if (isEditMode) return;
-  if (game.game_over()) return;
-  if (game.turn() === playerColor) return;
+  const turn = game.turn();
+  if (!isAISide(turn) || aiThinking || puzzle || isEditMode || isOver() || redoStack.length || aiPaused) return;
   aiThinking = true; aiSince = Date.now();
-  const expectedFen = game.fen();
+  const expectedFen = game.fen(), side = cfgOf(turn);
   const indicator = $('turn-indicator');
-  indicator.innerHTML = `<i class="turn-dot" style="background:var(--brass)"></i> 🤖 الذكاء الاصطناعي يفكر…`;
+  indicator.innerHTML = `<i class="turn-dot" style="background:var(--brass)"></i> 🤖 ${colorKey(turn) === 'me' ? 'المحرك (عنك)' : 'الخصم'} يفكر…`;
   try {
     const t0 = Date.now();
-    await new Promise(r => setTimeout(r, 200 + Math.random() * 300));
+    await new Promise(r => setTimeout(r, 120 + Math.random() * 200));
     if (game.fen() !== expectedFen) return;
-    const move = await getAIMove(game.fen(), settings.level);
-    if (move) { const w = humanDelay(expectedFen, move) - (Date.now() - t0); if (w > 0) await new Promise(r => setTimeout(r, w)); }
-    if (move && game.fen() === expectedFen) {
+    const move = await getAIMove(game.fen(), side);
+    if (move) { let w = humanDelay(expectedFen, move, side) - (Date.now() - t0); if (clock.on) w = Math.min(w, Math.max(0, clock[turn] * .1)); if (w > 0) await new Promise(r => setTimeout(r, w)); }
+    if (move && game.fen() === expectedFen && !isOver() && !aiPaused && !redoStack.length) {
       aiRetry = 0; executeMove(move.from, move.to, move.promotion);
-    } else if (!move && game.fen() === expectedFen && aiRetry++ < 6) { showToast('⏳ الخدمة مشغولة — الخصم يعيد المحاولة'); setTimeout(maybeAIPlay, 5000); }
-  } catch (e) { console.warn('AI play failed:', e); }
+    } else if (!move && game.fen() === expectedFen && aiRetry++ < 8) { setTimeout(maybeAIPlay, 900 * Math.min(aiRetry, 4)); }
+  } catch (e) { console.warn('AI play failed:', e); if (aiRetry++ < 8) setTimeout(maybeAIPlay, 900); }
   finally {
     aiThinking = false;
-    if (game.fen() === expectedFen && !game.game_over()) updateTurnIndicator();
-  }
-}
-
-function toggleAI() {
-  triggerHaptic('light');
-  settings.aiEnabled = !settings.aiEnabled;
-  saveSettings();
-  buildSettingsUI();
-  if (settings.aiEnabled) {
-    showToast('🤖 الذكاء الاصطناعي مفعّل — سيلعب كخصم لك');
-    setTimeout(maybeAIPlay, 400);
-  } else {
-    showToast('🤖 الذكاء الاصطناعي متوقف');
-    updateTurnIndicator();
+    if (game.fen() === expectedFen && !isOver()) updateTurnIndicator();
   }
 }
 
 function drawArrowLine(id, uci) {
-  const el = $(id);
-  if (!el) return;
-  if (!uci || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci)) { el.style.display = 'none'; return; }
-  const getPt = square => {
-    let f = FILES.indexOf(square[0]), r = RANKS.indexOf(square[1]);
-    if (f < 0 || r < 0) return null;
-    if (isBoardFlipped) { f = 7 - f; r = 7 - r; }
-    return [f + 0.5, r + 0.5];
-  };
-  const start = getPt(uci.slice(0, 2)), end = getPt(uci.slice(2, 4));
-  if (!start || !end) { el.style.display = 'none'; return; }
-  const dx = end[0] - start[0], dy = end[1] - start[1];
-  const length = Math.hypot(dx, dy);
-  if (!length) { el.style.display = 'none'; return; }
-  // Keep the shaft clear of both pieces; the marker tip stops just short of the target center.
-  const ux = dx / length, uy = dy / length;
-  const fromPad = Math.min(.18, length * .16), toPad = Math.min(.31, length * .24);
-  el.setAttribute('x1', (start[0] + ux * fromPad).toFixed(3));
-  el.setAttribute('y1', (start[1] + uy * fromPad).toFixed(3));
-  el.setAttribute('x2', (end[0] - ux * toPad).toFixed(3));
-  el.setAttribute('y2', (end[1] - uy * toPad).toFixed(3));
-  // Keep a continuous shaft: dash animations can leave only the SVG marker visible on mobile Safari.
-  el.style.strokeDasharray = 'none';
-  el.style.strokeDashoffset = '0';
-  el.style.strokeLinecap = 'round';
-  el.style.display = 'block';
+  const el = $(id); if (!uci) { el.style.display = 'none'; return; }
+  const getPt = s => { let f = FILES.indexOf(s[0]), r = RANKS.indexOf(s[1]); if (isBoardFlipped) { f = 7 - f; r = 7 - r; } return [f + 0.5, r + 0.5]; };
+  const start = getPt(uci.slice(0, 2)); const end = getPt(uci.slice(2, 4));
+  el.setAttribute('x1', start[0]); el.setAttribute('y1', start[1]); el.setAttribute('x2', end[0]); el.setAttribute('y2', end[1]); el.style.display = 'block';
 }
-const _clearAnalysisTwoSided = clearAnalysis;
-clearAnalysis = function () {
-  _clearAnalysisTwoSided();
-  activeArrowTier = 'best';
-  const third = $('arrow-third');
-  if (third) third.style.display = 'none';
-  const tactical = $('tactical-arrows');
-  if (tactical) tactical.replaceChildren();
-  if (typeof updateMoveTierButtons === 'function') updateMoveTierButtons();
-};
-
-function drawBestMoveArrows() { if (!bestMoveData) return; drawArrowLine('arrow-best', bestMoveData.m1); drawArrowLine('arrow-alt', bestMoveData.m2 && bestMoveData.m2 !== bestMoveData.m1 ? bestMoveData.m2 : null); }
+function drawBestMoveArrows() { if (!bestMoveData) return; drawArrowLine('arrow-best', bestMoveData.m1); drawArrowLine('arrow-alt', settings.eng.arrows > 1 && bestMoveData.m2 && bestMoveData.m2 !== bestMoveData.m1 ? bestMoveData.m2 : null); }
 function playSuggestedMove() { if (bestMoveData) { const m = bestMoveData.m1; executeMove(m.slice(0, 2), m.slice(2, 4), m[4] || 'q'); } }
 
 /* =========================================
    9. Init
    ========================================= */
 /* ===== v2 additions ===== */
-settings = { ui: 'auto', coords: true, london: true, humanHints: true, animations: true, ...settings };
 let puzzle = null;
 
 /* UI theme */
@@ -1496,14 +1370,8 @@ function applyUI() {
   document.documentElement.dataset.ui = ui;
   document.querySelector('meta[name=theme-color]').content = ui === 'light' ? '#ffffff' : '#101216';
   document.body.classList.toggle('nocoords', !settings.coords);
+  document.body.classList.toggle('noeval', settings.evalBar === false);
 }
-const _bsu = buildSettingsUI;
-buildSettingsUI = function () {
-  _bsu();
-  const names = { auto: 'تلقائي', dark: 'داكن', light: 'فاتح' };
-  $('settings-extra').innerHTML = `<button class="list-btn" onclick="cycleUI()">مظهر التطبيق: ${names[settings.ui]}<span>اضغط للتبديل</span></button><button class="list-btn" onclick="settings.coords=!settings.coords;saveSettings();buildSettingsUI()">إحداثيات الرقعة: ${settings.coords ? 'ظاهرة' : 'مخفية'}<span>a-h / 1-8</span></button><h4>الافتتاح</h4><button class="list-btn" onclick="settings.london=!settings.london;saveSettings();buildSettingsUI()">افتتاحية لندن: ${settings.london ? 'مفعّلة' : 'متوقفة'}<span>خطة افتتاحية للأبيض والأسود</span></button><button class="list-btn" onclick="settings.humanHints=!settings.humanHints;saveSettings();buildSettingsUI();clearAnalysis()">🧑 اقتراحات بشرية حسب المستوى: ${settings.humanHints ? 'مفعّلة' : 'متوقفة'}<span>اقتراحات بشرية للأبيض والأسود بحسب الدور الحالي</span></button><h4>المزامنة السحابية</h4><button class="list-btn" onclick="cloudSync(true)">☁️ مزامنة الآن<span>${memN} وضعية محفوظة</span></button><button class="list-btn" onclick="showSyncKey()">🔑 مفتاح المزامنة<span>لنقل بياناتك لجهاز آخر</span></button><h4>ذاكرة الوضعيات</h4><button class="list-btn" onclick="exportMemory()">💾 تصدير الذاكرة<span>نسخة احتياطية</span></button><button class="list-btn" onclick="$('mem-file').click()">📥 استيراد الذاكرة<span>من ملف</span></button><input type="file" id="mem-file" accept=".json" hidden onchange="importMemory(this)">`;
-  applyUI();
-};
 function cycleUI() { settings.ui = { auto: 'dark', dark: 'light', light: 'auto' }[settings.ui] || 'auto'; saveSettings(); buildSettingsUI(); }
 
 /* ===== Persistent memory: every analysis/AI move is saved forever (IndexedDB) and reused without any new request ===== */
@@ -1560,20 +1428,9 @@ function describeMove(fen, uci) {
     return r.length ? r.join('، ') + '.' : 'تُحسّن موقع ' + p + ' وتزيد الضغط بهدوء.';
   } catch (e) { return ''; }
 }
-const _gce = generateCoachExplanation;
-generateCoachExplanation = function (fen, score, mateIn, uci) {
-  _gce(fen, score, mateIn, uci);
-  const d = uci && describeMove(fen, uci);
-  if (d) $('coach-box').innerHTML += `<br>🧠 <strong>الفكرة:</strong> ${d}`;
-  const lb = londonSan(fen); if (lb) $('coach-box').innerHTML += `<br>📘 <strong>خطة لندن:</strong> ${lb}`;
-};
 const CLS_AR = { brilliant: '✨ نقلة رائعة!', great: '👏 نقلة قوية', best: '⭐ أفضل نقلة', good: '👍 نقلة جيدة', book: '📖 نقلة افتتاحية معروفة', inaccuracy: '⚠️ نقلة غير دقيقة', mistake: '❗ خطأ — كان هناك أفضل', blunder: '💥 غلطة فادحة!', forced: '➡️ نقلة إجبارية', checkmate: '👑 كش مات' };
-const _cm = classifyMove;
-classifyMove = function () { const r = _cm.apply(null, arguments); const mv = arguments[2];
-  if (r && (r.type === 'mistake' || r.type === 'blunder') && lastAiPick && mv.from === lastAiPick.from && mv.to === lastAiPick.to) { delete learnedDB[lastAiPick.key]; delete dirty[lastAiPick.key]; IDB.del(lastAiPick.key); lastAiPick = null; } setTimeout(() => { if (r && CLS_AR[r.type]) $('coach-box').insertAdjacentHTML('afterbegin', `<strong>${CLS_AR[r.type]}</strong><br>`); }, 0); return r; };
-
 /* Best lines by level */
-const linesCount = () => settings.level <= 2 ? 1 : settings.level <= 8 ? 2 : 3;
+const linesCount = side => side.level <= 2 ? 1 : side.level <= 8 ? 2 : 3;
 function showLines(rd) {
   if (!rd.lines || !rd.lines.length) return;
   const fen = game.fen();
@@ -1587,13 +1444,12 @@ function showLines(rd) {
 }
 function pickLine(i) { const pv = bestMoveData && bestMoveData.lines && bestMoveData.lines[i]; if (!pv) return; triggerHaptic('light'); bestMoveData.m1 = pv.moves.split(' ')[0]; bestMoveData.m2 = null; drawBestMoveArrows(); }
 
-/* Modes */
-function setMode(m) { puzzle = null; settings.aiEnabled = m === 'ai'; saveSettings(); buildSettingsUI(); closeModal('modes-modal'); resetGame(); showToast(m === 'ai' ? '🤖 العب ضد الذكاء — غيّر المستوى من الإعدادات' : '🔍 وضع التحليل الحر'); }
+/* Modes: see v6 (setMode / openModes) */
 async function startDaily() {
   closeModal('modes-modal'); showToast('جارٍ تحميل اللغز…');
   try {
     const d = await (await fetch('https://lichess.org/api/puzzle/daily')).json();
-    game.reset(); game.load_pgn(d.game.pgn);
+    game.reset(); game.load_pgn(d.game.pgn); resetSession();
     const sol = d.puzzle.solution.slice(), ok = u => game.moves({ verbose: true }).some(m => m.from + m.to + (m.promotion || '') === u);
     if (!ok(sol[0])) { const u = sol.shift(); game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); }
     puzzle = { sol, i: 0, busy: false };
@@ -1620,21 +1476,19 @@ const putGames = g => { try { localStorage.setItem('chess_games', JSON.stringify
 function saveGame(silent) {
   const pgn = game.pgn(); if (!game.history().length) return silent === true || showToast('لا توجد نقلات لحفظها');
   const g = getGames(); if (g.some(x => x.pgn === pgn)) return silent === true || showToast('محفوظة مسبقاً');
-  g.unshift({ id: Date.now().toString(36), pgn, date: Date.now(), n: game.history().length, r: game.in_checkmate() ? (game.turn() === 'w' ? '0-1' : '1-0') : '' });
+  g.unshift({ id: Date.now().toString(36), pgn, date: Date.now(), n: game.history().length, r: resultStr() === '*' ? '' : resultStr() });
   putGames(g); if (silent !== true) { showToast('💾 تم الحفظ'); renderLibrary(); }
+  return true;
 }
 function openLibrary() { renderLibrary(); openModal('lib-modal'); }
 function renderLibrary() {
   const g = getGames();
   $('lib-list').innerHTML = g.length ? g.map(x => `<div class="game-row"><button class="list-btn" onclick="loadSaved('${x.id}')">${new Date(x.date).toLocaleDateString('ar')} ${x.r}<span>${x.n} نقلة</span></button><button class="del" onclick="delSaved('${x.id}')" aria-label="حذف"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div style="color:var(--muted);text-align:center;padding:14px">لا توجد مباريات محفوظة بعد</div>';
 }
-function loadSaved(id) { const x = getGames().find(y => y.id === id); if (!x) return; puzzle = null; game.reset(); game.load_pgn(x.pgn); const h = game.history({ verbose: true }).pop(); lastMove = h ? { from: h.from, to: h.to } : null; lastMoveClassification = null; selectedSquare = null; clearAnalysis(); closeModal('lib-modal'); renderBoard(); updateTurnIndicator(); autoEvaluate(); }
+function loadSaved(id) { const x = getGames().find(y => y.id === id); if (!x) return; puzzle = null; game.reset(); game.load_pgn(x.pgn); resetSession(); const h = game.history({ verbose: true }).pop(); lastMove = h ? { from: h.from, to: h.to } : null; lastMoveClassification = null; selectedSquare = null; clearAnalysis(); closeModal('lib-modal'); renderBoard(); updateTurnIndicator(); autoEvaluate(); }
 function delSaved(id) { putGames(getGames().filter(x => x.id !== id)); renderLibrary(); }
-let _uti = updateTurnIndicator;
-updateTurnIndicator = function () { _uti(); if (game.game_over()) saveGame(true); };
-
 /* Keyboard, PWA, iOS hint */
-document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') undoMove(); else if (e.key === 'f') flipBoard(); else if (e.key === ' ') { e.preventDefault(); analyzePosition(); } });
+document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') undoMove(); else if (e.key === 'ArrowLeft') redoMove(); else if (e.key === 'f') flipBoard(); else if (e.key === ' ') { e.preventDefault(); analyzePosition(); } });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 if (/iP(hone|ad|od)/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('ios_hint')) { setTimeout(() => showToast('للتثبيت: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»'), 4000); try { localStorage.setItem('ios_hint', 1); } catch (e) {} }
 
@@ -1678,22 +1532,27 @@ const fromApi = d => {
   return { bestMoveUci: d.from + d.to + (d.promotion || ''), evalScore: ev, mateIn: mate };
 };
 const legalUci = (fen, u) => { try { return !!u && new Chess(fen).moves({ verbose: true }).some(m => m.from === u.slice(0, 2) && m.to === u.slice(2, 4)); } catch (e) { return false; } };
-/* one request per position, results validated, failures are never stored */
+/* one request per position: cache → local Stockfish (instant, offline) → cloud fallback; results validated, failures never stored */
 function getAnalysis(cf, depth) {
-  if (learnedDB[cf]) return Promise.resolve(learnedDB[cf]);
-  if (Net.inflight.has(cf)) return Net.inflight.get(cf);
+  const tier = tierOf(depth || 10), E = settings.eng, ok = h => h && (!h.tier || (h.tier >= tier && (h.mpv || 1) >= E.mpv)), key = cf + '|' + tier;
+  if (ok(learnedDB[cf])) return Promise.resolve(learnedDB[cf]);
+  if (Net.inflight.has(key)) return Net.inflight.get(key);
   const p = (async () => {
     let res = null, err = null;
-    try { res = await Net.lichess(cf); } catch (e) { err = e; }
-    if (!res) { try { res = fromApi(await Net.chessApi(cf, depth || 12)); } catch (e) { err = e; } }
+    if (E.src !== 'cloud' && !SF.failed) {
+      try { res = await SF.analyse(cf, { ...tierCfg(tier), soft: tier === 1, pre: () => ok(learnedDB[cf]) ? learnedDB[cf] : null }); if (res && !res.tier) res.tier = tier; }
+      catch (e) { err = e; if (e.message === 'cancel') throw e; }
+    }
+    if (!res && E.src !== 'local') { try { res = await Net.lichess(cf); } catch (e) { err = e; } }
+    if (!res && E.src !== 'local') { try { res = fromApi(await Net.chessApi(cf, depth || 12)); } catch (e) { err = e; } }
     if (!res) throw err || new Error('fail');
     if (!legalUci(cf, res.bestMoveUci)) throw new Error('illegal');
-    saveLearningDB(cf, res); return res;
+    if (res !== learnedDB[cf]) saveLearningDB(cf, res); return res;
   })();
-  Net.inflight.set(cf, p); p.catch(() => {}).then(() => Net.inflight.delete(cf));
+  Net.inflight.set(key, p); p.catch(() => {}).then(() => Net.inflight.delete(key));
   return p;
 }
-const failMsg = () => navigator.onLine === false ? 'لا يوجد اتصال بالإنترنت' : 'خدمة التحليل مشغولة، أعد المحاولة بعد لحظات';
+const failMsg = () => settings.eng.src === 'local' ? '⚠️ المحرك المحلي لا يستجيب — جرّب «إعادة تشغيل المحرك» من تبويب المحرك' : navigator.onLine === false ? 'لا يوجد اتصال بالإنترنت' : 'خدمة التحليل مشغولة، أعد المحاولة بعد لحظات';
 
 /* London System repertoire — always checks the opponent's counter-play first */
 const exNet = (g, m) => { const t = new Chess(g.fen()); t.move(m); return PIECE_VALUES[m.captured] - (t.moves({ verbose: true }).some(x => x.to === m.to && x.captured) ? PIECE_VALUES[m.piece] : 0); };
@@ -1702,8 +1561,8 @@ function safeAfter(g, m) {
   for (const o of h.moves({ verbose: true })) if (o.captured) worst = Math.max(worst, exNet(h, o));
   return worst <= 0;
 }
-function londonMove(fen) {
-  if (!settings.london) return null;
+function londonMove(fen, on) {
+  if (!on) return null;
   try {
     const g = new Chess(fen), me = g.turn(), full = parseInt(fen.split(' ')[5]) || 1;
     if (g.in_check() || full > 12) return null;
@@ -1722,7 +1581,7 @@ function londonMove(fen) {
   } catch (e) {}
   return null;
 }
-function londonSan(fen) { const u = londonMove(fen); if (!u) return ''; try { return new Chess(fen).move(u).san; } catch (e) { return ''; } }
+function londonSan(fen, on) { const u = londonMove(fen, on); if (!u) return ''; try { return new Chess(fen).move(u).san; } catch (e) { return ''; } }
 
 Object.values(PIECE_IMAGES).forEach(k => { new Image().src = `https://upload.wikimedia.org/wikipedia/commons/${k}.svg`; });
 addEventListener('online', () => setTimeout(maybeAIPlay, 500));
@@ -1731,7 +1590,7 @@ setInterval(() => {
   if (isAnalyzing && Date.now() - analyzeSince > 25000) { isAnalyzing = false; const b = $('btn-analyze'); b.disabled = false; const sp = b.querySelector('.spinner'); if (sp) sp.remove(); $('btn-analyze-text').textContent = 'أفضل نقلة'; }
   if (aiThinking && Date.now() - aiSince > 30000) { aiThinking = false; setTimeout(maybeAIPlay, 300); }
 }, 4000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { aiThinking = false; if (settings.aiEnabled) setTimeout(maybeAIPlay, 300); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) cloudSync(); else { aiThinking = false; if (anyAI()) setTimeout(maybeAIPlay, 300); } });
 
 /* ===== Anonymous cloud sync (secret key, no account) ===== */
 const b64u = a => btoa(String.fromCharCode(...a)).replace(/[+/=]/g, c => ({ '+': '-', '/': '_', '=': '' })[c]);
@@ -1765,618 +1624,447 @@ function showSyncKey() {
   const k = prompt('مفتاح مزامنتك — احتفظ به سراً. للاستعادة من جهاز آخر الصق مفتاحه هنا:', syncKey);
   if (k && k !== syncKey && /^[A-Za-z0-9_-]{32,64}$/.test(k.trim())) { syncKey = k.trim(); cloudT = 0; try { localStorage.setItem('chess_sync_key', syncKey); localStorage.setItem('chess_cloud_t', 0); } catch (e) {} cloudFail = 0; cloudSync(true); }
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) cloudSync(); });
 
-
-/* ================================================================
-   Two-sided analysis layer
-   - Suggestions and opening repertoire follow game.turn(), not playerColor.
-   - Opening Explorer master database provides opening names and move frequencies.
-   - Three arrow tiers: gold best, blue good, green normal alternative.
-   ================================================================ */
-settings.openingBook = settings.openingBook !== false;
-let openingList = [];
-const openingCache = new Map();
-let twoSideAnalysisToken = 0;
-
-/* Keep the existing settings UI and append one independent opening-book switch. */
-const _buildSettingsTwoSided = buildSettingsUI;
-buildSettingsUI = function () {
-  _buildSettingsTwoSided();
-  const host = $('settings-extra');
-  if (host && !$('toggle-opening-book')) {
-    host.insertAdjacentHTML('beforeend', `<button class="list-btn" id="toggle-opening-book" onclick="toggleOpeningBook()">📚 قاعدة افتتاحيات الأساتذة للطرفين: ${settings.openingBook ? 'مفعّلة' : 'متوقفة'}<span>أسماء الافتتاحيات ونقلات الأبيض والأسود</span></button>`);
-  } else if (host && $('toggle-opening-book')) {
-    $('toggle-opening-book').innerHTML = `📚 قاعدة افتتاحيات الأساتذة للطرفين: ${settings.openingBook ? 'مفعّلة' : 'متوقفة'}<span>أسماء الافتتاحيات ونقلات الأبيض والأسود</span>`;
-  }
-};
-function toggleOpeningBook() {
-  settings.openingBook = !settings.openingBook;
-  saveSettings();
-  buildSettingsUI();
-  clearAnalysis();
-  autoEvaluate();
-  showToast(settings.openingBook ? '📚 افتتاحيات الأساتذة مفعّلة للطرفين' : 'تم إيقاف قاعدة الافتتاحيات');
-}
-
-function openingMoveCount(m) {
-  return Math.max(0, Number(m.white)||0) + Math.max(0, Number(m.draws)||0) + Math.max(0, Number(m.black)||0);
-}
-async function getMastersOpening(fen) {
-  if (!settings.openingBook) return null;
-  const fullMove = Number((fen.split(' ')[5] || '1'));
-  if (fullMove > 22) return null;
-  if (openingCache.has(fen)) return openingCache.get(fen);
-  const promise = (async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3200);
-    try {
-      const q = new URLSearchParams({ fen, moves: '6' });
-      const response = await fetch('https://explorer.lichess.ovh/masters?' + q.toString(), { signal: controller.signal, headers: { 'Accept': 'application/json' } });
-      if (!response.ok) throw new Error('Opening Explorer ' + response.status);
-      const data = await response.json();
-      if (!data || !Array.isArray(data.moves)) return null;
-      return data;
-    } catch (e) { return null; }
-    finally { clearTimeout(timer); }
-  })();
-  openingCache.set(fen, promise);
-  const result = await promise;
-  if (!result) openingCache.delete(fen);
-  return result;
-}
-
-function sideName(color) { return color === 'w' ? 'الأبيض' : 'الأسود'; }
-function toMoveObject(uci) {
-  if (!uci || uci.length < 4) return null;
-  return { from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4] || 'q' };
-}
-function engineArrowCandidates(fen, result) {
-  const lines = (result && Array.isArray(result.lines)) ? result.lines : [];
-  const side = new Chess(fen).turn();
-  const sign = side === 'w' ? 1 : -1;
-  const getScore = line => {
-    if (line.mate !== undefined && line.mate !== null) return line.mate > 0 ? 100 : -100;
-    return (Number(line.cp) || 0) / 100;
-  };
-  const legal = new Chess(fen).moves({ verbose: true });
-  const found = lines.map(line => {
-    const uci = (line.moves || '').split(' ')[0];
-    const move = legal.find(m => m.from + m.to + (m.promotion || '') === uci || m.from + m.to === uci.slice(0,4));
-    return move ? { uci, score: sign * getScore(line) } : null;
-  }).filter(Boolean);
-  if (!found.length && result && legalUci(fen, result.bestMoveUci)) found.push({ uci: result.bestMoveUci, score: 0 });
-  if (!found.length) return [];
-  found.sort((a,b) => b.score - a.score);
-  const best = Math.max(...found.map(x => x.score));
-  const unique = [];
-  for (const x of found) if (!unique.some(y => y.uci === x.uci)) unique.push(x);
-
-  // Cloud engines sometimes return only one PV (or two) for a position.
-  // Fill the remaining visible tiers with distinct legal human-plausible
-  // alternatives, rather than disabling the buttons for the rest of the game.
-  const required = Math.min(3, legal.length);
-  if (unique.length < required) {
-    let alternatives = [];
-    try {
-      const human = humanDist(fen, settings.level || 8, result || { bestMoveUci: unique[0]?.uci, lines: [] }, true) || [];
-      alternatives = human
-        .slice()
-        .sort((a,b) => b.w - a.w)
-        .map(x => ({ uci: x.m.from + x.m.to + (x.m.promotion || ''), score: best - 0.12 - alternatives.length * 0.04, fallback: true }));
-    } catch (e) { /* legal-move fallback below */ }
-    for (const x of alternatives) {
-      if (unique.length >= required) break;
-      if (legalUci(fen, x.uci) && !unique.some(y => y.uci === x.uci)) unique.push(x);
-    }
-  }
-  // Last-resort completion for unusual positions where the human model has
-  // no safe candidate. Keep the engine PVs first and never repeat a move.
-  if (unique.length < required) {
-    const preferred = new Set(unique.map(x => x.uci));
-    const fallback = legal.map(m => ({
-      uci: m.from + m.to + (m.promotion || ''),
-      score: best - 0.3 - (m.captured ? 0 : 0.05),
-      fallback: true,
-      move: m
-    })).filter(x => !preferred.has(x.uci));
-    fallback.sort((a,b) => {
-      const score = x => (x.move.captured ? (PIECE_VALUES[x.move.captured] || 0) * 1.5 : 0)
-        + (x.move.promotion ? 8 : 0) + (x.move.san.includes('+') ? 2 : 0)
-        + (x.move.flags && /[kq]/.test(x.move.flags) ? 1.2 : 0)
-        + (/[de][45]/.test(x.move.to) ? .5 : 0);
-      return score(b) - score(a);
+/* ===== Local Stockfish (WASM in a Web Worker): instant, always on, works offline. Cloud services are only a fallback ===== */
+const SF_PATH = 'engine/stockfish-19-lite-single.js';
+const SF = {
+  w: null, ready: null, failed: false, job: null, next: null, mpv: 0, bad: 0, optKey: '', stat: null,
+  start() {
+    if (this.w || this.failed) return this.ready;
+    let w; try { w = new Worker(SF_PATH); } catch (e) { this.failed = true; return null; }
+    this.w = w; this.mpv = 0;
+    this.ready = new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error('boot')), 20000);
+      w.onmessage = e => { if (String(e.data) === 'readyok') { clearTimeout(to); w.onmessage = ev => SF.line(String(ev.data)); res(); } };
+      w.onerror = () => { clearTimeout(to); rej(new Error('worker')); };
+      w.postMessage('uci'); this.optKey = ''; this.opts(w); w.postMessage('isready');
     });
-    for (const x of fallback) { if (unique.length >= required) break; unique.push(x); }
-  }
-  unique.sort((a,b) => b.score - a.score);
-  return unique.slice(0, required).map((x,i) => ({
-    uci: x.uci,
-    tier: i === 0 ? 'best' : (i === 1 ? 'second' : 'good'),
-    loss: Math.max(0, best - x.score),
-    fallback: !!x.fallback
-  }));
-}
-
-/* Tactical overlays: pins (purple + pin badge) and direct threats (red). */
-function drawTacticalArrows() {
-  const group = $('tactical-arrows');
-  if (!group || !game || typeof game.board !== 'function') return;
-  group.replaceChildren();
-  const NS = 'http://www.w3.org/2000/svg';
-  const board = game.board();
-  const files = 'abcdefgh';
-  const pieceAt = (f, r) => (f < 0 || f > 7 || r < 1 || r > 8) ? null : board[8-r][f];
-  const pointFor = sq => {
-    let f=files.indexOf(sq[0]), r=Number(sq[1]);
-    if (f<0 || r<1 || r>8) return null;
-    let x=f, y=8-r;
-    if (isBoardFlipped) { x=7-f; y=r-1; }
-    return [x+.5,y+.5];
-  };
-  const sameMoveAsAnalysis = (from,to) => {
-    const matches = ['arrow-best','arrow-alt','arrow-third'].some(id => {
-      const el=$(id);
-      if (!el || el.style.display==='none') return false;
-      const coords=[Number(el.getAttribute('x1')),Number(el.getAttribute('y1')),Number(el.getAttribute('x2')),Number(el.getAttribute('y2'))];
-      const a=pointFor(from), b=pointFor(to);
-      if (!a||!b||coords.some(n=>!Number.isFinite(n))) return false;
-      const direct=Math.hypot(coords[0]-a[0],coords[1]-a[1])+Math.hypot(coords[2]-b[0],coords[3]-b[1]);
-      const reverse=Math.hypot(coords[0]-b[0],coords[1]-b[1])+Math.hypot(coords[2]-a[0],coords[3]-a[1]);
-      return Math.min(direct,reverse)<.42;
+    this.ready.then(() => { w.onerror = () => SF.crash(); }, () => SF.crash());
+    return this.ready;
+  },
+  opts(w) {   // engine options from the «المحرك» tab; re-sent automatically when changed
+    const e = settings.eng, k = e.hash + '|' + e.overhead; if (k === this.optKey) return;
+    w.postMessage('setoption name Hash value ' + e.hash); w.postMessage('setoption name Move Overhead value ' + e.overhead); this.optKey = k;
+  },
+  restart() { const w = this.w; try { w && w.terminate(); } catch (e) {} this.crash(); this.bad = 0; this.failed = false; this.start(); },
+  crash() {   // restart automatically; give up (→ cloud fallback) only after repeated failures
+    try { this.w && this.w.terminate(); } catch (e) {}
+    this.w = null; this.ready = null; this.bad++;
+    const a = [this.job, this.next]; this.job = null; this.next = null;
+    a.forEach(x => { if (x) { clearTimeout(x.t); x.rej(new Error('engine')); } });
+    if (this.bad >= 3) this.failed = true; else setTimeout(() => SF.start(), 250);
+  },
+  analyse(fen, o) {   // o: {ms, depth, mpv, soft, pre}
+    return new Promise((res, rej) => {
+      if (this.failed) return rej(new Error('nosf'));
+      if (this.next) this.next.rej(new Error('cancel'));                 // only the newest waiting request survives
+      this.next = { fen, o, res, rej, info: {}, stm: fen.split(' ')[1] === 'w' ? 1 : -1 };
+      this.start();
+      if (this.job && this.job.o.soft && !this.job.stopped && this.w) { this.job.stopped = true; this.w.postMessage('stop'); }   // background analysis yields at once
+      this.pump();
     });
-    return matches;
-  };
-  // Tactical arrows use gently curved paths. This keeps them visually separate
-  // from straight engine arrows and prevents multiple arrowheads collapsing together.
-  const addCurve = (from,to,kind,lane=0) => {
-    const a=pointFor(from), b=pointFor(to);
-    if (!a||!b) return;
-    const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
-    if (len<.15) return;
-    const ux=dx/len, uy=dy/len, px=-uy, py=ux;
-    const padA=Math.min(.22,len*.17), padB=Math.min(.34,len*.25);
-    const sx=a[0]+ux*padA, sy=a[1]+uy*padA;
-    const ex=b[0]-ux*padB, ey=b[1]-uy*padB;
-    const bend=(kind==='pin'?.22:.16)*(lane%2?-1:1);
-    const cx=(sx+ex)/2+px*bend, cy=(sy+ey)/2+py*bend;
-    const path=document.createElementNS(NS,'path');
-    path.setAttribute('d',`M ${sx.toFixed(3)} ${sy.toFixed(3)} Q ${cx.toFixed(3)} ${cy.toFixed(3)} ${ex.toFixed(3)} ${ey.toFixed(3)}`);
-    path.setAttribute('class',kind==='pin'?'tactical-pin':'tactical-threat');
-    path.setAttribute('fill','none');
-    path.setAttribute('marker-end',kind==='pin'?'url(#arrow-pin-purple)':'url(#arrow-threat-red)');
-    path.setAttribute('vector-effect','non-scaling-stroke');
-    group.appendChild(path);
-  };
-  const addPinBadge = square => {
-    const pt=pointFor(square); if(!pt) return;
-    const g=document.createElementNS(NS,'g');
-    g.setAttribute('transform',`translate(${pt[0]} ${pt[1]})`);
-    const c=document.createElementNS(NS,'circle');
-    c.setAttribute('r','.17'); c.setAttribute('class','pin-badge'); g.appendChild(c);
-    const head=document.createElementNS(NS,'path');
-    head.setAttribute('d','M-.055 -.085 Q-.055 -.14 0 -.14 Q.055 -.14 .055 -.085 L.035 -.015 L.085 .025 L.085 .05 L-.085 .05 L-.085 .025 L-.035 -.015 Z M0 .05 L0 .12');
-    head.setAttribute('class','pin-glyph'); g.appendChild(head);
-    group.appendChild(g);
-  };
-  const dirs=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-  const isSlider=(p,df,dr)=>p.type==='q'||(p.type==='r'&&(df===0||dr===0))||(p.type==='b'&&Math.abs(df)===1&&Math.abs(dr)===1);
-  // Absolute pins: enemy slider -> pinned piece -> its king.
-  const pins=[];
-  for(const color of ['w','b']){
-    let king=null;
-    for(let r=1;r<=8&&!king;r++) for(let f=0;f<8;f++){const p=pieceAt(f,r);if(p&&p.color===color&&p.type==='k'){king=files[f]+r;break;}}
-    if(!king) continue;
-    const kf=files.indexOf(king[0]), kr=Number(king[1]);
-    for(const [df,dr] of dirs){
-      let f=kf+df,r=kr+dr,candidate=null;
-      while(f>=0&&f<8&&r>=1&&r<=8){
-        const p=pieceAt(f,r);
-        if(p){
-          if(!candidate){if(p.color!==color)break;candidate=files[f]+r;}
-          else {if(p.color!==color&&isSlider(p,df,dr))pins.push({attacker:files[f]+r,pinned:candidate,king});break;}
-        }
-        f+=df;r+=dr;
+  },
+  async pump() {
+    if (this.job || !this.next) return;
+    const j = this.next; this.next = null; this.job = j;
+    const c = j.o.pre && j.o.pre(); if (c) { this.job = null; j.res(c); return this.pump(); }
+    try { await this.ready; } catch (e) { if (this.job === j) { this.job = null; j.rej(new Error('engine')); } return; }
+    if (this.job !== j || !this.w) return;
+    this.opts(this.w);
+    if (this.mpv !== j.o.mpv) { this.w.postMessage('setoption name MultiPV value ' + j.o.mpv); this.mpv = j.o.mpv; }
+    j.t = setTimeout(() => { if (SF.job === j) SF.crash(); }, j.o.ms + 3500);
+    j.t0 = Date.now(); this.w.postMessage('position fen ' + j.fen);
+    this.w.postMessage(`go movetime ${j.o.ms} depth ${j.o.depth}`);
+  },
+  line(l) {
+    const j = this.job; if (!j) return;
+    if (l.startsWith('info') && l.includes(' pv ')) {
+      const mp = +((l.match(/multipv (\d+)/) || [])[1] || 1), d = +((l.match(/ depth (\d+)/) || [])[1] || 0), cp = l.match(/score cp (-?\d+)/), mt = l.match(/score mate (-?\d+)/);
+      if (/lowerbound|upperbound/.test(l) && j.info[mp]) return;          // keep exact scores
+      const nd = l.match(/ nodes (\d+)/), np = l.match(/ nps (\d+)/); if (nd) j.nodes = +nd[1]; if (np) j.nps = +np[1];
+      j.info[mp] = { d, cp: cp ? j.stm * +cp[1] : undefined, mate: mt ? j.stm * +mt[1] : undefined, moves: l.split(' pv ')[1].trim().split(' ').slice(0, 6).join(' ') };
+    } else if (l.startsWith('bestmove')) {
+      clearTimeout(j.t); this.job = null;
+      const lines = Object.keys(j.info).map(Number).sort((a, b) => a - b).map(k => j.info[k]), best = l.split(' ')[1] || '';
+      if (j.stopped) j.rej(new Error('cancel'));
+      else if (!lines.length || !best || best === '(none)') j.rej(new Error('nodata'));
+      else {
+        this.bad = 0; const top = lines[0]; this.stat = { d: top.d, ms: Date.now() - j.t0, nodes: j.nodes || 0, nps: j.nps || 0 };
+        j.res({ bestMoveUci: best, evalScore: top.mate !== undefined ? (top.mate > 0 ? 99 : -99) : (top.cp || 0) / 100, mateIn: top.mate !== undefined ? top.mate : null, lines: lines.map(({ moves, cp, mate }) => ({ moves, cp, mate })), d: top.d, mpv: j.o.mpv });
       }
+      setTimeout(() => SF.pump(), 0);   // never re-enter the engine from inside its own output callback
     }
   }
-  // One clear purple pin ray per pinned piece; the badge marks the restricted piece.
-  const seenPins=new Set();
-  pins.forEach((pin,i)=>{
-    if(seenPins.has(pin.pinned))return;
-    seenPins.add(pin.pinned);
-    addCurve(pin.attacker,pin.king,'pin',i);
-    addPinBadge(pin.pinned);
+};
+/* analysis tiers (all editable from the «المحرك» tab): 1 = background/auto, 2 = engine moves, 3 = «أفضل نقلة» button */
+const tierCfg = t => { const e = settings.eng; return { ms: e['t' + t], depth: e['d' + t], mpv: e.mpv }; };
+const tierOf = depth => depth >= 16 ? 3 : depth >= 12 ? 2 : 1;
+
+/* =========================================================
+   v6 — every feature works for BOTH sides: «أنت» (me) and «الخصم» (opp)
+   ========================================================= */
+const SIDE_KEYS = ['me', 'opp'];
+const ENG_DEF = { src: 'auto', preset: 'balanced', t1: 280, t2: 600, t3: 1300, d1: 14, d2: 18, d3: 22, mpv: 5, hash: 32, overhead: 10, auto: true, arrows: 2, think: 1, err: 1, book: true, unit: 'pawn' };
+const ENG_PRESETS = { fast: { t1: 150, t2: 300, t3: 700, d1: 12, d2: 14, d3: 18 }, balanced: { t1: 280, t2: 600, t3: 1300, d1: 14, d2: 18, d3: 22 }, deep: { t1: 600, t2: 1200, t3: 3000, d1: 18, d2: 22, d3: 26 } };
+let settingsTab = 'me', settingsPane = 'players', redoStack = [], evalLog = [0], gameEnd = null, overDismissed = false, aiPaused = false;
+let setup = { color: 'w', time: '0+0' };
+function normSettings() {
+  const o = settings;
+  settings = { ui: 'auto', coords: true, autoArrows: true, evalBar: true, threats: false, autoQueen: false, autoMe: false, clock: 0, inc: 0, ...o };
+  SIDE_KEYS.forEach(k => {
+    const s = Object.assign({ level: o.level != null ? o.level : 18, style: o.style, human: k === 'me' ? o.humanHints !== false : o.humanMoves !== false, london: o.london !== false }, o[k] || {});
+    if (!LEVELS.some(l => l[0] === s.level)) s.level = 18;
+    if (!STYLES[s.style]) s.style = 'off';
+    settings[k] = s;
   });
+  settings.ph = Object.assign({ o: true, m: true, e: true }, o.ph || {});
+  const E = Object.assign({}, ENG_DEF, o.eng || {}), cl = (v, a, b, d) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
+  E.t1 = cl(E.t1, 50, 3000, 280); E.t2 = cl(E.t2, 50, 5000, 600); E.t3 = cl(E.t3, 200, 15000, 1300); E.d1 = cl(E.d1, 6, 40, 14); E.d2 = cl(E.d2, 6, 40, 18); E.d3 = cl(E.d3, 8, 50, 22);
+  E.mpv = Math.round(cl(E.mpv, 1, 5, 5)); E.hash = [16, 32, 64, 128].includes(+E.hash) ? +E.hash : 32; E.overhead = cl(E.overhead, 0, 300, 10);
+  E.arrows = E.arrows === 1 ? 1 : 2; E.think = cl(E.think, 0, 2, 1); E.err = cl(E.err, 0, 2, 1); E.auto = E.auto !== false; E.book = E.book !== false;
+  if (!['auto', 'local', 'cloud'].includes(E.src)) E.src = 'auto'; if (!['pawn', 'wp'].includes(E.unit)) E.unit = 'pawn'; if (!['fast', 'balanced', 'deep', 'custom'].includes(E.preset)) E.preset = 'custom';
+  settings.eng = E;
+  if (!['auto', 'o', 'm', 'e'].includes(settings.phase)) settings.phase = 'auto';
+}
+const colorKey = c => c === playerColor ? 'me' : 'opp';
+const cfgOf = c => settings[colorKey(c)];
+const isAISide = c => colorKey(c) === 'me' ? !!settings.autoMe : !!settings.aiEnabled;
+const anyAI = () => !!(settings.aiEnabled || settings.autoMe);
+const isOver = () => game.game_over() || !!gameEnd;
+const lvName = l => (LEVELS.find(x => x[0] === l) || LEVELS[LEVELS.length - 1])[1];
+const cName = c => c === 'w' ? 'الأبيض' : 'الأسود';
+const oppC = c => c === 'w' ? 'b' : 'w';
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-  const value={p:1,n:3,b:3,r:5,q:9,k:20};
-  const attacksSquare=(ff,fr,tf,tr,p)=>{
-    const df=tf-ff,dr=tr-fr,adf=Math.abs(df),adr=Math.abs(dr),t=p.type;
-    if(t==='p')return p.color==='w'?dr===1&&adf===1:dr===-1&&adf===1;
-    if(t==='n')return(adf===1&&adr===2)||(adf===2&&adr===1);
-    if(t==='k')return Math.max(adf,adr)===1;
-    if(t==='b'&&adf!==adr)return false;
-    if(t==='r'&&!(df===0||dr===0))return false;    if(t==='q'&&!(df===0||dr===0||adf===adr))return false;
-    if(!['b','r','q'].includes(t))return false;
-    const sf=Math.sign(df),sr=Math.sign(dr);let f=ff+sf,r=fr+sr;
-    while(f!==tf||r!==tr){if(pieceAt(f,r))return false;f+=sf;r+=sr;}
-    return true;
-  };
-  const threats=[];
-  for(let fr=1;fr<=8;fr++)for(let ff=0;ff<8;ff++){
-    const attacker=pieceAt(ff,fr);if(!attacker)continue;
-    for(let tr=1;tr<=8;tr++)for(let tf=0;tf<8;tf++){
-      const target=pieceAt(tf,tr);
-      if(!target||target.color===attacker.color||target.type==='k'||!attacksSquare(ff,fr,tf,tr,attacker))continue;
-      let defended=false;
-      for(let df=0;df<8&&!defended;df++)for(let dr=1;dr<=8&&!defended;dr++){
-        const defender=pieceAt(df,dr);
-        if(defender&&(df!==tf||dr!==tr)&&defender.color===target.color&&attacksSquare(df,dr,tf,tr,defender))defended=true;
-      }
-      const gain=(value[target.type]||0)-(value[attacker.type]||0);
-      if(!defended||gain>=0)threats.push({from:files[ff]+fr,to:files[tf]+tr,score:(value[target.type]||0)*2-(value[attacker.type]||0)+(defended?0:3),color:attacker.color});
-    }
-  }
-  // At most one red threat arrow per side. Skip any arrow that duplicates an
-  // engine suggestion or another tactical ray, avoiding stacked arrowheads.
-  const drawn=[];
-  for(const color of ['w','b']){
-    const list=threats.filter(x=>x.color===color).sort((a,b)=>b.score-a.score);
-    const chosen=list.find(x=>!sameMoveAsAnalysis(x.from,x.to)&&!drawn.some(y=>(y.from===x.from&&y.to===x.to)||(y.from===x.to&&y.to===x.from)));
-    if(chosen){addCurve(chosen.from,chosen.to,'threat',drawn.length);drawn.push(chosen);}
-  }
+/* ---------- Legends' styles: now they really shape the moves (engine moves and hints, both sides) ---------- */
+function styleOn(side) { return !!(side && STYLES[side.style] && STYLES[side.style].w && settings.ph[getCurrentPhase()] !== false); }
+function styleFeat(fen, uci) {
+  const F = { chk: 0, att: 0, sac: 0, trd: 0, cen: 0, dev: 0, res: 0, adv: 0 };
+  try {
+    const g = new Chess(fen), me = g.turn(), m = g.moves({ verbose: true }).find(x => x.from + x.to === uci.slice(0, 4) && (!uci[4] || x.promotion === uci[4]));
+    if (!m) return F;
+    let oppBefore = 0; try { oppBefore = new Chess(swapTurn(fen)).moves().length; } catch (e) {}
+    const unsafe = !safeAfter(g, m); g.move(m);
+    if (g.in_check()) F.chk = 1;
+    try { F.att = Math.min(3, new Chess(swapTurn(g.fen())).moves({ verbose: true }).filter(x => x.from === m.to && x.captured && PIECE_VALUES[x.captured] >= 3).length) + (m.captured ? 1 : 0); } catch (e) { F.att = m.captured ? 1 : 0; }
+    F.sac = unsafe && PIECE_VALUES[m.piece] >= 3 ? 1 : 0;
+    F.trd = m.captured && PIECE_VALUES[m.captured] >= PIECE_VALUES[m.piece] ? 1 : 0;
+    F.cen = /[de][45]/.test(m.to) ? 1 : 0;
+    F.dev = (('nb'.includes(m.piece) && m.from[1] === (me === 'w' ? '1' : '8')) || /[kq]/.test(m.flags)) ? 1 : 0;
+    F.res = Math.max(-1, Math.min(1, (oppBefore - g.moves().length) / 8));
+    F.adv = m.piece === 'p' ? 1 : ((m.to[1] - m.from[1]) * (me === 'w' ? 1 : -1) > 0 ? .4 : 0);
+  } catch (e) {}
+  return F;
+}
+function styleBonus(fen, uci, st) { const F = styleFeat(fen, uci); let s = 0; for (const k in st.w) s += st.w[k] * (F[k] || 0); return s; }
+function styleLines(fen, r) {
+  const sgn = fen.split(' ')[1] === 'w' ? 1 : -1, ev = l => (l.mate != null) ? (l.mate > 0 ? 30 : -30) : (l.cp || 0) / 100;
+  return (r.lines || []).map(l => ({ u: l.moves.split(' ')[0], e: sgn * ev(l) })).filter(x => legalUci(fen, x.u));
+}
+function styleCands(fen, r, side) {   // engine lines within the style's tolerance of the best one, scored by the style
+  const st = STYLES[side.style], L = styleLines(fen, r); if (L.length < 2) return [];
+  return L.filter((x, i) => !i || (L[0].e - x.e) * 100 <= st.tol).map(x => ({ u: x.u, gap: L[0].e - x.e, s: styleBonus(fen, x.u, st) }));
+}
+function styleBest(fen, r, side) {   // for hints (deterministic)
+  if (!styleOn(side)) return null; const c = styleCands(fen, r, side); if (c.length < 2) return null;
+  return c.reduce((a, b) => (b.s - b.gap * 1.2 > a.s - a.gap * 1.2 + .01 ? b : a)).u;
+}
+function styleChoose(fen, r, side) {   // for the engine opponent (varied but consistent with the style)
+  const c = styleCands(fen, r, side); if (c.length < 2) return null;
+  const u = pickW(c.map(x => ({ u: x.u, w: Math.exp(.8 * x.s - x.gap * 1.2) }))).u; return { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' };
 }
 
-let activeArrowTier = 'best';
-function updateMoveTierButtons() {
-  const available = { best:false, second:false, good:false };
-  // Availability follows the actual legal move count. The buttons stay
-  // available throughout the game whenever distinct legal alternatives exist.
-  const legalCount = game && !game.game_over() ? game.moves().length : 0;
-  available.best = legalCount > 0;
-  available.second = legalCount > 1;
-  available.good = legalCount > 2;
-  // Do not hide tiers merely because the cloud engine returned fewer PVs.
-  [['best','btn-analyze'],['second','btn-tier-second'],['good','btn-tier-good']].forEach(([tier,id])=>{
-    const b=$(id); if(!b)return;
-    b.disabled = !available[tier];
-    b.classList.toggle('is-active',activeArrowTier===tier);
-    b.setAttribute('aria-pressed',activeArrowTier===tier?'true':'false');
+/* ---------- Player strips (both sides, same information) ---------- */
+const GLYPH = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛' }, INIT_CNT = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+function capturedBy(color) {
+  const cnt = { p: 0, n: 0, b: 0, r: 0, q: 0 }, other = oppC(color); let s = '', val = 0;
+  game.board().forEach(r => r.forEach(x => { if (x && x.color === other && cnt[x.type] !== undefined) cnt[x.type]++; }));
+  for (const t of ['q', 'r', 'b', 'n', 'p']) { const n = Math.max(0, INIT_CNT[t] - cnt[t]); s += GLYPH[t].repeat(n); val += n * PIECE_VALUES[t]; }
+  return { s, val };
+}
+const allMoves = () => game.history({ verbose: true }).concat(redoStack.slice().reverse());
+let _pe = { k: '', v: [] };
+function plyEvals() {   // evaluation after every ply: from the live log, else from the engine memory (replayed from the start)
+  const mv = allMoves(), k = mv.length + '|' + (mv.length ? mv[mv.length - 1].san : '') + '|' + evalLog.filter(x => typeof x === 'number').length + '|' + memN;
+  if (_pe.k === k) return _pe.v;
+  const out = []; let g = null; try { if (!(game.header && game.header().FEN)) g = new Chess(); } catch (e) {}
+  for (let i = 0; i <= mv.length; i++) {
+    let e = evalLog[i];
+    if (typeof e !== 'number' && g) { const p = g.fen().split(' '); p[2] = '-'; p[3] = '-'; const h = learnedDB[p.join(' ')]; if (h && typeof h.evalScore === 'number') e = h.evalScore; }
+    out[i] = e; if (g && i < mv.length && !g.move({ from: mv[i].from, to: mv[i].to, promotion: mv[i].promotion })) g = null;
+  }
+  _pe = { k, v: out }; return out;
+}
+function sideStats(color) {   // accuracy + move quality counts, same formulas for both sides (Lichess-style win% loss)
+  const ev = plyEvals(), sg = color === 'w' ? 1 : -1, cnt = { best: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 }, accs = [];
+  allMoves().forEach((m, i) => {
+    if (m.color !== color || typeof ev[i] !== 'number' || typeof ev[i + 1] !== 'number') return;
+    const loss = Math.max(0, _wp(sg * ev[i]) - _wp(sg * ev[i + 1]));
+    accs.push(Math.max(0, Math.min(100, 103.1668 * Math.exp(-.04354 * loss) - 3.1669)));
+    cnt[loss < 2 ? 'best' : loss < 5 ? 'good' : loss < 10 ? 'inaccuracy' : loss < 15 ? 'mistake' : 'blunder']++;
   });
+  return { acc: accs.length >= 3 ? Math.round(accs.reduce((s, x) => s + x, 0) / accs.length) : null, cnt };
 }
-function ensureLocalMoveSuggestions() {
-  const fen = game.fen();
-  const legal = new Chess(fen).moves({ verbose: true });
-  if (!legal.length) return false;
-  const required = Math.min(3, legal.length);
-  if (bestMoveData && bestMoveData.arrowCandidates && bestMoveData.arrowCandidates.length >= required) return true;
-  const preferred = bestMoveData && bestMoveData.m1 && legalUci(fen, bestMoveData.m1)
-    ? bestMoveData.m1
-    : legal[0].from + legal[0].to + (legal[0].promotion || '');
-  const stored = learnedDB[getCleanFen()];
-  const result = stored || { bestMoveUci: preferred, lines: [] };
-  if (!result.bestMoveUci || !legalUci(fen, result.bestMoveUci)) result.bestMoveUci = preferred;
-  const candidates = engineArrowCandidates(fen, result);
-  if (!candidates.length) return false;
-  bestMoveData = {
-    ...(bestMoveData || {}),
-    m1: candidates[0].uci,
-    m2: candidates[1]?.uci || null,
-    m3: candidates[2]?.uci || null,
-    arrowCandidates: candidates,
-    src: bestMoveData?.src || 'اقتراحات احتياطية',
-    lines: bestMoveData?.lines || []
+const accOf = c => sideStats(c).acc;
+function renderStrips() {
+  if (!$('strip-top')) return;
+  const top = isBoardFlipped ? 'w' : 'b', bot = oppC(top), cw = capturedBy('w'), cb = capturedBy('b'), diff = cw.val - cb.val;
+  const one = (el, c) => {
+    const k = colorKey(c), s = settings[k], ai = isAISide(c), cap = c === 'w' ? cw : cb, lead = c === 'w' ? diff : -diff, acc = accOf(c);
+    const sub = (ai ? '🤖 ' + lvName(s.level) : '👤 بشري') + (s.style !== 'off' ? ' · 🎭 ' + STYLES[s.style].n : '');
+    el.className = 'pstrip' + (!isOver() && game.turn() === c ? ' active' : '');
+    el.innerHTML = `<i class="turn-dot" style="background:${c === 'w' ? '#fff' : '#222'}"></i><b>${k === 'me' ? 'أنت' : 'الخصم'}</b><small>${cName(c)} · ${sub}</small>` +
+      `<span class="cap">${cap.s}${lead > 0 ? ' +' + lead : ''}</span>${acc != null ? `<span class="acc">دقة ${acc}%</span>` : ''}<span class="clk${clock.on && clock[c] < 10000 ? ' low' : ''}" data-c="${c}">${clockText(c)}</span>`;
   };
-  drawBestMoveArrows();
-  return true;
-}
-async function selectMoveTier(tier) {
-  if (!['best','second','good'].includes(tier)) return;
-  triggerHaptic('light');
-  if (!bestMoveData || !bestMoveData.arrowCandidates || bestMoveData.arrowCandidates.length < Math.min(3, game.moves().length)) {
-    const btn=$(tier==='best'?'btn-analyze':'btn-tier-'+tier);
-    if(btn)btn.classList.add('is-loading');
-    try { await analyzePosition(); } finally { if(btn)btn.classList.remove('is-loading'); }
-  }
-  if (!ensureLocalMoveSuggestions()) return;
-  const candidates=bestMoveData && bestMoveData.arrowCandidates || [];
-  const fallback={best:bestMoveData&&bestMoveData.m1,second:bestMoveData&&bestMoveData.m2,good:bestMoveData&&bestMoveData.m3};
-  const chosen=candidates.find(x=>x.tier===tier);
-  if (!(chosen && chosen.uci) && !fallback[tier]) { showToast('هذه النقلة غير متاحة في تحليل الوضعية الحالي'); return; }
-  activeArrowTier=tier;
-  drawBestMoveArrows();
-}
-function drawBestMoveArrows() {
-  const ids=['arrow-best','arrow-alt','arrow-third'];
-  ids.forEach(id=>{const el=$(id);if(el){el.style.display='none';el.style.opacity='1';}});
-  if (bestMoveData) {
-    const candidates=bestMoveData.arrowCandidates||[];
-    const idByTier={best:'arrow-best',second:'arrow-alt',good:'arrow-third'};
-    if(candidates.length){
-      candidates.forEach(candidate=>{
-        const id=idByTier[candidate.tier];
-        if(id)drawArrowLine(id,candidate.uci);
-      });
-    }else{
-      if(bestMoveData.m1)drawArrowLine('arrow-best',bestMoveData.m1);
-      if(bestMoveData.m2&&bestMoveData.m2!==bestMoveData.m1)drawArrowLine('arrow-alt',bestMoveData.m2);
-      if(bestMoveData.m3&&bestMoveData.m3!==bestMoveData.m1&&bestMoveData.m3!==bestMoveData.m2)drawArrowLine('arrow-third',bestMoveData.m3);
-    }
-    const activeId=idByTier[activeArrowTier];
-    ids.forEach(id=>{const el=$(id);if(el&&el.style.display!=='none')el.style.opacity=(id===activeId?'1':'.62');});
-  }
-  updateMoveTierButtons();
-  drawTacticalArrows();
+  one($('strip-top'), top); one($('strip-bot'), bot);
 }
 
-/* Human suggestions are generated for the side actually to move, whether it is the user or AI. */
-function showHuman(H) {
-  if (!H || !H.list || !H.list.length) return;
-  humanList = H.list;
-  const side = sideName(game.turn());
-  const lv = (LEVELS.find(l => l[0] === settings.level) || LEVELS[LEVELS.length - 1])[1];
-  $('coach-box').insertAdjacentHTML('beforeend', `<br><span class="side-label">🧑 اقتراحات بشرية لـ${side} · مستوى ${lv}:</span> ` + H.list.map((x, i) => `<span class="ln" onclick="pickHuman(${i})"><b>${Math.round(x.p * 100)}%</b> ${x.san}</span>`).join(''));
+/* ---------- Chess clock (optional, both sides) ---------- */
+const clock = { on: false, w: 0, b: 0, inc: 0, last: Date.now() };
+function clockReset() { const m = +settings.clock || 0; clock.on = m > 0; clock.w = clock.b = m * 60000; clock.inc = (+settings.inc || 0) * 1000; clock.last = Date.now(); }
+const fmtClk = ms => { ms = Math.max(0, ms); if (ms < 10000) return (ms / 1000).toFixed(1); const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const clockText = c => clock.on ? fmtClk(clock[c]) : '';
+setInterval(() => {
+  const now = Date.now(), dt = Math.min(2000, now - clock.last); clock.last = now;
+  if (!clock.on || isOver() || isEditMode || puzzle || redoStack.length || game.history().length < 2) return;
+  const t = game.turn(); clock[t] -= dt;
+  document.querySelectorAll('.clk').forEach(e => { e.textContent = clockText(e.dataset.c); e.classList.toggle('low', clock[e.dataset.c] < 10000); });
+  if (clock[t] <= 0) { clock[t] = 0; endGame(`انتهى وقت ${cName(t)} — فاز ${cName(oppC(t))}`, oppC(t), 'time'); }
+}, 200);
+
+/* ---------- Game end (resign / time / agreed draw) ---------- */
+function endGame(text, winner, type) { if (isOver()) return; gameEnd = { text, winner, type }; overDismissed = false; playSound('promote'); updateTurnIndicator(); renderStrips(); autoEvaluate(); }
+function resultStr() {
+  if (game.in_checkmate()) return game.turn() === 'w' ? '0-1' : '1-0';
+  if (gameEnd) return gameEnd.winner === 'w' ? '1-0' : gameEnd.winner === 'b' ? '0-1' : '1/2-1/2';
+  return game.game_over() ? '1/2-1/2' : '*';
 }
-function pickHuman(i) {
-  const x = humanList[i];
-  if (!x || !bestMoveData) return;
-  triggerHaptic('light');
-  bestMoveData.m1 = x.uci;
-  bestMoveData.selectedUci = x.uci;
-  drawBestMoveArrows();
+function resetSession() { gameEnd = null; overDismissed = false; redoStack = []; evalLog = [0]; aiPaused = false; clockReset(); }
+function humanColor() { return settings.aiEnabled && !settings.autoMe ? playerColor : (!settings.aiEnabled && settings.autoMe ? oppC(playerColor) : game.turn()); }
+function resignAction() {
+  closeModal('actions-modal'); if (isOver()) return showToast('المباراة منتهية');
+  const c = humanColor(); if (!confirm(`استسلام ${cName(c)}؟`)) return;
+  endGame(`استسلم ${cName(c)} — فاز ${cName(oppC(c))}`, oppC(c), 'resign');
 }
-function pickOpeningMove(i) {
-  const x = openingList[i];
-  if (!x || !bestMoveData) return;
-  triggerHaptic('light');
-  bestMoveData.m1 = x.uci;
-  bestMoveData.selectedUci = x.uci;
-  drawBestMoveArrows();
+async function offerDraw() {
+  closeModal('actions-modal'); if (isOver()) return showToast('المباراة منتهية');
+  if (!(settings.aiEnabled && !settings.autoMe)) { if (confirm('هل يتفق الطرفان على التعادل؟')) endGame('تعادل بالاتفاق', null, 'draw'); return; }
+  showToast('🤝 عُرض التعادل على الخصم…');
+  try {
+    const r = await getAnalysis(getCleanFen(), 10), ai = oppC(playerColor), sc = (ai === 'w' ? 1 : -1) * r.evalScore, lv = settings.opp.level;
+    if (sc <= .3 + (lv <= 4 ? .5 : 0)) endGame('تعادل — قَبِل الخصم العرض', null, 'draw'); else showToast('❌ رفض الخصم عرض التعادل');
+  } catch (e) { showToast(failMsg()); }
+}
+function toggleAutoPlay() { closeModal('actions-modal'); aiPaused = !aiPaused; showToast(aiPaused ? '⏸️ تم إيقاف اللعب التلقائي' : '▶️ استُؤنف اللعب التلقائي'); if (!aiPaused) setTimeout(maybeAIPlay, 200); }
+
+/* ---------- Review / navigation (works for both sides' moves) ---------- */
+function afterNav(sound) {
+  const h = game.history({ verbose: true }).pop(); lastMove = h ? { from: h.from, to: h.to } : null; selectedSquare = null; lastMoveClassification = null;
+  clearAnalysis(); overDismissed = false; if (gameEnd && gameEnd.type !== 'draw') gameEnd = null;
+  renderBoard(); updateTurnIndicator(); autoEvaluate(); if (sound) playSound(sound);
+}
+function undoMove() {
+  triggerHaptic('light'); if (isEditMode) return showToast('أغلق وضع التعديل أولاً');
+  const m = game.undo(); if (!m) return showToast('لا توجد نقلات للتراجع');
+  if (puzzle) redoStack = []; else redoStack.push(m);
+  afterNav('undo');
+  if (redoStack.length && anyAI() && isAISide(game.turn())) showToast('⏸️ مراجعة — اضغط ▶ للمتابعة أو ◀ للعودة ثم العب');
+}
+function redoMove() {
+  triggerHaptic('light'); if (isEditMode) return showToast('أغلق وضع التعديل أولاً');
+  const m = redoStack.pop(); if (!m) return showToast('لا توجد نقلات للإعادة');
+  const r = game.move({ from: m.from, to: m.to, promotion: m.promotion || 'q' }); if (!r) { redoStack = []; return; }
+  playMoveSound(r); afterNav();
+  if (!redoStack.length) setTimeout(maybeAIPlay, 400);
+}
+function goToPly(n) {
+  if (isEditMode || puzzle) return; let g = 0;
+  while (game.history().length > n && g++ < 400) { const m = game.undo(); if (!m) break; redoStack.push(m); }
+  while (game.history().length < n && redoStack.length && g++ < 400) { const m = redoStack.pop(), r = game.move({ from: m.from, to: m.to, promotion: m.promotion || 'q' }); if (!r) { redoStack = []; break; } }
+  triggerHaptic('light'); afterNav('move');
+}
+function renderMoveHistory() {
+  const hv = game.history(), el = $('move-history'), fut = redoStack.slice().reverse().map(m => m.san), all = hv.concat(fut);
+  if (!all.length) { el.innerHTML = ''; return; }
+  const turn = game.turn(), fullMove = parseInt(game.fen().split(' ')[5]) || 1;
+  let num = turn === 'w' ? fullMove - 1 : fullMove, col = turn === 'w' ? 'b' : 'w', first = [];
+  for (let i = hv.length - 1; i >= 0; i--) { first.push({ num, col }); if (col === 'w') { col = 'b'; num--; } else col = 'w'; }
+  first.reverse(); let n2 = fullMove, c2 = turn;
+  const meta = first.concat(fut.map(() => { const r = { num: n2, col: c2 }; if (c2 === 'b') { c2 = 'w'; n2++; } else c2 = 'b'; return r; }));
+  el.innerHTML = all.map((san, i) => { const m = meta[i], cur = i + 1 === hv.length, f = i >= hv.length;
+    return `<span class="mv${cur ? ' cur' : ''}${f ? ' fut' : ''}" data-p="${i + 1}">${m.col === 'w' ? `<b>${m.num}.</b> ` : (i === 0 ? `<b>${m.num}…</b> ` : '')}${esc(san)}</span>`; }).join(' ');
+  el.onclick = e => { const s = e.target.closest('.mv'); if (s) goToPly(+s.dataset.p); };
+  const c = el.querySelector('.cur'); el.scrollLeft = c ? Math.max(0, c.offsetLeft - el.clientWidth / 2) : 0;
 }
 
-async function renderOpeningInsights(fen, token) {
-  if (!settings.openingBook) { $('chip-opening').textContent = ''; openingList = []; return; }
-  $('chip-opening').textContent = ''; openingList = [];
-  const data = await getMastersOpening(fen);
-  if (game.fen() !== fen || (token && token !== twoSideAnalysisToken)) return;
-  if (!data) return;
-  const opening = data.opening;
-  if (opening && opening.name) $('chip-opening').textContent = (opening.eco ? opening.eco + ' · ' : '') + opening.name;
-  else $('chip-opening').textContent = '';
-  const side = game.turn();
-  const total = data.moves.reduce((sum,m) => sum + openingMoveCount(m), 0);
-  openingList = data.moves.slice().sort((a,b) => openingMoveCount(b)-openingMoveCount(a)).slice(0,3).map(m => ({
-    uci: m.uci, san: m.san, count: openingMoveCount(m), p: total ? openingMoveCount(m)/total : 0
-  })).filter(m => legalUci(fen, m.uci));
-  if (!openingList.length) return;
-  const name = opening && opening.name ? opening.name : 'افتتاحية من قاعدة مباريات الأساتذة';
-  const html = openingList.map((m,i) => `<span class="ln book-line" onclick="pickOpeningMove(${i})"><b>${Math.round(m.p*100)}%</b> ${m.san}</span>`).join('');
-  $('coach-box').insertAdjacentHTML('beforeend', `<br><span class="side-label">📚 ${name} · نقلات ${sideName(side)} الشائعة:</span> ${html}`);
+/* ---------- Threatened pieces (both colours) ---------- */
+let _thrFen = '', _thrSet = new Set();
+function threatSet(fen) {
+  if (fen === _thrFen) return _thrSet; const s = new Set();
+  try { const g = new Chess(fen); for (const x of g.moves({ verbose: true })) if (x.captured && exNet(g, x) > 0) s.add(x.to); if (!g.in_check()) Object.keys(humanThreats(fen)).forEach(k => s.add(k)); } catch (e) {}
+  _thrFen = fen; _thrSet = s; return s;
 }
 
-function addArrowLegend() {
-  if (!$('coach-box').querySelector('.analysis-legend')) $('coach-box').insertAdjacentHTML('beforeend', '<div class="analysis-legend"><span><i class="gold"></i>ذهبي: أفضل نقلة</span><span><i class="blue"></i>أزرق: نقلة جيدة</span><span><i class="green"></i>أخضر: بديل عادي</span><span><i class="purple"></i>بنفسجي: Pin 📌</span><span><i class="red"></i>أحمر: تهديد</span></div>');
+/* ---------- Opening names (both sides' moves) ---------- */
+const OPEN_NAMES = [
+  ['e4 e5', 'الافتتاحية المفتوحة'], ['e4 e5 Nf3 Nc6 Bb5', 'روي لوبيز'], ['e4 e5 Nf3 Nc6 Bb5 a6', 'روي لوبيز — دفاع مورفي'], ['e4 e5 Nf3 Nc6 Bc4', 'الافتتاحية الإيطالية'], ['e4 e5 Nf3 Nc6 Bc4 Bc5', 'جيوكو بيانو'],
+  ['e4 e5 Nf3 Nc6 Bc4 Nf6', 'دفاع الحصانين'], ['e4 e5 Nf3 Nc6 d4', 'افتتاحية الاسكتلندي'], ['e4 e5 Nf3 Nf6', 'دفاع بيتروف'], ['e4 e5 Nf3 d6', 'دفاع فيليدور'], ['e4 e5 Nc3', 'افتتاحية فيينا'], ['e4 e5 f4', 'مناورة الملك'],
+  ['e4 c5', 'الدفاع الصقلي'], ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', 'الصقلي — ناجدورف'], ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6', 'الصقلي — التنين'], ['e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5', 'الصقلي — سفيشنكوف'],
+  ['e4 c5 Nf3 e6', 'الصقلي — الكان/تايمانوف'], ['e4 c5 c3', 'الصقلي — ألابين'], ['e4 c5 Nc3', 'الصقلي المغلق'],
+  ['e4 e6', 'الدفاع الفرنسي'], ['e4 e6 d4 d5 Nc3 Bb4', 'الفرنسي — وينتر'], ['e4 e6 d4 d5 Nd2', 'الفرنسي — تاراش'], ['e4 e6 d4 d5 e5', 'الفرنسي — التقدّم'],
+  ['e4 c6', 'دفاع كارو-كان'], ['e4 c6 d4 d5 e5', 'كارو-كان — التقدّم'], ['e4 c6 d4 d5 exd5 cxd5', 'كارو-كان — بانوف'], ['e4 d5', 'الدفاع الإسكندنافي'], ['e4 d6', 'دفاع بيرك'], ['e4 g6', 'الدفاع الحديث'], ['e4 Nf6', 'دفاع ألخين'],
+  ['d4 d5', 'بيدق الملكة'], ['d4 d5 c4', 'مناورة الوزير'], ['d4 d5 c4 e6', 'رفض مناورة الوزير'], ['d4 d5 c4 dxc4', 'قبول مناورة الوزير'], ['d4 d5 c4 c6', 'الدفاع السلافي'], ['d4 d5 Nf3 Nf6 Bf4', 'نظام لندن'], ['d4 d5 Bf4', 'نظام لندن'],
+  ['d4 Nf6', 'الدفاع الهندي'], ['d4 Nf6 c4 e6 Nc3 Bb4', 'نيمزو-هندي'], ['d4 Nf6 c4 e6 Nf3 b6', 'هندي الملكة'], ['d4 Nf6 c4 e6 g3', 'الكاتالانية'], ['d4 Nf6 c4 g6', 'الهندي الملكي'], ['d4 Nf6 c4 g6 Nc3 d5', 'غرينفيلد'],
+  ['d4 Nf6 Bg5', 'هجوم ترومبوفسكي'], ['d4 f5', 'الدفاع الهولندي'], ['d4 d6', 'دفاع قديم'],
+  ['Nf3', 'افتتاحية ريتي'], ['Nf3 d5 g3', 'ريتي — الملك الهندي المضاد'], ['c4', 'الافتتاحية الإنجليزية'], ['c4 e5', 'الإنجليزية — الصقلي المعكوس'], ['b3', 'افتتاحية لارسن'], ['g3', 'افتتاحية الملك الهندي'], ['f4', 'افتتاحية بيرد'], ['Nc3', 'افتتاحية فان غيت'],
+  ['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O', 'روي لوبيز — الخط المغلق']
+];
+let OPEN_MAP = null;
+function openingName() {
+  try {
+    if (!OPEN_MAP) { OPEN_MAP = {}; OPEN_NAMES.slice().sort((a, b) => a[0].split(' ').length - b[0].split(' ').length).forEach(([line, name]) => { const g = new Chess(); let ok = true; for (const s of line.split(' ')) if (!g.move(s)) { ok = false; break; } if (ok) OPEN_MAP[g.fen().split(' ').slice(0, 4).join(' ')] = name; }); }
+    const hv = game.history(); if (!hv.length || hv.length > 40 || (game.header && game.header().FEN)) return '';
+    const g = new Chess(); let name = '';
+    for (const s of hv) { if (!g.move(s)) break; const n = OPEN_MAP[g.fen().split(' ').slice(0, 4).join(' ')]; if (n) name = n; }
+    return name;
+  } catch (e) { return ''; }
 }
 
-/* After each legal move, analyse the new side-to-move and show its own advice. */
-const _runAutoEvalTwoSided = runAutoEval;
-runAutoEval = async function (moveObj, attempt) {
-  const snapshot = game.fen();
-  const token = ++twoSideAnalysisToken;
-  await _runAutoEvalTwoSided(moveObj, attempt);
-  if (game.fen() !== snapshot || isEditMode || game.game_over()) return;
-  const result = learnedDB[getCleanFen()];
-  if (!result) return;
-  if (bestMoveData) bestMoveData.arrowCandidates = engineArrowCandidates(snapshot, result);
-  if (bestMoveData && (!bestMoveData.arrowCandidates || !bestMoveData.arrowCandidates.length)) bestMoveData.arrowCandidates = engineArrowCandidates(snapshot, { ...result, lines: result.lines || [] });
-  if (settings.humanHints) {
-    const H = humanize(snapshot, result);
-    if (H) showHuman(H);
-  }
-  if (moveObj && lastMoveClassification) {
-    $('coach-box').insertAdjacentHTML('afterbegin', `<span class="side-label">تقييم نقلة ${sideName(moveObj.color)}:</span> `);
-  }
-  addArrowLegend();
-  drawBestMoveArrows();
-  await renderOpeningInsights(snapshot, token);
-  addArrowLegend();
-};
+/* ---------- Move quality log (both sides) + summary ---------- */
+function noteMove(mv, r) {
+  if (!r || !mv) return;
+  if ((r.type === 'mistake' || r.type === 'blunder') && lastAiPick && mv.from === lastAiPick.from && mv.to === lastAiPick.to) { delete learnedDB[lastAiPick.key]; delete dirty[lastAiPick.key]; IDB.del(lastAiPick.key); lastAiPick = null; }
+  setTimeout(() => { if (CLS_AR[r.type]) $('coach-box').insertAdjacentHTML('afterbegin', `<strong>${mv.color === playerColor ? 'نقلتك' : 'نقلة الخصم'}: ${CLS_AR[r.type]}</strong><br>`); }, 0);
+  renderStrips();
+}
+function sparkline() {
+  const pts = plyEvals().map((e, i) => typeof e === 'number' ? [i, Math.max(-6, Math.min(6, e))] : null).filter(Boolean); if (pts.length < 2) return '';
+  const W = 300, H = 70, mx = Math.max(1, plyEvals().length - 1), X = i => 4 + (W - 8) * i / mx, Y = e => H / 2 - e / 6 * (H / 2 - 4);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:70px;background:var(--bg);border-radius:8px;border:1px solid var(--line)"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line)" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="var(--brass)" stroke-width="2"/></svg>`;
+}
+function showSummary() {
+  closeModal('actions-modal');
+  const T = { best: '⭐ ممتازة', good: '👍 جيدة', inaccuracy: '⚠️ غير دقيقة', mistake: '❗ أخطاء', blunder: '💥 فادحة' };
+  const row = c => { const st = sideStats(c), a = st.acc, k = colorKey(c);
+    return `<div class="sum-side"><b>${k === 'me' ? 'أنت' : 'الخصم'} · ${cName(c)}</b><div class="sum-acc">${a != null ? a + '%' : '—'}<small>الدقة</small></div><div class="sum-cnt">${Object.keys(T).map(x => `<span>${T[x]} <b>${st.cnt[x]}</b></span>`).join('')}</div></div>`; };
+  const op = openingName(), res = resultStr(), n = allMoves().length;
+  $('sum-body').innerHTML = `<div class="sum-meta">${op ? '📖 ' + op + ' · ' : ''}${n} نقلة · النتيجة: <b>${res === '*' ? 'جارية' : res}</b></div>${sparkline()}<div class="sum-grid">${row('w')}${row('b')}</div>` + (n ? '' : '<div style="color:var(--muted);text-align:center">لا توجد نقلات بعد</div>');
+  openModal('sum-modal');
+}
+function pgnText() {
+  const d = new Date(), pad = x => String(x).padStart(2, '0'), res = resultStr(), nm = c => colorKey(c) === 'me' ? (settings.autoMe ? 'Chess AI (you)' : 'You') : (settings.aiEnabled ? 'Chess AI (' + lvName(settings.opp.level) + ')' : 'Opponent');
+  const h = `[Event "Chess AI game"]\n[Site "Chess AI"]\n[Date "${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}"]\n[White "${nm('w')}"]\n[Black "${nm('b')}"]\n[Result "${res}"]\n\n`;
+  return h + game.pgn() + (game.pgn() ? ' ' : '') + res;
+}
+function downloadPGN() {
+  closeModal('actions-modal'); if (!game.history().length) return showToast('لا توجد نقلات');
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pgnText()], { type: 'application/x-chess-pgn' })); a.download = 'chess-ai-game.pgn'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); showToast('⬇️ تم تنزيل ملف PGN'); }
+  catch (e) { navigator.clipboard && navigator.clipboard.writeText(pgnText()); showToast('📋 تم نسخ PGN'); }
+}
+function saveAction() { closeModal('actions-modal'); saveGame(); }
+function openActions() { const p = $('act-pause'); if (p) { p.style.display = anyAI() ? '' : 'none'; p.innerHTML = aiPaused ? '▶️ استئناف اللعب التلقائي<span>المحرك متوقف</span>' : '⏸️ إيقاف اللعب التلقائي مؤقتاً<span>للمراجعة</span>'; } openModal('actions-modal'); }
 
-/* Manual deep analysis uses exactly the same two-sided opening and arrow logic. */
-const _analyzePositionTwoSided = analyzePosition;
-analyzePosition = async function () {
-  const snapshot = game.fen();
-  const token = ++twoSideAnalysisToken;
-  await _analyzePositionTwoSided();
-  if (game.fen() !== snapshot || game.game_over()) return;
-  const result = learnedDB[getCleanFen()];
-  if (result && bestMoveData) bestMoveData.arrowCandidates = engineArrowCandidates(snapshot, result);
-  if (!bestMoveData || !bestMoveData.arrowCandidates || bestMoveData.arrowCandidates.length < Math.min(3, game.moves().length)) ensureLocalMoveSuggestions();
-  drawBestMoveArrows();
-  updateMoveTierButtons();
-  await renderOpeningInsights(snapshot, token);
-  addArrowLegend();
-};
+/* ---------- Settings UI: identical controls for you / the opponent ---------- */
+function setSide(prop, val) { triggerHaptic('light'); settings[settingsTab][prop] = val; saveSettings(); clearAnalysis(); buildSettingsUI(); renderStrips(); autoEvaluate(); if (anyAI()) setTimeout(maybeAIPlay, 300); }
+function setCtl(who, on) { triggerHaptic('light'); if (who === 'me') settings.autoMe = on; else settings.aiEnabled = on; saveSettings(); buildSettingsUI(); renderStrips(); updateTurnIndicator(); showToast(on ? '🤖 المحرك يلعب هذا الطرف' : '👤 هذا الطرف بشري'); if (anyAI()) setTimeout(maybeAIPlay, 300); }
+function togglePh(k) { triggerHaptic('light'); settings.ph[k] = !settings.ph[k]; saveSettings(); clearAnalysis(); buildSettingsUI(); updatePhaseDisplay(); }
+function toggleOpt(key) { triggerHaptic('light'); settings[key] = !settings[key]; saveSettings(); buildSettingsUI(); applyUI(); renderBoard(); if (key === 'autoArrows') { clearAnalysis(); autoEvaluate(); } }
+const onOff = v => v ? 'مفعّل' : 'متوقف';
+function setPane(p) { settingsPane = p; triggerHaptic('light'); buildSettingsUI(); }
+/* ---------- «المحرك» tab: every engine option is editable here ---------- */
+const TIER_KEYS = ['t1', 't2', 't3', 'd1', 'd2', 'd3'];
+function setEng(k, v) {
+  triggerHaptic('light'); settings.eng[k] = v; if (TIER_KEYS.includes(k)) settings.eng.preset = 'custom';
+  saveSettings(); buildSettingsUI(); if (['mpv', 'unit', 'auto', 'arrows', 'src'].includes(k)) { clearAnalysis(); autoEvaluate(); }
+}
+function setPreset(p) { triggerHaptic('light'); Object.assign(settings.eng, ENG_PRESETS[p], { preset: p }); saveSettings(); buildSettingsUI(); }
+function resetEng() { if (!confirm('استعادة كل إعدادات المحرك الافتراضية؟')) return; settings.eng = { ...ENG_DEF }; saveSettings(); buildSettingsUI(); showToast('↺ تمت استعادة إعدادات المحرك'); }
+function restartEngine() { SF.restart(); showToast('🔄 جارٍ إعادة تشغيل المحرك…'); setTimeout(buildSettingsUI, 600); }
+function clearEngineCache() {
+  const ks = Object.keys(learnedDB).filter(k => learnedDB[k] && learnedDB[k].tier); if (!ks.length) return showToast('لا توجد تحليلات محلية محفوظة');
+  if (!confirm(`حذف ${ks.length} تحليلاً محلياً محفوظاً؟ (تحليلات Lichess وذاكرة نقلات الخصم لا تُحذف)`)) return;
+  ks.forEach(k => { delete learnedDB[k]; delete dirty[k]; IDB.del(k); }); memN = Math.max(0, memN - ks.length); updateLearnedCountUI(); buildSettingsUI(); showToast('🗑️ تم الحذف');
+}
+async function benchEngine() {
+  const el = $('eng-bench'); if (!el) return; el.textContent = '⏳ جارٍ الاختبار (ثانيتان)…';
+  try { await SF.analyse('r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8', { ms: 2000, depth: 40, mpv: settings.eng.mpv }); const s = SF.stat; el.textContent = `✅ عمق ${s.d} · ${Math.round(s.nps / 1000)} ألف عقدة/ث · ${(s.ms / 1000).toFixed(1)}ث`; }
+  catch (e) { el.textContent = SF.failed ? '⚠️ المحرك المحلي غير متاح' : '⚠️ تعذّر الاختبار — حاول مجدداً'; }
+}
+function engStatText() {
+  const st = SF.failed ? '⚠️ غير متاح على هذا الجهاز (يعمل عبر الإنترنت)' : SF.ready ? '🟢 Stockfish 19 يعمل على جهازك' : '🟡 جارٍ التحميل…', s = SF.stat;
+  return st + (s ? ` · آخر تحليل: عمق ${s.d} · ${(s.ms / 1000).toFixed(2)}ث${s.nps ? ' · ' + Math.round(s.nps / 1000) + 'ك عقدة/ث' : ''}` : '') + (SF.bad ? ` · أعطال: ${SF.bad}` : '');
+}
+setInterval(() => { const el = $('eng-stat'); if (el && $('settings-modal').classList.contains('show')) el.textContent = engStatText(); }, 1000);
+function buildEngineUI() {
+  const E = settings.eng, chip = (cur, val, label, fn) => `<button class="${cur === val ? 'active' : ''}" onclick="${fn}">${label}</button>`;
+  const rng = (k, label, min, max, step, unit, hint) => `<div class="rng"><label>${label}<b id="v-${k}">${E[k]}${unit}</b></label><input type="range" dir="ltr" min="${min}" max="${max}" step="${step}" value="${E[k]}" oninput="document.getElementById('v-${k}').textContent=this.value+'${unit}'" onchange="setEng('${k}',+this.value)">${hint ? `<small>${hint}</small>` : ''}</div>`;
+  const rngX = (k, label, hint) => `<div class="rng"><label>${label}<b id="v-${k}">${E[k] <= .05 ? '0' : E[k].toFixed(2)}×</b></label><input type="range" dir="ltr" min="0" max="2" step="0.05" value="${E[k]}" oninput="document.getElementById('v-${k}').textContent=(+this.value).toFixed(2)+'×'" onchange="setEng('${k}',+this.value)"><small>${hint}</small></div>`;
+  const tg = (k, label, sub) => `<button class="list-btn ${E[k] ? 'active' : ''}" onclick="setEng('${k}',${!E[k]})">${label}: ${onOff(E[k])}<span>${sub}</span></button>`;
+  $('pane-engine').innerHTML =
+    `<div class="eng-card"><div id="eng-stat">${engStatText()}</div><div id="eng-bench" class="eng-bench"></div></div>` +
+    `<h4>مصدر التحليل</h4><div class="chips-row">${chip(E.src, 'auto', 'تلقائي (محلي ثم سحابي)', "setEng('src','auto')")}${chip(E.src, 'local', 'محلي فقط', "setEng('src','local')")}${chip(E.src, 'cloud', 'سحابي فقط', "setEng('src','cloud')")}</div>` +
+    `<h4>سرعة التحليل</h4><div class="chips-row">${chip(E.preset, 'fast', '⚡ فوري', "setPreset('fast')")}${chip(E.preset, 'balanced', '⚖️ متوازن', "setPreset('balanced')")}${chip(E.preset, 'deep', '🔬 عميق', "setPreset('deep')")}${E.preset === 'custom' ? '<button class="active">🛠 مخصص</button>' : ''}</div>` +
+    `<h4>التحليل في الخلفية (التقييم والتلميح بعد كل نقلة)</h4>${rng('t1', 'الوقت الأقصى', 50, 3000, 50, ' ms')}${rng('d1', 'العمق الأقصى', 6, 40, 1, '')}` +
+    `<h4>نقلات المحرك (الخصم أو اللعب عنك)</h4>${rng('t2', 'الوقت الأقصى', 50, 5000, 50, ' ms', 'يُستخدم للمستويات القوية، والباقي يقرأ من تحليل الخلفية')}${rng('d2', 'العمق الأقصى', 6, 40, 1, '')}` +
+    `<h4>زر «أفضل نقلة» (تحليل عميق)</h4>${rng('t3', 'الوقت الأقصى', 200, 15000, 100, ' ms')}${rng('d3', 'العمق الأقصى', 8, 50, 1, '')}` +
+    `<h4>خطوط التحليل (MultiPV)</h4><div class="chips-row">${[1, 2, 3, 4, 5].map(n => chip(E.mpv, n, n, `setEng('mpv',${n})`)).join('')}</div><div class="hint-s">الأسلوب البشري والأساطير يحتاجان خطّين فأكثر ليختارا بين النقلات.</div>` +
+    `<h4>ذاكرة المحرك (Hash)</h4><div class="chips-row">${[16, 32, 64, 128].map(n => chip(E.hash, n, n + ' م.ب', `setEng('hash',${n})`)).join('')}</div>${rng('overhead', 'هامش زمن النقلة', 0, 300, 10, ' ms', 'يُخصم من وقت البحث لتفادي التأخر')}` +
+    `<h4>عرض التحليل</h4>${tg('auto', '🔄 تحليل تلقائي بعد كل نقلة', 'يُحدّث شريط التقييم والتلميح')}<div class="chips-row" style="margin:6px 0"><span class="chips-l">عدد الأسهم:</span>${chip(E.arrows, 1, 'سهم واحد', "setEng('arrows',1)")}${chip(E.arrows, 2, 'سهمان', "setEng('arrows',2)")}</div><div class="chips-row"><span class="chips-l">وحدة التقييم:</span>${chip(E.unit, 'pawn', 'بيادق', "setEng('unit','pawn')")}${chip(E.unit, 'wp', 'نسبة فوز', "setEng('unit','wp')")}</div>` +
+    `<h4>سلوك الخصم البشري</h4>${rngX('think', 'سرعة التفكير (وقت الانتظار)', '0 = يلعب فوراً · 1 = طبيعي · 2 = بطيء')}${rngX('err', 'معدل الأخطاء', '0 = بلا أخطاء · 1 = حسب المستوى · 2 = أخطاء أكثر')}${tg('book', '📖 مكتبة الافتتاحيات', 'افتتاحيات شائعة بدل الحساب في أول النقلات')}` +
+    `<h4>أدوات</h4><button class="list-btn" onclick="benchEngine()">🚀 اختبار سرعة المحرك<span>يقيس العمق وعدد العقد في الثانية</span></button><button class="list-btn" onclick="restartEngine()">🔄 إعادة تشغيل المحرك<span>إن بدا بطيئاً أو متوقفاً</span></button><button class="list-btn" onclick="clearEngineCache()">🗑️ مسح التحليلات المحلية المحفوظة<span>${Object.keys(learnedDB).filter(k => learnedDB[k] && learnedDB[k].tier).length} تحليل</span></button><button class="list-btn" onclick="resetEng()">↺ استعادة الإعدادات الافتراضية<span>لكل خيارات هذا التبويب</span></button>`;
+}
+function buildSettingsUI() {
+  if (!THEMES[settings.theme]) settings.theme = 0;
+  const k = settingsTab, s = settings[k], me = k === 'me';
+  $('pane-tabs').innerHTML = [['players', '🎮 الطرفان'], ['engine', '⚡ المحرك'], ['general', '🎨 عام']].map(([x, t]) => `<button class="${x === settingsPane ? 'active' : ''}" onclick="setPane('${x}')">${t}</button>`).join('');
+  ['players', 'engine', 'general'].forEach(x => $('pane-' + x).style.display = x === settingsPane ? '' : 'none');
+  $('side-tabs').innerHTML = [['me', '👤 أنت'], ['opp', '🤖 الخصم']].map(([x, t]) => `<button class="${x === k ? 'active' : ''}" onclick="settingsTab='${x}';triggerHaptic('light');buildSettingsUI()">${t}</button>`).join('');
+  const ctl = me ? `<button class="list-btn ${settings.autoMe ? 'active' : ''}" onclick="setCtl('me',${!settings.autoMe})">${settings.autoMe ? '🤖 المحرك يلعب نقلاتك' : '🖐️ تلعب نقلاتك بنفسك'}<span>اضغط للتبديل</span></button>`
+    : `<button class="list-btn ${settings.aiEnabled ? 'active' : ''}" onclick="setCtl('opp',${!settings.aiEnabled})">${settings.aiEnabled ? '🤖 الخصم: المحرك' : '👤 الخصم: إنسان (تحليل حر)'}<span>اضغط للتبديل</span></button>`;
+  $('side-panel').innerHTML = ctl +
+    `<h4>${me ? 'قوة اقتراحاتك (أو لعب المحرك عنك)' : 'قوة الخصم'}</h4>` + LEVELS.map(l => `<button class="list-btn ${s.level === l[0] ? 'active' : ''}" onclick="setSide('level',${l[0]})">${l[1]}<span>${l[2]}</span></button>`).join('') +
+    `<h4>طريقة اللعب</h4><button class="list-btn ${s.human ? 'active' : ''}" onclick="setSide('human',${!s.human})">🧑 أسلوب بشري: ${onOff(s.human)}<span>${s.human ? 'أخطاء وتفكير وافتتاحيات كالبشر' : 'أفضل نقلة دائماً'}</span></button>` +
+    `<button class="list-btn ${s.london ? 'active' : ''}" onclick="setSide('london',${!s.london})">♘ افتتاحية لندن: ${onOff(s.london)}<span>${me ? 'تلميحاتك' : 'نقلات الخصم'} في أول 12 نقلة</span></button>` +
+    `<h4>أسلوب أساطير الشطرنج</h4>` + Object.keys(STYLES).map(x => `<button class="list-btn ${s.style === x ? 'active' : ''}" onclick="setSide('style','${x}')">${STYLES[x].n}<span>${STYLES[x].d}</span></button>`).join('') +
+    `<div class="chips-row" style="margin-top:4px"><span class="chips-l">طبّق الأسلوب في:</span>${[['o', 'الافتتاح'], ['m', 'المنتصف'], ['e', 'النهاية']].map(([x, t]) => `<button class="${settings.ph[x] ? 'active' : ''}" onclick="togglePh('${x}')">${t}</button>`).join('')}</div>`;
+  buildEngineUI();
+  const names = { auto: 'تلقائي', dark: 'داكن', light: 'فاتح' }, ob = (key, label, sub) => `<button class="list-btn ${settings[key] ? 'active' : ''}" onclick="toggleOpt('${key}')">${label}: ${onOff(settings[key])}<span>${sub}</span></button>`;
+  $('settings-general').innerHTML = `<button class="list-btn" onclick="cycleUI()">🎨 مظهر التطبيق: ${names[settings.ui]}<span>اضغط للتبديل</span></button>` +
+    ob('coords', '🔤 إحداثيات الرقعة', 'a-h / 1-8') + ob('evalBar', '📊 شريط التقييم', 'يمين الرقعة') + ob('autoArrows', '➡️ أسهم التلميح التلقائية', 'أفضل نقلة بعد كل حركة') + ob('threats', '⚠️ إبراز القطع المهددة', 'للطرفين') + ob('autoQueen', '♛ ترقية تلقائية للوزير', 'بدون سؤال');
+  $('settings-themes').innerHTML = THEMES.map((t, i) => `<button class="${settings.theme === i ? 'active' : ''}" data-i="${i}" aria-label="${t[0]}" style="background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)"></button>`).join('');
+  $('settings-themes').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.theme = +btn.dataset.i; saveSettings(); buildSettingsUI(); } };
+  $('btn-toggle-sound').innerHTML = settings.sound ? '🔊 الصوت: مفعّل <span>اضغط للإيقاف</span>' : '🔇 الصوت: متوقف <span>اضغط للتفعيل</span>';
+  $('btn-toggle-haptic').innerHTML = settings.haptic ? '📳 الاهتزاز: مفعّل <span>على الجوال</span>' : '📳 الاهتزاز: متوقف <span>اضغط للتفعيل</span>';
+  $('settings-sync').innerHTML = `<button class="list-btn" onclick="cloudSync(true)">☁️ مزامنة الآن<span>${memN} وضعية محفوظة</span></button><button class="list-btn" onclick="showSyncKey()">🔑 مفتاح المزامنة<span>لنقل بياناتك لجهاز آخر</span></button><button class="list-btn" onclick="exportMemory()">💾 تصدير الذاكرة<span>نسخة احتياطية</span></button><button class="list-btn" onclick="$('mem-file').click()">📥 استيراد الذاكرة<span>من ملف</span></button><input type="file" id="mem-file" accept=".json" hidden onchange="importMemory(this)">`;
+  const theme = THEMES[settings.theme];
+  document.documentElement.style.setProperty('--light', theme[1]); document.documentElement.style.setProperty('--dark', theme[2]);
+  applyUI(); renderStrips();
+}
 
-/* AI uses the same master opening database for either colour, then falls back to its existing repertoire/engine. */
-const _getAIMoveTwoSided = getAIMove;
-getAIMove = async function (fen, level) {
-  // Human mode deliberately bypasses deterministic opening-book replies.
-  // It samples from the same legal, human-weighted move model as the rest of the game.
-  if (level === 16) {
-    const parts = fen.split(' '); parts[2] = '-'; parts[3] = '-';
-    try {
-      const analysis = await getAnalysis(parts.join(' '), 12);
-      if (game.fen() !== fen || !analysis || !legalUci(fen, analysis.bestMoveUci)) return null;
-      return humanMove(fen, level, analysis);
-    } catch (e) {
-      console.warn('Human level analysis unavailable:', e.message);
-      return null;
-    }
-  }
-  if (settings.openingBook && Number(fen.split(' ')[5] || 1) <= 18) {
-    const london = londonMove(fen);
-    if (london) return london;
-    const book = await getMastersOpening(fen);
-    if (game.fen() === fen && book && Array.isArray(book.moves)) {
-      const candidates = book.moves.slice().sort((a,b) => openingMoveCount(b)-openingMoveCount(a));
-      const chosen = candidates.find(m => openingMoveCount(m) >= 8 && legalUci(fen, m.uci));
-      if (chosen) return toMoveObject(chosen.uci);
-    }
-  }
-  return _getAIMoveTwoSided(fen, level);
-};
+/* ---------- New game: colour + time + mode ---------- */
+const TIMES = [['0+0', 'بدون وقت'], ['1+0', '1 د'], ['3+0', '3 د'], ['3+2', '3+2'], ['5+0', '5 د'], ['10+0', '10 د'], ['15+10', '15+10']];
+function renderSetup() {
+  $('setup-color').innerHTML = [['w', '⚪ أبيض'], ['b', '⚫ أسود'], ['r', '🎲 عشوائي']].map(([c, t]) => `<button class="${setup.color === c ? 'active' : ''}" onclick="setup.color='${c}';renderSetup()">${t}</button>`).join('');
+  $('setup-time').innerHTML = TIMES.map(([t, n]) => `<button class="${setup.time === t ? 'active' : ''}" onclick="setup.time='${t}';renderSetup()">${n}</button>`).join('');
+}
+function openModes() { setup.time = (+settings.clock ? settings.clock + '+' + (settings.inc || 0) : '0+0'); setup.color = playerColor; renderSetup(); openModal('modes-modal'); }
+function setMode(m) {
+  puzzle = null; settings.aiEnabled = m !== 'free'; settings.autoMe = m === 'aivai';
+  const [mn, inc] = setup.time.split('+').map(Number); settings.clock = mn; settings.inc = inc;
+  playerColor = setup.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : setup.color; isBoardFlipped = playerColor === 'b';
+  $('btn-white').classList.toggle('active', playerColor === 'w'); $('btn-black').classList.toggle('active', playerColor === 'b');
+  saveSettings(); buildSettingsUI(); closeModal('modes-modal'); resetGame(true);
+  showToast(m === 'ai' ? '🤖 ضد الذكاء — عدّل قوته من الإعدادات ← الخصم' : m === 'aivai' ? '🤖 ذكاء ضد ذكاء — الإيقاف المؤقت من «المزيد»' : '🔍 تحليل حر — العب الطرفين');
+}
 
-/* Preserve clickable MultiPV line selection with the three-colour arrow renderer. */
-const _pickLineTwoSided = pickLine;
-pickLine = function (i) {
-  const pv = bestMoveData && bestMoveData.lines && bestMoveData.lines[i];
-  if (!pv) return _pickLineTwoSided(i);
-  const uci = (pv.moves || '').split(' ')[0];
-  if (!uci || !legalUci(game.fen(), uci)) return;
-  triggerHaptic('light');
-  bestMoveData.m1 = uci;
-  bestMoveData.selectedUci = uci;
-  drawBestMoveArrows();
-};
-
-/* Keep the opening toggle in sync with the original London setting's label. */
-const _buildSettingsOriginalTwoSided = buildSettingsUI;
-buildSettingsUI = function () {
-  _buildSettingsOriginalTwoSided();
-  const londonButton = $('settings-extra') && $('settings-extra').querySelector('button[onclick*="settings.london"]');
-  if (londonButton) londonButton.innerHTML = `افتتاحية لندن: ${settings.london ? 'مفعّلة' : 'متوقفة'}<span>خطة افتتاحية للأبيض والأسود</span>`;
-  const bookButton = $('toggle-opening-book');
-  if (bookButton) bookButton.innerHTML = `📚 قاعدة افتتاحيات الأساتذة للطرفين: ${settings.openingBook ? 'مفعّلة' : 'متوقفة'}<span>أسماء الافتتاحيات ونقلات الأبيض والأسود</span>`;
-};
-
-
+normSettings(); clockReset();
 const memReady = loadLearningDB();
 buildSettingsUI(); initEditPalette(); renderBoard(); updateTurnIndicator(); updateEvalBar(0);
-memReady.then(() => { updateMoveTierButtons(); autoEvaluate(); });
+memReady.then(() => autoEvaluate());
 memReady.then(() => setTimeout(cloudSync, 1500));
-if (settings.aiEnabled) setTimeout(maybeAIPlay, 700);
-
-
-/* ================================================================
-   Chess motion + sound polish layer
-   Lightweight CSS/WebAudio effects; no external assets or libraries.
-   ================================================================ */
-settings.animations = settings.animations !== false;
-function applyMotionPreference() {
-  document.documentElement.classList.toggle('motion-off', !settings.animations);
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.classList.toggle('system-reduced-motion', !!reduced);
-}
-function toggleAnimations() {
-  settings.animations = !settings.animations;
-  saveSettings(); applyMotionPreference(); buildSettingsUI();
-  if (settings.sound) playSound('button');
-  showToast(settings.animations ? 'الحركات والانميشن مفعّلة' : 'تم إيقاف الحركات');
-}
-const _buildSettingsMotionFX = buildSettingsUI;
-buildSettingsUI = function () {
-  _buildSettingsMotionFX();
-  const host = $('settings-extra');
-  if (host && !$('toggle-animations')) {
-    host.insertAdjacentHTML('beforeend', `<button class="list-btn" id="toggle-animations" onclick="toggleAnimations()">الحركات والانميشن: ${settings.animations ? 'مفعّلة' : 'متوقفة'}<span>حركة القطع، التهديد، الأسهم والانتقالات</span></button>`);
-  } else if (host && $('toggle-animations')) {
-    $('toggle-animations').innerHTML = `الحركات والانميشن: ${settings.animations ? 'مفعّلة' : 'متوقفة'}<span>حركة القطع، التهديد، الأسهم والانتقالات</span>`;
-  }
-};
-
-function animateMoveFeedback(move) {
-  if (!settings.animations || !move) return;
-  const from = document.querySelector(`[data-square="${move.from}"]`);
-  const to = document.querySelector(`[data-square="${move.to}"]`);
-  if (from) { from.classList.remove('fx-origin'); void from.offsetWidth; from.classList.add('fx-origin'); }
-  if (to) {
-    to.classList.remove('fx-arrival', 'fx-capture', 'fx-promotion');
-    void to.offsetWidth;
-    to.classList.add(move.captured ? 'fx-capture' : (move.promotion ? 'fx-promotion' : 'fx-arrival'));
-    const landedPiece = to.querySelector('.piece');
-    if (landedPiece) {
-      landedPiece.classList.remove('piece-landing', 'piece-promotion');
-      void landedPiece.offsetWidth;
-      landedPiece.classList.add(move.promotion ? 'piece-promotion' : 'piece-landing');
-      landedPiece.addEventListener('animationend', () => landedPiece.classList.remove('piece-landing', 'piece-promotion'), { once:true });
-    }
-    if (move.captured) {
-      const burst = document.createElement('span'); burst.className = 'capture-burst'; to.appendChild(burst);
-      setTimeout(() => burst.remove(), 360);
-    }
-  }
-  if (move.flags && /[kq]/.test(move.flags)) {
-    const rookTo = move.flags.includes('k') ? (move.color === 'w' ? 'f1' : 'f8') : (move.color === 'w' ? 'd1' : 'd8');
-    const rookSq = document.querySelector(`[data-square="${rookTo}"]`);
-    if (rookSq) { rookSq.classList.remove('fx-arrival'); void rookSq.offsetWidth; rookSq.classList.add('fx-arrival'); }
-  }
-}
-const _executeMoveMotionFX = executeMove;
-executeMove = function (from, to, promo) {
-  let preview = null;
-  try { preview = game.moves({ verbose: true }).find(m => m.from === from && m.to === to && (!promo || m.promotion === promo)); } catch (e) {}
-  _executeMoveMotionFX(from, to, promo);
-  if (preview) {
-    animateMoveFeedback(preview);
-  }
-};
-
-/* Board arrows enter smoothly and subtly breathe without distracting from play. */
-const _drawArrowMotionFX = drawArrowLine;
-drawArrowLine = function (id, uci) {
-  _drawArrowMotionFX(id, uci);
-  const el = $(id);
-  if (el) {
-    el.classList.remove('arrow-enter');
-    el.style.strokeDasharray = 'none';
-    el.style.strokeDashoffset = '0';
-    if (uci && settings.animations) {
-      void el.getBoundingClientRect();
-      el.classList.add('arrow-enter');
-    }
-  }
-};
-
-/* Selection and AI-thinking cues. */
-const _handleSquareTapMotionFX = handleSquareTap;
-handleSquareTap = function (square) {
-  const before = selectedSquare;
-  _handleSquareTapMotionFX(square);
-  if (settings.sound && selectedSquare && selectedSquare !== before) playSound('select');
-};
-const _maybeAIPlayMotionFX = maybeAIPlay;
-maybeAIPlay = async function () {
-  if (settings.animations && settings.aiEnabled && !game.game_over() && game.turn() !== playerColor) {
-    $('turn-indicator').classList.add('ai-thinking-fx');
-    if (settings.sound) playSound('ai');
-  }
-  try { return await _maybeAIPlayMotionFX(); }
-  finally { $('turn-indicator').classList.remove('ai-thinking-fx'); }
-};
-
-/* Game-end flourish only fires on the transition into a terminal state. */
-let _lastTerminalFenFX = '';
-const _updateTurnIndicatorMotionFX = updateTurnIndicator;
-updateTurnIndicator = function () {
-  _updateTurnIndicatorMotionFX();
-  const terminal = game.game_over();
-  const fen = terminal ? game.fen() : '';
-  if (terminal && fen !== _lastTerminalFenFX) {
-    // executeMove -> playMoveSound owns the one-shot terminal audio/haptic.
-    _lastTerminalFenFX = fen;
-  } else if (!terminal) _lastTerminalFenFX = '';
-  $('turn-indicator').classList.toggle('turn-change-fx', settings.animations && !terminal);
-};
-
-/* Avoid animation when the OS asks for reduced motion, and re-apply after load. */
-applyMotionPreference();
-buildSettingsUI();
-if (window.matchMedia) {
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motionQuery.addEventListener) motionQuery.addEventListener('change', applyMotionPreference);
-}
-
+if (anyAI()) setTimeout(maybeAIPlay, 700);
+setTimeout(() => SF.start(), 250);   // warm the engine up right after first paint
 </script>
 </body>
 </html>
