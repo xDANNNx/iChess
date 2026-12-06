@@ -1,4 +1,4 @@
-const V='chess-v11',SHELL=['/','/index.html','/manifest.json','/icons/icon-192.png'],ENGINE=['/engine/stockfish-19-lite-single.js','/engine/stockfish-19-lite-single.wasm'];
+const V='chess-v12',SHELL=['/','/index.html','/manifest.json','/icons/icon-192.png'],ENGINE=['/engine/stockfish-19-lite-single.js','/engine/stockfish-19-lite-single.wasm'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>{c.addAll(ENGINE).catch(()=>{})})).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

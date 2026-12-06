@@ -215,6 +215,29 @@ body.nocoords .coord-file,body.nocoords .coord-rank{display:none}
 .sum-cnt{display:flex;flex-direction:column;gap:3px;font-size:11.5px;margin-top:6px;text-align:start}.sum-cnt span{display:flex;justify-content:space-between}
 @media (min-width:700px) and (min-aspect-ratio:1/1){.stage{height:auto;flex:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.card{max-width:540px;padding:clamp(16px,3vw,24px);scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+.card h4{padding-top:10px;margin-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--text)}
+.rng{padding:12px 14px;background:color-mix(in srgb,var(--bg) 88%,var(--panel));border-color:color-mix(in srgb,var(--line) 72%,transparent)}
+.rng label{align-items:center;gap:10px}.rng label b{padding:3px 9px;border-radius:999px;background:var(--raise);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.rng input[type=range]{height:28px;cursor:pointer}.list-btn{min-height:44px;line-height:1.45}.list-btn span{line-height:1.55}
+.eng-card{position:sticky;top:-18px;z-index:2;backdrop-filter:blur(12px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.eng-section{border:1px solid var(--line);border-radius:14px;padding:8px 12px 12px;margin:10px 0;background:color-mix(in srgb,var(--panel) 94%,var(--bg))}
+.eng-section h4{border-top:0;margin-top:6px}.eng-section summary{cursor:pointer;list-style:none;padding:8px 2px}.eng-section summary::-webkit-details-marker{display:none}.eng-section summary:after{content:'⌄';float:left;color:var(--brass);font-size:18px}.eng-section[open] summary:after{content:'⌃'}
+.piece{background-size:contain;background-position:center;background-repeat:no-repeat}.piece-style-alpha .piece{background-size:94% 94%;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.65))}.piece-style-alpha .sq.dark .piece{filter:drop-shadow(0 2px 1px rgba(0,0,0,.8)) drop-shadow(0 0 1px rgba(255,255,255,.9))}.piece-style-merida .sq:not(.dark) .piece{filter:drop-shadow(0 1px 1px rgba(10,20,5,.35)) drop-shadow(0 0 1px rgba(10,20,5,.45))}.piece-style-merida .sq.dark .piece{filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.72))}
+.themes-grid button{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.themes-grid button.active{outline:2px solid var(--text);outline-offset:2px}.themes-grid button span{position:absolute;inset:auto 0 0;background:#101216d9;color:white;font-size:9px;font-weight:700;padding:3px 1px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:430px){.card{padding:14px}.themes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eng-section{border:1px solid var(--line);border-radius:14px;padding:2px 10px 10px;margin:10px 0;background:color-mix(in srgb,var(--panel) 94%,var(--bg))}
+.eng-section h4{border-top:0;margin-top:4px}.eng-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.eng-grid .list-btn{margin:0}
+.chips-row button{min-height:38px;padding-inline:12px;border-color:color-mix(in srgb,var(--line) 78%,var(--muted))}.chips-row button.active{box-shadow:inset 0 0 0 1px var(--brass)}
+.piece{background-size:contain;background-position:center;background-repeat:no-repeat}
+.piece-style-alpha .piece{background-size:94% 94%;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.65))}
+.piece-style-alpha .sq.dark .piece{filter:drop-shadow(0 2px 1px rgba(0,0,0,.8)) drop-shadow(0 0 1px rgba(255,255,255,.9))}
+.piece-style-merida .sq:not(.dark) .piece{filter:drop-shadow(0 1px 1px rgba(10,20,5,.35)) drop-shadow(0 0 1px rgba(10,20,5,.45))}
+.piece-style-merida .sq.dark .piece{filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.72))}
+.themes-grid button{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.themes-grid button.active{outline:2px solid var(--text);outline-offset:2px}.themes-grid button span{position:absolute;inset:auto 0 0;background:#101216d9;color:white;font-size:9px;font-weight:700;line-height:1.2;padding:3px 1px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:430px){.card{padding:14px}.eng-section{padding-inline:8px}.rng{padding:10px}.themes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-contrast:more){:root{--line:#77808d;--muted:#c1c8d2} [data-ui=light]{--line:#707887;--muted:#414956}}
 </style>
 </head>
 <body>
@@ -402,11 +425,19 @@ body.nocoords .coord-file,body.nocoords .coord-rank{display:none}
 const $ = id => document.getElementById(id);
 const game = new Chess();
 
+const PIECE_STYLES = [['alpha','كلاسيكي'],['merida','تباين قوي']];
 const PIECE_IMAGES = {
   p: 'c/c7/Chess_pdt45', n: 'e/ef/Chess_ndt45', b: '9/98/Chess_bdt45', r: 'f/ff/Chess_rdt45', q: '4/47/Chess_qdt45', k: 'f/f0/Chess_kdt45',
   P: '4/45/Chess_plt45', N: '7/70/Chess_nlt45', B: 'b/b1/Chess_blt45', R: '7/72/Chess_rlt45', Q: '1/15/Chess_qlt45', K: '4/42/Chess_klt45'
 };
-const getPieceImage = p => `url(https://upload.wikimedia.org/wikipedia/commons/${PIECE_IMAGES[p]}.svg)`;
+// A second rendering profile improves piece edge separation against every board theme.
+const MERIDA_PIECES = {
+  ...PIECE_IMAGES
+};
+const getPieceImage = p => {
+  const files = settings && settings.pieceStyle === 'merida' ? MERIDA_PIECES : PIECE_IMAGES;
+  return `url(https://upload.wikimedia.org/wikipedia/commons/${files[p]}.svg)`;
+};
 const PIECE_NAMES_AR = { p: 'الجندي', n: 'الحصان', b: 'الفيل', r: 'القلعة', q: 'الوزير', k: 'الملك' };
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
@@ -427,6 +458,7 @@ const THEMES = [
   ["ذهبي", "#f6ecc9", "#c9a24b"], ["رملي", "#efe4d0", "#a68a64"], ["فحمي", "#8e949c", "#3d424a"],
   ["ليلي", "#6c7aa0", "#2b3558"], ["أحمر داكن", "#e8cfc8", "#8b3a3a"], ["نعناعي", "#e6f5ec", "#58b88a"]
 ];
+THEMES.push(['كحلي ذهبي','#e4e8ef','#465d82'],['مرجاني داكن','#f2e5dc','#a95848'],['غابة عميقة','#e1ebda','#50724f'],['ثلجي بنفسجي','#eee9f4','#78728f'],['أزرق كهربائي','#e2edf2','#4f819c']);
 
 const PHASES = [
   ['auto', 'تلقائي', 'حسب الوضعية'],
@@ -1311,7 +1343,7 @@ function humanDelay(fen, mv, side) {
   let np = 0; g.board().forEach(r => r.forEach(x => { if (x && x.type !== 'p' && x.type !== 'k') np++; })); if (np <= 3) d *= .8;
   if (Math.random() < .07 && full > 6) d *= 2.5;                                              // occasional deep think
   d *= side.level <= 2 ? .75 : side.level >= 12 ? 1.25 : 1;
-  d *= settings.eng.think; return settings.eng.think <= .05 ? 0 : Math.max(250, Math.min(9000, d));
+  d *= settings.eng.think; return settings.eng.think <= .05 ? 0 : Math.max(150, Math.min(12000, d));
 }
 async function getAIMove(fen, side) {
   lastAiPick = null; const level = side.level;
@@ -1371,8 +1403,11 @@ function applyUI() {
   document.querySelector('meta[name=theme-color]').content = ui === 'light' ? '#ffffff' : '#101216';
   document.body.classList.toggle('nocoords', !settings.coords);
   document.body.classList.toggle('noeval', settings.evalBar === false);
+  document.body.classList.toggle('piece-style-merida', settings.pieceStyle === 'merida');
+  document.body.classList.toggle('piece-style-alpha', settings.pieceStyle !== 'merida');
 }
-function cycleUI() { settings.ui = { auto: 'dark', dark: 'light', light: 'auto' }[settings.ui] || 'auto'; saveSettings(); buildSettingsUI(); }
+function cycleUI() { settings.ui = { auto: 'dark', dark: 'light', light: 'auto' }[settings.ui] || 'auto'; saveSettings(); applyUI(); buildSettingsUI(); }
+function setPieceStyle(style) { if (!['alpha','merida'].includes(style)) return; settings.pieceStyle = style; saveSettings(); applyUI(); renderBoard(); initEditPalette(); buildSettingsUI(); }
 
 /* ===== Persistent memory: every analysis/AI move is saved forever (IndexedDB) and reused without any new request ===== */
 const IDB = {
@@ -1540,7 +1575,7 @@ function getAnalysis(cf, depth) {
   const p = (async () => {
     let res = null, err = null;
     if (E.src !== 'cloud' && !SF.failed) {
-      try { res = await SF.analyse(cf, { ...tierCfg(tier), soft: tier === 1, pre: () => ok(learnedDB[cf]) ? learnedDB[cf] : null }); if (res && !res.tier) res.tier = tier; }
+      try { res = await SF.analyse(cf, { ...tierCfg(tier), depth: Math.min(50, Math.max(1, Math.round(tierCfg(tier).depth * settings.eng.slowMover / 100))), soft: tier === 1, pre: () => ok(learnedDB[cf]) ? learnedDB[cf] : null }); if (res && !res.tier) res.tier = tier; }
       catch (e) { err = e; if (e.message === 'cancel') throw e; }
     }
     if (!res && E.src !== 'local') { try { res = await Net.lichess(cf); } catch (e) { err = e; } }
@@ -1583,7 +1618,7 @@ function londonMove(fen, on) {
 }
 function londonSan(fen, on) { const u = londonMove(fen, on); if (!u) return ''; try { return new Chess(fen).move(u).san; } catch (e) { return ''; } }
 
-Object.values(PIECE_IMAGES).forEach(k => { new Image().src = `https://upload.wikimedia.org/wikipedia/commons/${k}.svg`; });
+Object.values(new Set([...Object.values(PIECE_IMAGES), ...Object.values(MERIDA_PIECES)])).forEach(k => { new Image().src = `https://upload.wikimedia.org/wikipedia/commons/${k}.svg`; });
 addEventListener('online', () => setTimeout(maybeAIPlay, 500));
 addEventListener('unhandledrejection', e => e.preventDefault());
 setInterval(() => {
@@ -1643,8 +1678,15 @@ const SF = {
     return this.ready;
   },
   opts(w) {   // engine options from the «المحرك» tab; re-sent automatically when changed
-    const e = settings.eng, k = e.hash + '|' + e.overhead; if (k === this.optKey) return;
-    w.postMessage('setoption name Hash value ' + e.hash); w.postMessage('setoption name Move Overhead value ' + e.overhead); this.optKey = k;
+    const e = settings.eng, k = [e.hash,e.overhead,e.strengthMode,e.elo,e.skill,e.slowMover,e.threads].join('|'); if (k === this.optKey) return;
+    w.postMessage('setoption name Hash value ' + e.hash);
+    w.postMessage('setoption name Move Overhead value ' + e.overhead);
+    w.postMessage('setoption name Skill Level value ' + (e.strengthMode === 'elo' ? 20 : e.skill));
+    w.postMessage('setoption name UCI_LimitStrength value ' + (e.strengthMode === 'elo' ? 'true' : 'false'));
+    if (e.strengthMode === 'elo') w.postMessage('setoption name UCI_Elo value ' + e.elo);
+    w.postMessage('setoption name Slow Mover value ' + e.slowMover);
+    w.postMessage('setoption name Threads value ' + e.threads);
+    this.optKey = k;
   },
   restart() { const w = this.w; try { w && w.terminate(); } catch (e) {} this.crash(); this.bad = 0; this.failed = false; this.start(); },
   crash() {   // restart automatically; give up (→ cloud fallback) only after repeated failures
@@ -1704,7 +1746,7 @@ const tierOf = depth => depth >= 16 ? 3 : depth >= 12 ? 2 : 1;
    v6 — every feature works for BOTH sides: «أنت» (me) and «الخصم» (opp)
    ========================================================= */
 const SIDE_KEYS = ['me', 'opp'];
-const ENG_DEF = { src: 'auto', preset: 'balanced', t1: 280, t2: 600, t3: 1300, d1: 14, d2: 18, d3: 22, mpv: 5, hash: 32, overhead: 10, auto: true, arrows: 2, think: 1, err: 1, book: true, unit: 'pawn' };
+const ENG_DEF = { src: 'auto', preset: 'balanced', t1: 280, t2: 600, t3: 1300, d1: 14, d2: 18, d3: 22, mpv: 5, hash: 32, overhead: 10, strengthMode: 'skill', elo: 1800, skill: 20, slowMover: 100, threads: 1, auto: true, arrows: 2, think: 1, err: 1, book: true, unit: 'pawn' };
 const ENG_PRESETS = { fast: { t1: 150, t2: 300, t3: 700, d1: 12, d2: 14, d3: 18 }, balanced: { t1: 280, t2: 600, t3: 1300, d1: 14, d2: 18, d3: 22 }, deep: { t1: 600, t2: 1200, t3: 3000, d1: 18, d2: 22, d3: 26 } };
 let settingsTab = 'me', settingsPane = 'players', redoStack = [], evalLog = [0], gameEnd = null, overDismissed = false, aiPaused = false;
 let setup = { color: 'w', time: '0+0' };
@@ -1721,6 +1763,7 @@ function normSettings() {
   const E = Object.assign({}, ENG_DEF, o.eng || {}), cl = (v, a, b, d) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
   E.t1 = cl(E.t1, 50, 3000, 280); E.t2 = cl(E.t2, 50, 5000, 600); E.t3 = cl(E.t3, 200, 15000, 1300); E.d1 = cl(E.d1, 6, 40, 14); E.d2 = cl(E.d2, 6, 40, 18); E.d3 = cl(E.d3, 8, 50, 22);
   E.mpv = Math.round(cl(E.mpv, 1, 5, 5)); E.hash = [16, 32, 64, 128].includes(+E.hash) ? +E.hash : 32; E.overhead = cl(E.overhead, 0, 300, 10);
+  E.strengthMode = E.strengthMode === 'elo' ? 'elo' : 'skill'; E.elo = Math.round(cl(E.elo, 1320, 3190, 1800)); E.skill = Math.round(cl(E.skill, 0, 20, 20)); E.slowMover = Math.round(cl(E.slowMover, 10, 200, 100)); E.threads = 1;
   E.arrows = E.arrows === 1 ? 1 : 2; E.think = cl(E.think, 0, 2, 1); E.err = cl(E.err, 0, 2, 1); E.auto = E.auto !== false; E.book = E.book !== false;
   if (!['auto', 'local', 'cloud'].includes(E.src)) E.src = 'auto'; if (!['pawn', 'wp'].includes(E.unit)) E.unit = 'pawn'; if (!['fast', 'balanced', 'deep', 'custom'].includes(E.preset)) E.preset = 'custom';
   settings.eng = E;
@@ -1976,7 +2019,7 @@ function setPane(p) { settingsPane = p; triggerHaptic('light'); buildSettingsUI(
 const TIER_KEYS = ['t1', 't2', 't3', 'd1', 'd2', 'd3'];
 function setEng(k, v) {
   triggerHaptic('light'); settings.eng[k] = v; if (TIER_KEYS.includes(k)) settings.eng.preset = 'custom';
-  saveSettings(); buildSettingsUI(); if (['mpv', 'unit', 'auto', 'arrows', 'src'].includes(k)) { clearAnalysis(); autoEvaluate(); }
+  saveSettings(); buildSettingsUI(); if (['mpv', 'unit', 'auto', 'arrows', 'src', 'strengthMode', 'elo', 'skill', 'slowMover', 'hash', 'overhead'].includes(k)) { clearAnalysis(); autoEvaluate(); }
 }
 function setPreset(p) { triggerHaptic('light'); Object.assign(settings.eng, ENG_PRESETS[p], { preset: p }); saveSettings(); buildSettingsUI(); }
 function resetEng() { if (!confirm('استعادة كل إعدادات المحرك الافتراضية؟')) return; settings.eng = { ...ENG_DEF }; saveSettings(); buildSettingsUI(); showToast('↺ تمت استعادة إعدادات المحرك'); }
@@ -2003,16 +2046,15 @@ function buildEngineUI() {
   const tg = (k, label, sub) => `<button class="list-btn ${E[k] ? 'active' : ''}" onclick="setEng('${k}',${!E[k]})">${label}: ${onOff(E[k])}<span>${sub}</span></button>`;
   $('pane-engine').innerHTML =
     `<div class="eng-card"><div id="eng-stat">${engStatText()}</div><div id="eng-bench" class="eng-bench"></div></div>` +
-    `<h4>مصدر التحليل</h4><div class="chips-row">${chip(E.src, 'auto', 'تلقائي (محلي ثم سحابي)', "setEng('src','auto')")}${chip(E.src, 'local', 'محلي فقط', "setEng('src','local')")}${chip(E.src, 'cloud', 'سحابي فقط', "setEng('src','cloud')")}</div>` +
-    `<h4>سرعة التحليل</h4><div class="chips-row">${chip(E.preset, 'fast', '⚡ فوري', "setPreset('fast')")}${chip(E.preset, 'balanced', '⚖️ متوازن', "setPreset('balanced')")}${chip(E.preset, 'deep', '🔬 عميق', "setPreset('deep')")}${E.preset === 'custom' ? '<button class="active">🛠 مخصص</button>' : ''}</div>` +
-    `<h4>التحليل في الخلفية (التقييم والتلميح بعد كل نقلة)</h4>${rng('t1', 'الوقت الأقصى', 50, 3000, 50, ' ms')}${rng('d1', 'العمق الأقصى', 6, 40, 1, '')}` +
-    `<h4>نقلات المحرك (الخصم أو اللعب عنك)</h4>${rng('t2', 'الوقت الأقصى', 50, 5000, 50, ' ms', 'يُستخدم للمستويات القوية، والباقي يقرأ من تحليل الخلفية')}${rng('d2', 'العمق الأقصى', 6, 40, 1, '')}` +
-    `<h4>زر «أفضل نقلة» (تحليل عميق)</h4>${rng('t3', 'الوقت الأقصى', 200, 15000, 100, ' ms')}${rng('d3', 'العمق الأقصى', 8, 50, 1, '')}` +
-    `<h4>خطوط التحليل (MultiPV)</h4><div class="chips-row">${[1, 2, 3, 4, 5].map(n => chip(E.mpv, n, n, `setEng('mpv',${n})`)).join('')}</div><div class="hint-s">الأسلوب البشري والأساطير يحتاجان خطّين فأكثر ليختارا بين النقلات.</div>` +
-    `<h4>ذاكرة المحرك (Hash)</h4><div class="chips-row">${[16, 32, 64, 128].map(n => chip(E.hash, n, n + ' م.ب', `setEng('hash',${n})`)).join('')}</div>${rng('overhead', 'هامش زمن النقلة', 0, 300, 10, ' ms', 'يُخصم من وقت البحث لتفادي التأخر')}` +
-    `<h4>عرض التحليل</h4>${tg('auto', '🔄 تحليل تلقائي بعد كل نقلة', 'يُحدّث شريط التقييم والتلميح')}<div class="chips-row" style="margin:6px 0"><span class="chips-l">عدد الأسهم:</span>${chip(E.arrows, 1, 'سهم واحد', "setEng('arrows',1)")}${chip(E.arrows, 2, 'سهمان', "setEng('arrows',2)")}</div><div class="chips-row"><span class="chips-l">وحدة التقييم:</span>${chip(E.unit, 'pawn', 'بيادق', "setEng('unit','pawn')")}${chip(E.unit, 'wp', 'نسبة فوز', "setEng('unit','wp')")}</div>` +
-    `<h4>سلوك الخصم البشري</h4>${rngX('think', 'سرعة التفكير (وقت الانتظار)', '0 = يلعب فوراً · 1 = طبيعي · 2 = بطيء')}${rngX('err', 'معدل الأخطاء', '0 = بلا أخطاء · 1 = حسب المستوى · 2 = أخطاء أكثر')}${tg('book', '📖 مكتبة الافتتاحيات', 'افتتاحيات شائعة بدل الحساب في أول النقلات')}` +
-    `<h4>أدوات</h4><button class="list-btn" onclick="benchEngine()">🚀 اختبار سرعة المحرك<span>يقيس العمق وعدد العقد في الثانية</span></button><button class="list-btn" onclick="restartEngine()">🔄 إعادة تشغيل المحرك<span>إن بدا بطيئاً أو متوقفاً</span></button><button class="list-btn" onclick="clearEngineCache()">🗑️ مسح التحليلات المحلية المحفوظة<span>${Object.keys(learnedDB).filter(k => learnedDB[k] && learnedDB[k].tier).length} تحليل</span></button><button class="list-btn" onclick="resetEng()">↺ استعادة الإعدادات الافتراضية<span>لكل خيارات هذا التبويب</span></button>`;
+    `<details class="eng-section" open><summary><b>مصدر التحليل والسرعة</b></summary><div class="chips-row">${chip(E.src,'auto','تلقائي',"setEng('src','auto')")}${chip(E.src,'local','محلي',"setEng('src','local')")}${chip(E.src,'cloud','سحابي',"setEng('src','cloud')")}</div><div class="hint-s">المحلي يعمل على جهازك، والسحابي يحتاج اتصالاً.</div><div class="chips-row">${chip(E.preset,'fast','⚡ سريع',"setPreset('fast')")}${chip(E.preset,'balanced','⚖️ متوازن',"setPreset('balanced')")}${chip(E.preset,'deep','🔬 عميق',"setPreset('deep')")}${E.preset==='custom'?'<button class="active">مخصص</button>':''}</div></details>` +
+    `<details class="eng-section" open><summary><b>ميزانية التحليل</b><span class="hint-s">خصص الوقت والعمق حسب الاستخدام</span></summary><h4>التقييم والتلميح التلقائي</h4>${rng('t1','زمن البحث',50,3000,50,' ms')}${rng('d1','حد العمق',6,40,1,' ply')}<h4>نقلة المحرك</h4>${rng('t2','زمن البحث',50,5000,50,' ms','يُستخدم للعب المحرك')}${rng('d2','حد العمق',6,40,1,' ply')}<h4>أفضل نقلة يدويًا</h4>${rng('t3','زمن البحث',200,15000,100,' ms')}${rng('d3','حد العمق',8,50,1,' ply')}</details>` +
+    `<details class="eng-section" open><summary><b>قوة اللعب وموارد المحرك</b></summary><h4>تحديد القوة</h4><div class="chips-row">${chip(E.strengthMode,'skill','مستوى Stockfish',"setEng('strengthMode','skill')")}${chip(E.strengthMode,'elo','تصنيف Elo',"setEng('strengthMode','elo')")}</div>` +
+    (E.strengthMode==='elo' ? rng('elo','قوة اللعب التقديرية',1320,3190,10,' Elo','قيمة تحكم تقريبية، وليست تصنيفًا رسميًا.') : rng('skill','مهارة Stockfish',0,20,1,' / 20','20 أقوى مستوى؛ المستويات الأقل تسمح بأخطاء أكثر.')) +
+    rng('slowMover','عامل عمق البحث',10,200,5,'%','يؤثر فعليًا في حد العمق؛ 100% هو الوضع الافتراضي.') +
+    `<h4>الخطوط والذاكرة</h4><div class="chips-row">${[1,2,3,4,5].map(n=>chip(E.mpv,n,n+' خطوط',`setEng('mpv',${n})`)).join('')}</div><div class="hint-s">كثرة الخطوط تمنح بدائل أكثر وتقلل العمق لكل خط.</div><div class="chips-row">${[16,32,64,128].map(n=>chip(E.hash,n,n+' MB',`setEng('hash',${n})`)).join('')}</div>${rng('overhead','هامش زمن النقلة',0,300,10,' ms','احتياط لتفادي تجاوز وقت الساعة.')}</details>` +
+    `<details class="eng-section" open><summary><b>العرض وسلوك اللعب</b></summary>${tg('auto','تحليل تلقائي بعد كل نقلة','تحديث التقييم والتلميح')}<div class="chips-row"><span class="chips-l">الأسهم:</span>${chip(E.arrows,1,'سهم واحد',"setEng('arrows',1)")}${chip(E.arrows,2,'سهمان',"setEng('arrows',2)" )}</div><div class="chips-row"><span class="chips-l">وحدة التقييم:</span>${chip(E.unit,'pawn','بيادق',"setEng('unit','pawn')")}${chip(E.unit,'wp','احتمال الفوز',"setEng('unit','wp')")}</div><h4>محاكاة الخصم</h4>${rngX('think','تأخير التفكير','0 فوري، 1 طبيعي، 2 طويل')}${rngX('err','معدل الأخطاء','0 دقيق، 1 بحسب المستوى، 2 أخطاء أكثر')}${tg('book','مكتبة الافتتاحيات','استخدم نقلات افتتاحية معروفة')}</details>` +
+    `<details class="eng-section"><summary><b>التشخيص وإدارة البيانات</b></summary><button class="list-btn" onclick="benchEngine()">🚀 اختبار سرعة المحرك<span>عمق البحث ومعدل العقد</span></button><button class="list-btn" onclick="restartEngine()">🔄 إعادة تشغيل المحرك<span>تهيئة جديدة للمحرك المحلي</span></button><button class="list-btn" onclick="clearEngineCache()">🗑️ مسح التحليلات المحلية<span>${Object.keys(learnedDB).filter(k=>learnedDB[k]&&learnedDB[k].tier).length} تحليل</span></button><button class="list-btn" onclick="resetEng()">↺ استعادة الإعدادات الافتراضية</button></details>`;
+
 }
 function buildSettingsUI() {
   if (!THEMES[settings.theme]) settings.theme = 0;
@@ -2031,8 +2073,9 @@ function buildSettingsUI() {
   buildEngineUI();
   const names = { auto: 'تلقائي', dark: 'داكن', light: 'فاتح' }, ob = (key, label, sub) => `<button class="list-btn ${settings[key] ? 'active' : ''}" onclick="toggleOpt('${key}')">${label}: ${onOff(settings[key])}<span>${sub}</span></button>`;
   $('settings-general').innerHTML = `<button class="list-btn" onclick="cycleUI()">🎨 مظهر التطبيق: ${names[settings.ui]}<span>اضغط للتبديل</span></button>` +
-    ob('coords', '🔤 إحداثيات الرقعة', 'a-h / 1-8') + ob('evalBar', '📊 شريط التقييم', 'يمين الرقعة') + ob('autoArrows', '➡️ أسهم التلميح التلقائية', 'أفضل نقلة بعد كل حركة') + ob('threats', '⚠️ إبراز القطع المهددة', 'للطرفين') + ob('autoQueen', '♛ ترقية تلقائية للوزير', 'بدون سؤال');
-  $('settings-themes').innerHTML = THEMES.map((t, i) => `<button class="${settings.theme === i ? 'active' : ''}" data-i="${i}" aria-label="${t[0]}" style="background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)"></button>`).join('');
+    `<h4>أيقونات القطع</h4><div class="chips-row">${PIECE_STYLES.map(([id,label])=>`<button class="${(settings.pieceStyle||'alpha')===id?'active':''}" onclick="setPieceStyle('${id}')">${id==='alpha'?'♟':'♞'} ${label}</button>`).join('')}</div><div class="hint-s">اختر مجموعة القطع لتناسب الثيم ومستوى التباين.</div>` +
+ob('coords', '🔤 إحداثيات الرقعة', 'a-h / 1-8') + ob('evalBar', '📊 شريط التقييم', 'يمين الرقعة') + ob('autoArrows', '➡️ أسهم التلميح التلقائية', 'أفضل نقلة بعد كل حركة') + ob('threats', '⚠️ إبراز القطع المهددة', 'للطرفين') + ob('autoQueen', '♛ ترقية تلقائية للوزير', 'بدون سؤال');
+  $('settings-themes').innerHTML = THEMES.map((t, i) => `<button class="${settings.theme === i ? 'active' : ''}" data-i="${i}" aria-label="${t[0]}" title="${t[0]}" style="background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)"><span>${t[0]}</span></button>`).join('');
   $('settings-themes').onclick = e => { const btn = e.target.closest('button'); if (btn) { triggerHaptic('light'); settings.theme = +btn.dataset.i; saveSettings(); buildSettingsUI(); } };
   $('btn-toggle-sound').innerHTML = settings.sound ? '🔊 الصوت: مفعّل <span>اضغط للإيقاف</span>' : '🔇 الصوت: متوقف <span>اضغط للتفعيل</span>';
   $('btn-toggle-haptic').innerHTML = settings.haptic ? '📳 الاهتزاز: مفعّل <span>على الجوال</span>' : '📳 الاهتزاز: متوقف <span>اضغط للتفعيل</span>';
